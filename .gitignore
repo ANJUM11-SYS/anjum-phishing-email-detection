@@ -1,0 +1,53 @@
+# Large reconstructed and raw datasets
+**/T2_canonical_reconstructed_raw.csv
+01_DATA/
+*.eml
+*.mbox
+*.pst
+
+# Trained model files
+04_MODELS/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archives and private submission materials
+07_SCREENCAST/
+08_SUBMISSION/
+99_ARCHIVE/
+99_SUPERSEDED*/
+T11_REPAIR_ARCHIVE/
+*.zip
+*.7z
+*.rar
+
+# Temporary files
+*.tmp
+*.log
+~$*

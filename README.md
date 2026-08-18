@@ -43,4 +43,20 @@ The models are evaluated using consistent data partitions, features and performa
 3. Install the main dependencies:
 
 ```bash
+    pip install pandas numpy scipy scikit-learn xgboost matplotlib seaborn jupyter
+
+4. Open the notebooks inside `02_NOTEBOOKS`.
+5. Run the numbered notebooks in their intended sequence.
+
+Large reconstructed datasets and raw email files are intentionally excluded from GitHub because of file-size, licensing and responsible data-management requirements.
+
+## Responsible Use
+
+This repository was created for academic research and comparative evaluation. The models should not be treated as production-ready cybersecurity systems without additional validation, monitoring and human oversight.
+
+## Author
+
+**ANJUM11-SYS**
+
+Academic machine learning research project for phishing email detection.
 pip install pandas numpy scipy scikit-learn xgboost matplotlib seaborn jupyter

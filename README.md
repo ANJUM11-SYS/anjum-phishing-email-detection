@@ -4,7 +4,7 @@ A leakage-controlled and group-aware machine learning project comparing **Random
 
 ## Project Overview
 
-This project develops and evaluates a reproducible phishing email detection pipeline. It combines email data from six sources, removes duplicates, audits potential data leakage, creates group-aware train and test partitions, extracts TF-IDF features and compares three machine learning algorithms under consistent experimental conditions.
+This project develops and evaluates a reproducible phishing email detection pipeline. It combines email data from six sources, removes duplicates, audits potential data leakage, creates group-aware training and testing partitions, extracts TF-IDF features and compares three machine learning algorithms under consistent experimental conditions.
 
 ## Dataset and Experimental Design
 
@@ -40,11 +40,7 @@ The models are evaluated using consistent data partitions, features and performa
 
 1. Clone or download this repository.
 2. Install Python and Jupyter Notebook.
-3. Install the main dependencies:
-
-```bash
-    pip install pandas numpy scipy scikit-learn xgboost matplotlib seaborn jupyter
-
+3. Install the required libraries using `pip install pandas numpy scipy scikit-learn xgboost matplotlib seaborn jupyter`.
 4. Open the notebooks inside `02_NOTEBOOKS`.
 5. Run the numbered notebooks in their intended sequence.
 
@@ -59,4 +55,3 @@ This repository was created for academic research and comparative evaluation. Th
 **ANJUM11-SYS**
 
 Academic machine learning research project for phishing email detection.
-pip install pandas numpy scipy scikit-learn xgboost matplotlib seaborn jupyter

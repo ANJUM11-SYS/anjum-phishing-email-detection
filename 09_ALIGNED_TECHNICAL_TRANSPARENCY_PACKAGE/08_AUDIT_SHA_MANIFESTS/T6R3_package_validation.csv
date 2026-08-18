@@ -1,0 +1,39 @@
+check,expected,actual,status
+prerequisite:T3_GATE.txt,T3 STATUS: PASS_FOR_T4,"'T3 STATUS: PASS_FOR_T4\nLocked input SHA-256: 03a59a6edc15d8b0bca1a6772b005de63041c28649764cb46458d800d283e443\nInput records: 82,486\nRetained records: 81,888\nRemoved duplicate records: 598\nQuarantined conflict records: 0\nSplit groups:",PASS
+prerequisite:T4R1_GATE.txt,T4-R1 STATUS: PASS_FOR_T5R1,'T4-R1 STATUS: PASS_FOR_T5R1\nT5-R1 may begin only after independent review of all saved T4-R1 evidence.',PASS
+prerequisite:T5R1_GATE.txt,T5-R1 STATUS: PASS_FOR_T6,'T5-R1 STATUS: PASS_FOR_T6\nT6 may begin only after independent review of all saved T5-R1 evidence.',PASS
+prerequisite:T6R1_GATE.txt,T6-R1 STATUS: REVIEW_REQUIRED,'T6-R1 STATUS: REVIEW_REQUIRED',PASS
+package_status==VERIFIED,VERIFIED,VERIFIED,PASS
+manifest_verification_records,81888,81888,PASS
+manifest_verification_split_groups,72998,72998,PASS
+release_part_count==4,4,4,PASS
+release_part_filenames_match,"['T3_model_ready_grouped.csv.gz.00.part', 'T3_model_ready_grouped.csv.gz.01.part', 'T3_model_ready_grouped.csv.gz.02.part', 'T3_model_ready_grouped.csv.gz.03.part']","['T3_model_ready_grouped.csv.gz.00.part', 'T3_model_ready_grouped.csv.gz.01.part', 'T3_model_ready_grouped.csv.gz.02.part', 'T3_model_ready_grouped.csv.gz.03.part']",PASS
+part_exists:T3_model_ready_grouped.csv.gz.00.part,True,True,PASS
+part_bytes:T3_model_ready_grouped.csv.gz.00.part,16777216,16777216,PASS
+part_sha256:T3_model_ready_grouped.csv.gz.00.part,22568236ef071ae97780836729a15f0c4f8fb3d3b9adf164766bd187abc7e6c4,22568236ef071ae97780836729a15f0c4f8fb3d3b9adf164766bd187abc7e6c4,PASS
+part_exists:T3_model_ready_grouped.csv.gz.01.part,True,True,PASS
+part_bytes:T3_model_ready_grouped.csv.gz.01.part,16777216,16777216,PASS
+part_sha256:T3_model_ready_grouped.csv.gz.01.part,8ddfe499a533763080494a45fdefb3c0b7d21701c33b9df5bcb9af5eca13f1c9,8ddfe499a533763080494a45fdefb3c0b7d21701c33b9df5bcb9af5eca13f1c9,PASS
+part_exists:T3_model_ready_grouped.csv.gz.02.part,True,True,PASS
+part_bytes:T3_model_ready_grouped.csv.gz.02.part,16777216,16777216,PASS
+part_sha256:T3_model_ready_grouped.csv.gz.02.part,33c5364c09b051549a3fc570dff7326d556cb4d945a468cf8b0545e5b0f11a41,33c5364c09b051549a3fc570dff7326d556cb4d945a468cf8b0545e5b0f11a41,PASS
+part_exists:T3_model_ready_grouped.csv.gz.03.part,True,True,PASS
+part_bytes:T3_model_ready_grouped.csv.gz.03.part,12209759,12209759,PASS
+part_sha256:T3_model_ready_grouped.csv.gz.03.part,c813a385acb95b87188e33aa80df5bc522cb763ee1ae5d2e2356fb25d985493c,c813a385acb95b87188e33aa80df5bc522cb763ee1ae5d2e2356fb25d985493c,PASS
+assembled_gzip_sha256,6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e,6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e,PASS
+decompressed_csv_sha256,ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13,ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13,PASS
+decompressed_csv_bytes,173664981,173664981,PASS
+required_columns_present,"['record_id', 'source_dataset', 'source_row_id', 'email_text', 'label', 'exact_text_sha256', 'normalized_text_sha256', 'casefold_text_sha256', 'template_text_sha256', 'split_group_id']",missing=[],PASS
+record_count,81888,81888,PASS
+record_id_unique,True,True,PASS
+record_id_non_blank,0,0,PASS
+exact_text_sha256_non_blank,0,0,PASS
+normalized_text_sha256_non_blank,0,0,PASS
+casefold_text_sha256_non_blank,0,0,PASS
+template_text_sha256_non_blank,0,0,PASS
+split_group_id_no_missing,0,0,PASS
+unique_split_group_id,72998,72998,PASS
+"label_set=={0,1}","{'0', '1'}","['0', '1']",PASS
+source_count==6,6,6,PASS
+source_names_match_expected,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+email_text_non_blank,0,0,PASS

@@ -1,0 +1,13 @@
+analysis,model_key,metric,value
+source_macro,random_forest,equal_source_macro_accuracy,0.9776404797075604
+source_macro,xgboost,equal_source_macro_accuracy,0.9764261915655618
+source_macro,linear_svm,equal_source_macro_accuracy,0.9791243697729124
+group_weighted,random_forest,equal_group_accuracy,0.9732771958098309
+group_weighted,xgboost,equal_group_accuracy,0.9750684931506848
+group_weighted,linear_svm,equal_group_accuracy,0.9818646253021756
+preprocessing:PRIMARY_CONSERVATIVE,random_forest,f1_mean,0.9750038590906436
+preprocessing:PRIMARY_CONSERVATIVE,xgboost,f1_mean,0.9768869334369916
+preprocessing:PRIMARY_CONSERVATIVE,linear_svm,f1_mean,0.9826792225620656
+preprocessing:AGGRESSIVE_SENSITIVITY,random_forest,f1_mean,0.97095148353732
+preprocessing:AGGRESSIVE_SENSITIVITY,xgboost,f1_mean,0.9722692816245068
+preprocessing:AGGRESSIVE_SENSITIVITY,linear_svm,f1_mean,0.967052470153115

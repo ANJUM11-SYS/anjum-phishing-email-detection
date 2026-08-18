@@ -1,0 +1,2 @@
+T2-R1 STATUS: PASS_FOR_T3
+T3 remains blocked until independent review of the saved T2-R1 evidence.

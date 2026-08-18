@@ -1,0 +1,3 @@
+pipeline,unicode_nfkc,casefold,collapse_whitespace,remove_urls,remove_email_addresses,remove_digits,remove_punctuation,stemming,lemmatization,role
+PRIMARY_CONSERVATIVE,True,True,True,False,False,False,False,False,False,Primary RF/XGBoost/SVM comparison
+AGGRESSIVE_SENSITIVITY,True,True,True,True,True,True,True,False,False,Later sensitivity analysis only

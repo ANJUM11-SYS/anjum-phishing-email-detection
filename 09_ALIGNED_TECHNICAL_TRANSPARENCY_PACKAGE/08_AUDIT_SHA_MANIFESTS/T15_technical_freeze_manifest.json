@@ -1,0 +1,86 @@
+{
+  "T14_release_locks": {
+    "gate_sha256": "1c9c3ed9e8a190b4170c930a96328ffa6b9be81efbb33cdec3d3f2d47c64325d",
+    "gate_status": "T14 STATUS: PASS_FOR_T15",
+    "manifest_sha256": "c19f94be6c6dd3bc12b843eecf4f866ffc9f6c3beb65dba20ac1fa35b7f18cff",
+    "post_sha256": "c1ffe5738864ca2d89fba0c2c4e91b263b330f42d761e867c87727b249eeef19",
+    "postwrite_rows": 23,
+    "validation_rows": 132,
+    "validation_sha256": "a24a6327cd371ce5f242a542081296d20a52d16c682c024169455ded0743d1ca"
+  },
+  "audit_core_files": {
+    "T15_technical_closure_protocol.json": {
+      "bytes": 493,
+      "sha256": "21589dc5975b7f79dd1cf7725d40a381245903179e86f3f014c23c37e5799789"
+    },
+    "T15_validation_checks.csv": {
+      "bytes": 11930,
+      "sha256": "15d5847bd7397ff1457bf9d4c8b29352e511f7add8cdcd122042d9887a6db3b5"
+    }
+  },
+  "controls": {
+    "model_fit": false,
+    "model_inference": false,
+    "model_selection": false,
+    "prior_evidence_modified": false,
+    "raw_locked_test_opened": false,
+    "threshold_optimisation": false
+  },
+  "created_utc": "2026-07-28T13:42:20Z",
+  "result_files": {
+    "T15_T14_independent_rehash.csv": {
+      "bytes": 5672,
+      "sha256": "f91a333735b0b8d56074937ccbc4fc9abbac34edacc8ef3c36fe6290bf2d574c"
+    },
+    "T15_claim_boundary_register.csv": {
+      "bytes": 1050,
+      "sha256": "63a965d58ad7d29631375d34b0722bbaad9ba9a796d02d8d4e361f23dad447b0"
+    },
+    "T15_final_confusion_snapshot.csv": {
+      "bytes": 196,
+      "sha256": "e43aac5a518f6005a78cdea2b14734c14f75fe3d9acb408a1d96c7416baaeb12"
+    },
+    "T15_final_cv_snapshot.csv": {
+      "bytes": 1065,
+      "sha256": "4a952e34f90af0d7865245eeeb01e8f664649f14973c216bc48831f670ef3250"
+    },
+    "T15_final_error_snapshot.csv": {
+      "bytes": 780,
+      "sha256": "82662461dfa80ff088ea94fda3605b1b8fb3f7bcf99e5c3c9d9e28cbcaa804e0"
+    },
+    "T15_final_evidence_index.csv": {
+      "bytes": 3455,
+      "sha256": "8be158451c5e62e65da56c4c58b95a490a64d9e29871e03ea856b661704d6ce3"
+    },
+    "T15_final_holdout_metrics_snapshot.csv": {
+      "bytes": 511,
+      "sha256": "dcc39e5d39c4695ae1f31e004c9d792199c9aaafbfd5c7c9e2475e0ed6698312"
+    },
+    "T15_final_model_selection_snapshot.csv": {
+      "bytes": 10773,
+      "sha256": "410f1495b94c303813bc0a2944361315f6b448e49ea756d80b14a2cdce9dfff0"
+    },
+    "T15_final_robustness_snapshot.csv": {
+      "bytes": 884,
+      "sha256": "178b5f30d58ba50acbefda3c5e0f4615f09f4b62ea61ffded67fe0cae0323b0a"
+    },
+    "T15_final_runtime_snapshot.csv": {
+      "bytes": 353,
+      "sha256": "aae67506e0f7fda101ab5cb9c250e7c580bcf361f17d959411a220fd4bc7307b"
+    },
+    "T15_final_statistics_snapshot.csv": {
+      "bytes": 2540,
+      "sha256": "d9bb2f65985ef91788a74c11c35126bf4442897a3cd8573e3a8687d294a79d20"
+    },
+    "T15_rq_evidence_map.csv": {
+      "bytes": 1215,
+      "sha256": "6f1ae7cadc842528e221774a57a1b919b16dddb8493b17a765b6211a09d2e84c"
+    },
+    "T15_stage_gate_ledger.csv": {
+      "bytes": 988,
+      "sha256": "e265a7f9b83cccb4a063983fcd05552e7f3c7b4969a5ac06544fac53db0ddca1"
+    }
+  },
+  "stage": "T15",
+  "status_before_drive_commit": "LOCAL_CLOSURE_COMPLETE"
+}

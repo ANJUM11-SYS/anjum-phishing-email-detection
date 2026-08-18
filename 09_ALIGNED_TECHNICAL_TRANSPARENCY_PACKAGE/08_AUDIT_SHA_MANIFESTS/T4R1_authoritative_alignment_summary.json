@@ -1,0 +1,52 @@
+{
+  "stage": "T4-R1",
+  "status": "PASS_FOR_T5R1",
+  "timestamp_utc": "2026-07-24T14:17:09.404550+00:00",
+  "authoritative_package": {
+    "assembled_gzip_sha256": "6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e",
+    "uncompressed_csv_sha256": "ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13",
+    "records": 81888,
+    "split_groups": 72998
+  },
+  "alignment": {
+    "old_t4_records": 81888,
+    "authoritative_records": 81888,
+    "max_source_share_shift_percentage_points": 0.0012211801484962592,
+    "old_t4_cramers_v": 0.3043494176894405,
+    "authoritative_cramers_v": 0.3043671491175735,
+    "cramers_v_absolute_delta": 1.773142813299433e-05
+  },
+  "stability_checks": {
+    "class_counts_identical": true,
+    "class_share_max_shift_le_0_01pp": true,
+    "source_share_max_shift_le_0_05pp": true,
+    "cramers_v_absolute_delta_le_0_005": true,
+    "class_median_character_delta_le_5": true,
+    "class_median_word_delta_le_2": true
+  },
+  "gate_checks": {
+    "t3_package_manifest_verified": true,
+    "t3_gate_pass_for_t4": true,
+    "all_four_part_hashes_and_sizes_match": true,
+    "assembled_gzip_hash_matches_manifest": true,
+    "decompressed_csv_hash_matches_manifest": true,
+    "authoritative_records_equal_manifest_81888": true,
+    "authoritative_split_groups_equal_manifest_72998": true,
+    "authoritative_record_ids_unique": true,
+    "authoritative_casefold_fingerprints_unique": true,
+    "authoritative_split_group_id_complete": true,
+    "authoritative_binary_labels_both_present": true,
+    "authoritative_six_sources_present": true,
+    "authoritative_no_empty_text": true,
+    "stability_class_counts_identical": true,
+    "stability_class_share_max_shift_le_0_01pp": true,
+    "stability_source_share_max_shift_le_0_05pp": true,
+    "stability_cramers_v_absolute_delta_le_0_005": true,
+    "stability_class_median_character_delta_le_5": true,
+    "stability_class_median_word_delta_le_2": true,
+    "five_authoritative_figures_generated": true,
+    "no_raw_email_text_exported": true,
+    "no_split_tfidf_or_model_fitting_performed": true
+  },
+  "methodological_conclusion": "Earlier T4 descriptive conclusions are considered stable only if every pre-declared alignment tolerance passes. The authoritative grouped T3 release becomes the sole source for all subsequent experimental stages."
+}

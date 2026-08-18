@@ -1,0 +1,4 @@
+model_key,model,selected_candidate_id,tn,fp,fn,tp
+random_forest,Random Forest,RF06,7685,255,185,8508
+xgboost,XGBoost,XGB05,7673,267,130,8563
+linear_svm,Linear SVM,SVM01_BASELINE,7714,226,134,8559

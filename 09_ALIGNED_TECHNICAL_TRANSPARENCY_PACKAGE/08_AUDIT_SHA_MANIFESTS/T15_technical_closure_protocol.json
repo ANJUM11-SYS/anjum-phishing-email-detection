@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-07-28T13:42:20Z",
+  "evidence_index_files": 19,
+  "model_fit": false,
+  "model_inference": false,
+  "model_selection": false,
+  "new_experiment": false,
+  "purpose": "Final technical evidence consolidation and reproducibility freeze.",
+  "raw_locked_test_opened": false,
+  "release_target": "T15 STATUS: PASS_FOR_REPORT_BUILD",
+  "stage": "T15",
+  "t14_independent_rehash_rows": 23,
+  "threshold_optimisation": false,
+  "upstream_release": "T14 STATUS: PASS_FOR_T15"
+}

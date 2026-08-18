@@ -1,0 +1,153 @@
+check,expected,actual,status
+active Drive mount,True,True,PASS
+project root exists,True,True,PASS
+audit directory exists,True,True,PASS
+split directory exists,True,True,PASS
+model root exists,True,True,PASS
+T11 access sentinel absent before first run,True,True,PASS
+T11 gate absent before first run,True,True,PASS
+no pre-existing T11 result artefacts,0,0,PASS
+no pre-existing T11 feature artefacts,0,0,PASS
+prerequisite exists:T10_GATE.txt,True,True,PASS
+prerequisite exists:T10_selected_hyperparameters.json,True,True,PASS
+prerequisite exists:T10_final_model_manifest.json,True,True,PASS
+prerequisite exists:T10_candidate_summary.csv,True,True,PASS
+prerequisite exists:T6R3_split_lock_manifest.json,True,True,PASS
+prerequisite exists:T7R1_feature_engineering_manifest.json,True,True,PASS
+prerequisite exists:T7R1_tfidf_vectorizer.joblib,True,True,PASS
+prerequisite exists:T6R3_test_LOCKED.csv.gz,True,True,PASS
+prerequisite exists:T10_random_forest_tuned.joblib,True,True,PASS
+prerequisite exists:T10_xgboost_tuned.joblib,True,True,PASS
+prerequisite exists:T10_xgboost_tuned.json,True,True,PASS
+prerequisite exists:T10_linear_svm_tuned.joblib,True,True,PASS
+T10 prerequisite gate,T10 STATUS: PASS_FOR_T11,T10 STATUS: PASS_FOR_T11,PASS
+upstream SHA256:T6R3_split_lock_manifest.json,c27d7a70ac5ad8fa74a7730d43c5d9510b0b5877c11aafd5d8bbc8ff56179f6e,c27d7a70ac5ad8fa74a7730d43c5d9510b0b5877c11aafd5d8bbc8ff56179f6e,PASS
+upstream SHA256:T7R1_feature_engineering_manifest.json,924f786f97ef321ee8b99f6de7545c209740aba6d79aa4e927dae6c62d81dccd,924f786f97ef321ee8b99f6de7545c209740aba6d79aa4e927dae6c62d81dccd,PASS
+upstream SHA256:T10_selected_hyperparameters.json,deeff2f7e895e423040ccb6bf8cd5fe46b8713ce512e26bca5d66bed2bf10fc9,deeff2f7e895e423040ccb6bf8cd5fe46b8713ce512e26bca5d66bed2bf10fc9,PASS
+upstream SHA256:T10_final_model_manifest.json,61c5003bb121a3d2f2c33927c0d49fc3e1c7704a8425434240431bf1a1427de5,61c5003bb121a3d2f2c33927c0d49fc3e1c7704a8425434240431bf1a1427de5,PASS
+upstream SHA256:T10_candidate_summary.csv,368cad2102ac534f2b40008650340fcce9c534356f67c85f2d91385eb0d3399c,368cad2102ac534f2b40008650340fcce9c534356f67c85f2d91385eb0d3399c,PASS
+upstream SHA256:T7R1_tfidf_vectorizer.joblib,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,PASS
+upstream SHA256:T10_random_forest_tuned.joblib,20ada0a319b40053469da6cd3fea12b322176f9c2b2e8007a69abedf5a475fcb,20ada0a319b40053469da6cd3fea12b322176f9c2b2e8007a69abedf5a475fcb,PASS
+upstream SHA256:T10_xgboost_tuned.joblib,84ff1a0e645ca9c9fe21cd9f1e8b71ebf6242d6f93f998ecc904cb4cf34d34f9,84ff1a0e645ca9c9fe21cd9f1e8b71ebf6242d6f93f998ecc904cb4cf34d34f9,PASS
+upstream SHA256:T10_xgboost_tuned.json,9c9fed7975881be4838cee449072310b6fbd4316e68f9473534ead4b265dee0e,9c9fed7975881be4838cee449072310b6fbd4316e68f9473534ead4b265dee0e,PASS
+upstream SHA256:T10_linear_svm_tuned.joblib,7382084ea15c13aee028f1773b0978c295c0fa1ec5a41ba02a19b213545d68ec,7382084ea15c13aee028f1773b0978c295c0fa1ec5a41ba02a19b213545d68ec,PASS
+software:python,3.12.13,3.12.13,PASS
+software:numpy,2.0.2,2.0.2,PASS
+software:pandas,2.2.2,2.2.2,PASS
+software:scipy,1.16.3,1.16.3,PASS
+software:scikit_learn,1.6.1,1.6.1,PASS
+software:xgboost,3.3.0,3.3.0,PASS
+software:joblib,1.5.3,1.5.3,PASS
+T6-R3 manifest status,T6-R3 STATUS: PASS_FOR_T7,T6-R3 STATUS: PASS_FOR_T7,PASS
+T6-R3 locked TEST SHA declared,c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438,c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438,PASS
+T10 manifest status,T10 STATUS: PASS_FOR_T11,T10 STATUS: PASS_FOR_T11,PASS
+T10 full TRAIN refit complete,True,True,PASS
+T10 locked holdout previously unopened,False,False,PASS
+T10 locked holdout previously untransformed,False,False,PASS
+all three models released to T11,True,True,PASS
+no pre-T11 cross-algorithm winner,False,False,PASS
+random_forest: selected candidate ID,RF06,RF06,PASS
+random_forest: selected parameters locked,"{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}","{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}",PASS
+xgboost: selected candidate ID,XGB05,XGB05,PASS
+xgboost: selected parameters locked,"{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}","{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}",PASS
+linear_svm: selected candidate ID,SVM01_BASELINE,SVM01_BASELINE,PASS
+linear_svm: selected parameters locked,"{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}","{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}",PASS
+T7-R1 manifest status,T7-R1 STATUS: PASS_FOR_T8,T7-R1 STATUS: PASS_FOR_T8,PASS
+T7 feature-order SHA lock,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,PASS
+T7 IDF SHA lock,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,PASS
+T10 candidate summary required columns,all present,[],PASS
+random_forest: selected candidate appears exactly once in T10 summary before TEST access,1,1,PASS
+xgboost: selected candidate appears exactly once in T10 summary before TEST access,1,1,PASS
+linear_svm: selected candidate appears exactly once in T10 summary before TEST access,1,1,PASS
+vectorizer feature count,5000,5000,PASS
+loaded vectorizer feature-order SHA,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,PASS
+loaded vectorizer IDF SHA,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,PASS
+random_forest: loaded model parameters,"{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}","{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}",PASS
+random_forest: n_features_in_,5000,5000,PASS
+xgboost: loaded model parameters,"{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}","{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}",PASS
+xgboost: n_features_in_,5000,5000,PASS
+linear_svm: loaded model parameters,"{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}","{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}",PASS
+linear_svm: n_features_in_,5000,5000,PASS
+Random Forest fitted trees,200,200,PASS
+Random Forest observed max depth <=40,<=40,40,PASS
+XGBoost boosted rounds,200,200,PASS
+Linear SVM coefficient shape,"(1, 5000)","(1, 5000)",PASS
+Linear SVM converged before max_iter,<5000,74,PASS
+random_forest: synthetic probe prediction length,3,3,PASS
+random_forest: synthetic probe score length,3,3,PASS
+random_forest: synthetic probe finite scores,True,True,PASS
+xgboost: synthetic probe prediction length,3,3,PASS
+xgboost: synthetic probe score length,3,3,PASS
+xgboost: synthetic probe finite scores,True,True,PASS
+linear_svm: synthetic probe prediction length,3,3,PASS
+linear_svm: synthetic probe score length,3,3,PASS
+linear_svm: synthetic probe finite scores,True,True,PASS
+T11 access sentinel written before TEST read,True,True,PASS
+locked TEST file SHA256,c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438,c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438,PASS
+required locked TEST columns present,True,"['record_id', 'source_dataset', 'source_row_id', 'email_text', 'label', 'exact_text_sha256', 'normalized_text_sha256', 'casefold_text_sha256', 'template_text_sha256', 'split_group_id']",PASS
+locked TEST rows,16633,16633,PASS
+locked TEST groups,14600,14600,PASS
+locked TEST label0,7940,7940,PASS
+locked TEST label1,8693,8693,PASS
+locked TEST record IDs unique,True,True,PASS
+locked TEST all six sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+locked TEST record-ID set SHA,7fb944eb500a66426a1854d7ea8496bb3341f579e5e158cb64747e75368e321e,7fb944eb500a66426a1854d7ea8496bb3341f579e5e158cb64747e75368e321e,PASS
+locked TEST group set SHA,d0d13c535b80554e283119052943be69e14fe5851a0a7ac1194d6fe198c9663c,d0d13c535b80554e283119052943be69e14fe5851a0a7ac1194d6fe198c9663c,PASS
+locked TEST raw email text nonblank,True,True,PASS
+processed locked TEST empty rows,0,0,PASS
+locked TEST matrix CSR,True,True,PASS
+locked TEST matrix shape,"(16633, 5000)","(16633, 5000)",PASS
+locked TEST matrix dtype,float32,float32,PASS
+locked TEST matrix values finite,True,True,PASS
+all locked TEST rows preserved after transform,16633,16633,PASS
+nonzero locked TEST rows L2-normalized,True,True,PASS
+vectorizer feature SHA unchanged after TEST transform,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,PASS
+vectorizer IDF SHA unchanged after TEST transform,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,PASS
+random_forest: TEST prediction length,16633,16633,PASS
+random_forest: binary TEST predictions,True,"[0, 1]",PASS
+random_forest: TEST score length,16633,16633,PASS
+random_forest: finite TEST scores,True,True,PASS
+random_forest: probability score domain,"[0,1]",True,PASS
+random_forest: accuracy range,"[0,1]",0.9735465640594,PASS
+random_forest: precision range,"[0,1]",0.9709003765833618,PASS
+random_forest: recall range,"[0,1]",0.9787185091452894,PASS
+random_forest: f1 range,"[0,1]",0.9747937671860678,PASS
+random_forest: roc_auc range,"[0,1]",0.9964257990374722,PASS
+random_forest: pr_auc range,"[0,1]",0.9966899674132735,PASS
+random_forest: confusion total,16633,16633,PASS
+xgboost: TEST prediction length,16633,16633,PASS
+xgboost: binary TEST predictions,True,"[0, 1]",PASS
+xgboost: TEST score length,16633,16633,PASS
+xgboost: finite TEST scores,True,True,PASS
+xgboost: probability score domain,"[0,1]",True,PASS
+xgboost: accuracy range,"[0,1]",0.9761317862081405,PASS
+xgboost: precision range,"[0,1]",0.969762174405436,PASS
+xgboost: recall range,"[0,1]",0.985045438858852,PASS
+xgboost: f1 range,"[0,1]",0.9773440620898248,PASS
+xgboost: roc_auc range,"[0,1]",0.9972371151286784,PASS
+xgboost: pr_auc range,"[0,1]",0.9974677984627804,PASS
+xgboost: confusion total,16633,16633,PASS
+linear_svm: TEST prediction length,16633,16633,PASS
+linear_svm: binary TEST predictions,True,"[0, 1]",PASS
+linear_svm: TEST score length,16633,16633,PASS
+linear_svm: finite TEST scores,True,True,PASS
+linear_svm: accuracy range,"[0,1]",0.9783562796849636,PASS
+linear_svm: precision range,"[0,1]",0.9742743312464428,PASS
+linear_svm: recall range,"[0,1]",0.9845852985160474,PASS
+linear_svm: f1 range,"[0,1]",0.9794026776519053,PASS
+linear_svm: roc_auc range,"[0,1]",0.9975338882641323,PASS
+linear_svm: pr_auc range,"[0,1]",0.9977103796619144,PASS
+linear_svm: confusion total,16633,16633,PASS
+exactly three locked TEST metric rows,3,3,PASS
+exactly three confusion rows,3,3,PASS
+all three models evaluated,"{'linear_svm', 'random_forest', 'xgboost'}","{'linear_svm', 'random_forest', 'xgboost'}",PASS
+random_forest: selected candidate present once in T10 summary,1,1,PASS
+xgboost: selected candidate present once in T10 summary,1,1,PASS
+linear_svm: selected candidate present once in T10 summary,1,1,PASS
+CV-to-TEST descriptive comparison rows,18,18,PASS
+TEST results not used for selection,False,False,PASS
+prediction evidence rows,16633,16633,PASS
+prediction evidence record IDs unique,True,True,PASS
+raw email text excluded from prediction evidence,True,True,PASS
+raw email text excluded from TEST metadata export,True,True,PASS
+all T11 validation checks PASS before commit,True,True,PASS

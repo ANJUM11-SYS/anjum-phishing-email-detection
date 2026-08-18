@@ -1,0 +1,10 @@
+family,model_a_key,model_a,model_b_key,model_b,n_paired,both_correct,a_correct_b_wrong,a_wrong_b_correct,both_wrong,discordant_pairs
+primary_overall_correctness,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,16633,16072,121,164,276,285
+primary_overall_correctness,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,16633,16003,190,270,170,460
+primary_overall_correctness,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,16633,16029,207,244,153,451
+secondary_positive_detection,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,8693,8474,34,89,96,123
+secondary_positive_detection,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,8693,8444,64,115,70,179
+secondary_positive_detection,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,8693,8492,71,67,63,138
+secondary_negative_specificity,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,7940,7598,87,75,180,162
+secondary_negative_specificity,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,7940,7559,126,155,100,281
+secondary_negative_specificity,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,7940,7537,136,177,90,313

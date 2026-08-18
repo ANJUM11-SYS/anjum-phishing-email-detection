@@ -1,0 +1,90 @@
+check,expected,actual,status
+T7-R1 prerequisite gate,T7-R1 STATUS: PASS_FOR_T8,T7-R1 STATUS: PASS_FOR_T8,PASS
+T7 manifest stage,T7-R1,T7-R1,PASS
+T7 manifest status,T7-R1 STATUS: PASS_FOR_T8,T7-R1 STATUS: PASS_FOR_T8,PASS
+T6 selected candidate,441,441,PASS
+T6 train rows,65255,65255,PASS
+T6 train groups,58398,58398,PASS
+T6 label0,31314,31314,PASS
+T6 label1,33941,33941,PASS
+all T7 quality gates,True,True,PASS
+all T7 post-write gates,True,True,PASS
+T7 artefact count,9,9,PASS
+T7 live SHA:T7R1_train_tfidf.npz,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,PASS
+T7 live SHA:T7R1_train_metadata.csv,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,PASS
+T7 live SHA:T7R1_tfidf_vectorizer.joblib,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,PASS
+T7 live SHA:T7R1_vocabulary_and_idf.csv,881e03ee405083987a0ebdbea1b25651849214388749e1f6f31131df6fad02e3,881e03ee405083987a0ebdbea1b25651849214388749e1f6f31131df6fad02e3,PASS
+T7 live SHA:T7R1_tfidf_config.json,77c13de114094061328b800399744107fac7b3fb038c457c48bf2a88c23415d0,77c13de114094061328b800399744107fac7b3fb038c457c48bf2a88c23415d0,PASS
+T7 live SHA:T7R1_preprocessing_validation.csv,0fd129f8ebdcde7cb0f53723588c06df676cb9aa0c159a41e40174fd58124f25,0fd129f8ebdcde7cb0f53723588c06df676cb9aa0c159a41e40174fd58124f25,PASS
+T7 live SHA:T7R1_feature_statistics.csv,a4243d55c92b22b6f6a4615df871f58f66e1d83877153026ec8593249c5cdbf2,a4243d55c92b22b6f6a4615df871f58f66e1d83877153026ec8593249c5cdbf2,PASS
+T7 live SHA:T7R1_zero_vector_rows.csv,45317415227bf64458d20c13f765112b972ecba81821197d2a01d4c82ea8e292,45317415227bf64458d20c13f765112b972ecba81821197d2a01d4c82ea8e292,PASS
+T7 live SHA:T7R1_zero_vector_summary.csv,5a8f91c9f7cb3fca03de6d3ae940589e96ce2e5ee22c95b7ec87121a9fbee0fe,5a8f91c9f7cb3fca03de6d3ae940589e96ce2e5ee22c95b7ec87121a9fbee0fe,PASS
+matrix file SHA,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,PASS
+metadata file SHA,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,PASS
+vectorizer file SHA,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,PASS
+software:python,3.12.13,3.12.13,PASS
+software:numpy,2.0.2,2.0.2,PASS
+software:pandas,2.2.2,2.2.2,PASS
+software:scipy,1.16.3,1.16.3,PASS
+software:scikit_learn,1.6.1,1.6.1,PASS
+software:xgboost,3.3.0,3.3.0,PASS
+software:joblib,1.5.3,1.5.3,PASS
+matrix shape,"(65255, 5000)","(65255, 5000)",PASS
+matrix dtype,float32,float32,PASS
+matrix nnz,8358192,8358192,PASS
+matrix finite,True,True,PASS
+matrix semantic SHA,68846166681fdc6135b3f1003797fa9a1bf4a074da0c5510cdd4bcad2832caf8,68846166681fdc6135b3f1003797fa9a1bf4a074da0c5510cdd4bcad2832caf8,PASS
+metadata rows,65255,65255,PASS
+metadata columns,"['record_id', 'source_dataset', 'label', 'split_group_id']","['record_id', 'source_dataset', 'label', 'split_group_id']",PASS
+record IDs unique,True,True,PASS
+groups,58398,58398,PASS
+label0,31314,31314,PASS
+label1,33941,33941,PASS
+binary labels,"[0, 1]","[0, 1]",PASS
+six sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+record-order SHA,cb690c0c47a293bdc4b756c3c58001713c0bd5bd74c7b053e7fd477be6c45fc6,cb690c0c47a293bdc4b756c3c58001713c0bd5bd74c7b053e7fd477be6c45fc6,PASS
+zero-vector rows,54,54,PASS
+feature-order SHA,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036,PASS
+IDF SHA,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9,PASS
+contract:locked_holdout_content_accessed,False,False,PASS
+contract:locked_holdout_transformed,False,False,PASS
+contract:cross_validation_performed,False,False,PASS
+contract:hyperparameter_tuning_performed,False,False,PASS
+contract:generalisation_metrics_computed,False,False,PASS
+contract:model_ranking_performed,False,False,PASS
+contract:baseline_parameters_selected_from_performance,False,False,PASS
+Random Forest:no convergence warning,False,False,PASS
+Random Forest:features,5000,5000,PASS
+Random Forest:classes,"[0, 1]","[0, 1]",PASS
+Random Forest:probe predictions,True,True,PASS
+Random Forest:probe scores finite,True,True,PASS
+Random Forest:score domain,True,True,PASS
+Random Forest:zero rows predictable,True,True,PASS
+RF estimators,100,100,PASS
+RF max depth <=20,True,True,PASS
+Random Forest:reload predictions,True,True,PASS
+Random Forest:reload score interface,predict_proba_positive,predict_proba_positive,PASS
+Random Forest:reload scores,True,True,PASS
+XGBoost:no convergence warning,False,False,PASS
+XGBoost:features,5000,5000,PASS
+XGBoost:classes,"[0, 1]","[0, 1]",PASS
+XGBoost:probe predictions,True,True,PASS
+XGBoost:probe scores finite,True,True,PASS
+XGBoost:score domain,True,True,PASS
+XGBoost:zero rows predictable,True,True,PASS
+XGB boosted rounds,100,100,PASS
+XGBoost:reload predictions,True,True,PASS
+XGBoost:reload score interface,predict_proba_positive,predict_proba_positive,PASS
+XGBoost:reload scores,True,True,PASS
+Linear SVM:no convergence warning,False,False,PASS
+Linear SVM:features,5000,5000,PASS
+Linear SVM:classes,"[0, 1]","[0, 1]",PASS
+Linear SVM:probe predictions,True,True,PASS
+Linear SVM:probe scores finite,True,True,PASS
+Linear SVM:score domain,True,True,PASS
+Linear SVM:zero rows predictable,True,True,PASS
+SVM converged,True,True,PASS
+SVM coefficient shape,"(1, 5000)","(1, 5000)",PASS
+Linear SVM:reload predictions,True,True,PASS
+Linear SVM:reload score interface,decision_function,decision_function,PASS
+Linear SVM:reload scores,True,True,PASS

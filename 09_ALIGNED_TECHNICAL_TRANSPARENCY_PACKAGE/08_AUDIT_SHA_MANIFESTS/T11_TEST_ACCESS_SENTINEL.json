@@ -1,0 +1,19 @@
+{
+  "authorization": "T10 STATUS: PASS_FOR_T11",
+  "created_utc": "2026-07-27T13:27:05Z",
+  "expected_locked_test_sha256": "c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438",
+  "locked_test_filename": "T6R3_test_LOCKED.csv.gz",
+  "prohibited_after_access": [
+    "hyperparameter changes",
+    "threshold tuning",
+    "preprocessing changes",
+    "TF-IDF refitting",
+    "model retraining based on TEST results",
+    "candidate selection based on TEST results",
+    "repeated TEST evaluation to improve performance"
+  ],
+  "purpose": "Final one-time holdout transformation and evaluation of the three T10-locked models only.",
+  "stage": "T11",
+  "test_file_read_operations_planned": 1,
+  "title": "One-Time Locked Holdout Access Sentinel"
+}

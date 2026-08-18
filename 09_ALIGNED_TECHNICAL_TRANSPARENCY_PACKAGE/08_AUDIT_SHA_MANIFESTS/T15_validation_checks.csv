@@ -1,0 +1,111 @@
+check,expected,actual,status
+exists:T14_GATE.txt,True,True,PASS
+exists:T14_post_write_verification.csv,True,True,PASS
+exists:T14_robustness_manifest.json,True,True,PASS
+exists:T14_validation_checks.csv,True,True,PASS
+T14 gate status,T14 STATUS: PASS_FOR_T15,T14 STATUS: PASS_FOR_T15,PASS
+T14 gate SHA-256,1c9c3ed9e8a190b4170c930a96328ffa6b9be81efbb33cdec3d3f2d47c64325d,1c9c3ed9e8a190b4170c930a96328ffa6b9be81efbb33cdec3d3f2d47c64325d,PASS
+T14 post-write SHA-256,c1ffe5738864ca2d89fba0c2c4e91b263b330f42d761e867c87727b249eeef19,c1ffe5738864ca2d89fba0c2c4e91b263b330f42d761e867c87727b249eeef19,PASS
+T14 manifest SHA-256,c19f94be6c6dd3bc12b843eecf4f866ffc9f6c3beb65dba20ac1fa35b7f18cff,c19f94be6c6dd3bc12b843eecf4f866ffc9f6c3beb65dba20ac1fa35b7f18cff,PASS
+T14 validation SHA-256,a24a6327cd371ce5f242a542081296d20a52d16c682c024169455ded0743d1ca,a24a6327cd371ce5f242a542081296d20a52d16c682c024169455ded0743d1ca,PASS
+T14 validation row count,132,132,PASS
+T14 validation all PASS,True,{'PASS': 132},PASS
+T14 post-write row count,23,23,PASS
+T14 post-write all PASS,True,{'PASS': 23},PASS
+T14 post-write expected SHA equals Drive SHA,True,True,PASS
+T14 independent rehash:Figure_T14_01_Source_Error_Robustness.png,9f6d48e0b4b54bfa60e4bead0b20df9f24e5ccefd341bd15e832aaaa9c4cdf63,9f6d48e0b4b54bfa60e4bead0b20df9f24e5ccefd341bd15e832aaaa9c4cdf63,PASS
+T14 independent rehash:Figure_T14_02_Group_Cluster_Bootstrap_Accuracy_Differences.png,ac900da1948cf1bac38ae7a47648eeb5e3e5cc6d69059e8f6bd689492a627ca6,ac900da1948cf1bac38ae7a47648eeb5e3e5cc6d69059e8f6bd689492a627ca6,PASS
+T14 independent rehash:Figure_T14_03_Preprocessing_Sensitivity_F1.png,064def988d9472c635f2507f7afc3e6b5d881f19e3ed4e277bd96d7b429de925,064def988d9472c635f2507f7afc3e6b5d881f19e3ed4e277bd96d7b429de925,PASS
+T14 independent rehash:T14_aggressive_collision_audit.csv,b93acba0b7d3cc5f9e9b9624dd5700955c9652da321712bcc5e9d5a087e547f9,b93acba0b7d3cc5f9e9b9624dd5700955c9652da321712bcc5e9d5a087e547f9,PASS
+T14 independent rehash:T14_aggressive_collision_clusters.csv.gz,2cd7237362226d16f0ad267df239a038cc3e8e3878e93f1118421ed60c79ff8a,2cd7237362226d16f0ad267df239a038cc3e8e3878e93f1118421ed60c79ff8a,PASS
+T14 independent rehash:T14_cluster_bootstrap_pairwise.csv,7413021e8a50353fa2d98f940267cf1be9f2d50da586a318f6e4c1bc59cd7ba5,7413021e8a50353fa2d98f940267cf1be9f2d50da586a318f6e4c1bc59cd7ba5,PASS
+T14 independent rehash:T14_group_weighted_metrics.csv,aae4420bb9491df129160d0723925c0c3640340419f6fee4a3502767bb85babb,aae4420bb9491df129160d0723925c0c3640340419f6fee4a3502767bb85babb,PASS
+T14 independent rehash:T14_leave_one_source_out.csv,2c0226d14b2082fb4943537de726dd7ad7a41bd2b623717a472991c7bf32180e,2c0226d14b2082fb4943537de726dd7ad7a41bd2b623717a472991c7bf32180e,PASS
+T14 independent rehash:T14_preprocessing_descriptive_ranking.csv,0985a927b41a1cb5d19cb08d36860b37cdb5b8aeab661899051336d0f5fb3dd6,0985a927b41a1cb5d19cb08d36860b37cdb5b8aeab661899051336d0f5fb3dd6,PASS
+T14 independent rehash:T14_preprocessing_sensitivity_deltas.csv,741028ece8dcb8dec7dca6830ba0b49ae9d53d3345b723c40e95158eaffb03cc,741028ece8dcb8dec7dca6830ba0b49ae9d53d3345b723c40e95158eaffb03cc,PASS
+T14 independent rehash:T14_preprocessing_sensitivity_fold_metrics.csv,a482451a7a4d919c4c4e16f27d626a677094db722976dd4e0a19ee6de931f617,a482451a7a4d919c4c4e16f27d626a677094db722976dd4e0a19ee6de931f617,PASS
+T14 independent rehash:T14_preprocessing_sensitivity_summary.csv,4563a8576c4115f818597d5779864078cf679551fcd64a21e6b0eefe79a03141,4563a8576c4115f818597d5779864078cf679551fcd64a21e6b0eefe79a03141,PASS
+T14 independent rehash:T14_robustness_summary.csv,6e7208515b0ac62f22313b85a995bb7709e0fdf2df80ec33515464d6b281e678,6e7208515b0ac62f22313b85a995bb7709e0fdf2df80ec33515464d6b281e678,PASS
+T14 independent rehash:T14_sensitivity_feature_audit.csv,058b88cb1c3dd9fc218e4b5273f52ecaba8c784f52b90bdd7f2d7344ad47f41e,058b88cb1c3dd9fc218e4b5273f52ecaba8c784f52b90bdd7f2d7344ad47f41e,PASS
+T14 independent rehash:T14_sensitivity_fold_assignments.csv.gz,badb943377431185cd81428051eef3ffaa44b7238982a5adce4e12c7f52a74d2,badb943377431185cd81428051eef3ffaa44b7238982a5adce4e12c7f52a74d2,PASS
+T14 independent rehash:T14_sensitivity_fold_audit.csv,0f388c3473d6b835acc2da4377aa871995ec923bab809f4bcdf19336b822a948,0f388c3473d6b835acc2da4377aa871995ec923bab809f4bcdf19336b822a948,PASS
+T14 independent rehash:T14_sensitivity_group_assignments.csv.gz,15839a8cfb2dd9908e1c04c35fc60f111710ac2fa5a4ac08a56be588387e88b8,15839a8cfb2dd9908e1c04c35fc60f111710ac2fa5a4ac08a56be588387e88b8,PASS
+T14 independent rehash:T14_source_macro_summary.csv,2c0fbd5c22bfad56f7b703b62c10ec163a50356e5fc4395dc2e79fdfc315c5b7,2c0fbd5c22bfad56f7b703b62c10ec163a50356e5fc4395dc2e79fdfc315c5b7,PASS
+T14 independent rehash:T14_source_rank_stability.csv,335898c076318edffa1c367e5981e3eaa748639170bea93bb59f5d07ee80b3a2,335898c076318edffa1c367e5981e3eaa748639170bea93bb59f5d07ee80b3a2,PASS
+T14 independent rehash:T14_source_robustness.csv,73309e12ddb99f6ab7d53cee34e608aaa2e1cd2ce0ad09113b6c0742e4a8741e,73309e12ddb99f6ab7d53cee34e608aaa2e1cd2ce0ad09113b6c0742e4a8741e,PASS
+T14 independent rehash:T14_robustness_protocol.json,b06744ec5f7bc4820236796f08ab46681932ee8255a99dec7c57e1afd8086143,b06744ec5f7bc4820236796f08ab46681932ee8255a99dec7c57e1afd8086143,PASS
+T14 independent rehash:T14_validation_checks.csv,a24a6327cd371ce5f242a542081296d20a52d16c682c024169455ded0743d1ca,a24a6327cd371ce5f242a542081296d20a52d16c682c024169455ded0743d1ca,PASS
+T14 independent rehash:T14_robustness_manifest.json,c19f94be6c6dd3bc12b843eecf4f866ffc9f6c3beb65dba20ac1fa35b7f18cff,c19f94be6c6dd3bc12b843eecf4f866ffc9f6c3beb65dba20ac1fa35b7f18cff,PASS
+stage gate exists:T6R3_GATE.txt,True,True,PASS
+stage gate PASS:T6R3_GATE.txt,True,T6-R3 STATUS: PASS_FOR_T7,PASS
+stage gate exists:T7R1_GATE.txt,True,True,PASS
+stage gate PASS:T7R1_GATE.txt,True,T7-R1 STATUS: PASS_FOR_T8,PASS
+stage gate exists:T8_GATE.txt,True,True,PASS
+stage gate PASS:T8_GATE.txt,True,T8 STATUS: PASS_FOR_T9,PASS
+stage gate exists:T9_GATE.txt,True,True,PASS
+stage gate PASS:T9_GATE.txt,True,T9 STATUS: PASS_FOR_T10,PASS
+stage gate exists:T10_GATE.txt,True,True,PASS
+stage gate PASS:T10_GATE.txt,True,T10 STATUS: PASS_FOR_T11,PASS
+stage gate exists:T11_GATE.txt,True,True,PASS
+stage gate PASS:T11_GATE.txt,True,T11 STATUS: PASS_FOR_T12,PASS
+stage gate exists:T12_GATE.txt,True,True,PASS
+stage gate PASS:T12_GATE.txt,True,T12 STATUS: PASS_FOR_T13,PASS
+stage gate exists:T13_GATE.txt,True,True,PASS
+stage gate PASS:T13_GATE.txt,True,T13 STATUS: PASS_FOR_T14,PASS
+stage gate exists:T14_GATE.txt,True,True,PASS
+stage gate PASS:T14_GATE.txt,True,T14 STATUS: PASS_FOR_T15,PASS
+no pre-existing T15 gate,False,False,PASS
+final evidence exists:03_RESULTS/T9_CROSS_VALIDATION/T9_cv_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T10_HYPERPARAMETER_TUNING/T10_selection_trace.csv,True,True,PASS
+final evidence exists:01_DATA/03_AUDIT_REPORTS/T10_selected_hyperparameters.json,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_locked_test_metrics.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_confusion_matrices.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_model_runtime.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_cv_to_test_comparison.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_error_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_fn_overlap_patterns.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_source_error_rates.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_cochran_q_overall.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_primary_overall_mcnemar.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_all_hypotheses_with_multiplicity.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_statistical_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_robustness_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_cluster_bootstrap_pairwise.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_preprocessing_sensitivity_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_preprocessing_sensitivity_deltas.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_source_rank_stability.csv,True,True,PASS
+final evidence index rows,19,19,PASS
+RQ evidence rows,4,4,PASS
+claim-boundary rows,6,6,PASS
+T14 independent rehash rows,23,23,PASS
+all T14 independent rehashes PASS,True,{'PASS': 23},PASS
+all historical gates remain PASS,True,"['T6-R3 STATUS: PASS_FOR_T7', 'T7-R1 STATUS: PASS_FOR_T8', 'T8 STATUS: PASS_FOR_T9', 'T9 STATUS: PASS_FOR_T10', 'T10 STATUS: PASS_FOR_T11', 'T11 STATUS: PASS_FOR_T12', 'T12 STATUS: PASS_FOR_T13', 'T13 STATUS: PASS_FOR_T14', 'T14 STATUS: PASS_FOR_T15']",PASS
+all indexed evidence marked authoritative,True,True,PASS
+all accumulated T15 validation checks PASS,True,{'PASS': 82},PASS
+final evidence exists:03_RESULTS/T9_CROSS_VALIDATION/T9_cv_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T10_HYPERPARAMETER_TUNING/T10_selection_trace.csv,True,True,PASS
+final evidence exists:01_DATA/03_AUDIT_REPORTS/T10_selected_hyperparameters.json,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_locked_test_metrics.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_confusion_matrices.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_model_runtime.csv,True,True,PASS
+final evidence exists:03_RESULTS/T11_LOCKED_HOLDOUT_EVALUATION/T11_cv_to_test_comparison.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_error_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_fn_overlap_patterns.csv,True,True,PASS
+final evidence exists:03_RESULTS/T12_FALSE_NEGATIVE_ERROR_ANALYSIS/T12_source_error_rates.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_cochran_q_overall.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_primary_overall_mcnemar.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_all_hypotheses_with_multiplicity.csv,True,True,PASS
+final evidence exists:03_RESULTS/T13_PAIRED_STATISTICAL_SIGNIFICANCE/T13_statistical_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_robustness_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_cluster_bootstrap_pairwise.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_preprocessing_sensitivity_summary.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_preprocessing_sensitivity_deltas.csv,True,True,PASS
+final evidence exists:03_RESULTS/T14_ROBUSTNESS_SENSITIVITY/T14_source_rank_stability.csv,True,True,PASS
+final evidence index rows,19,19,PASS
+RQ evidence rows,4,4,PASS
+claim-boundary rows,6,6,PASS
+T14 independent rehash rows,23,23,PASS
+all T14 independent rehashes PASS,True,{'PASS': 23},PASS
+all historical gates remain PASS,True,"['T6-R3 STATUS: PASS_FOR_T7', 'T7-R1 STATUS: PASS_FOR_T8', 'T8 STATUS: PASS_FOR_T9', 'T9 STATUS: PASS_FOR_T10', 'T10 STATUS: PASS_FOR_T11', 'T11 STATUS: PASS_FOR_T12', 'T12 STATUS: PASS_FOR_T13', 'T13 STATUS: PASS_FOR_T14', 'T14 STATUS: PASS_FOR_T15']",PASS
+all indexed evidence marked authoritative,True,True,PASS
+all accumulated T15 validation checks PASS,True,{'PASS': 109},PASS

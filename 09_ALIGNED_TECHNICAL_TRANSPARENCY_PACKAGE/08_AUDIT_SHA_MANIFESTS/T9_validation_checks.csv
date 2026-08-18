@@ -1,0 +1,277 @@
+check,expected,actual,status
+T8 gate exists,True,True,PASS
+T8 prerequisite gate,T8 STATUS: PASS_FOR_T9,T8 STATUS: PASS_FOR_T9,PASS
+T8 model specification exists,True,True,PASS
+T8 model specification SHA256,ebec4fa3becae72adaa8a4c36472c9d90f41699af2834bb8bfd49185d369659c,ebec4fa3becae72adaa8a4c36472c9d90f41699af2834bb8bfd49185d369659c,PASS
+three baseline model specifications,"{'xgboost', 'linear_svm', 'random_forest'}","{'xgboost', 'linear_svm', 'random_forest'}",PASS
+T6-R3 TRAIN exists,True,True,PASS
+T6-R3 TRAIN SHA256,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,PASS
+T7-R1 metadata exists,True,True,PASS
+T7-R1 metadata SHA256,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,PASS
+software:python,3.12.13,3.12.13,PASS
+software:numpy,2.0.2,2.0.2,PASS
+software:pandas,2.2.2,2.2.2,PASS
+software:scipy,1.16.3,1.16.3,PASS
+software:scikit_learn,1.6.1,1.6.1,PASS
+software:xgboost,3.3.0,3.3.0,PASS
+software:joblib,1.5.3,1.5.3,PASS
+required TRAIN columns present,True,True,PASS
+TRAIN rows,65255,65255,PASS
+TRAIN groups,58398,58398,PASS
+TRAIN label0,31314,31314,PASS
+TRAIN label1,33941,33941,PASS
+TRAIN sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+TRAIN record IDs unique,True,True,PASS
+binary labels only,True,True,PASS
+raw email text non-null,True,True,PASS
+raw email text nonblank,True,True,PASS
+raw TRAIN aligns with T7-R1 metadata:record_id,True,exact ordered match,PASS
+raw TRAIN aligns with T7-R1 metadata:source_dataset,True,exact ordered match,PASS
+raw TRAIN aligns with T7-R1 metadata:label,True,exact ordered match,PASS
+raw TRAIN aligns with T7-R1 metadata:split_group_id,True,exact ordered match,PASS
+CV folds,5,5,PASS
+CV fold generation deterministic,True,True,PASS
+fold 1: group overlap,0,0,PASS
+fold 1: validation row reuse before assignment,True,True,PASS
+fold 1: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 1: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 2: group overlap,0,0,PASS
+fold 2: validation row reuse before assignment,True,True,PASS
+fold 2: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 2: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 3: group overlap,0,0,PASS
+fold 3: validation row reuse before assignment,True,True,PASS
+fold 3: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 3: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 4: group overlap,0,0,PASS
+fold 4: validation row reuse before assignment,True,True,PASS
+fold 4: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 4: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 5: group overlap,0,0,PASS
+fold 5: validation row reuse before assignment,True,True,PASS
+fold 5: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 5: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+every TRAIN row assigned to one validation fold,True,True,PASS
+every split_group_id belongs to one validation fold,True,True,PASS
+fold 1: processed TRAIN nonempty,True,True,PASS
+fold 1: processed validation nonempty,True,True,PASS
+fold 1: matrix TRAIN rows,51750,51750,PASS
+fold 1: matrix validation rows,13505,13505,PASS
+fold 1: TRAIN feature count,5000,5000,PASS
+fold 1: validation feature count,5000,5000,PASS
+fold 1: TRAIN matrix finite,True,True,PASS
+fold 1: validation matrix finite,True,True,PASS
+fold 1: IDF finite,True,True,PASS
+fold 1 random_forest: prediction length,13505,13505,PASS
+fold 1 random_forest: binary predictions,True,True,PASS
+fold 1 random_forest: finite scores,True,True,PASS
+fold 1 random_forest: probability score domain,True,True,PASS
+fold 1 random_forest: convergence warnings,0,0,PASS
+fold 1 random_forest: accuracy range,"[0,1]",0.9570529433543132,PASS
+fold 1 random_forest: precision range,"[0,1]",0.9514759401536595,PASS
+fold 1 random_forest: recall range,"[0,1]",0.9697760681412282,PASS
+fold 1 random_forest: f1 range,"[0,1]",0.9605388488229691,PASS
+fold 1 random_forest: roc_auc range,"[0,1]",0.9912984172176234,PASS
+fold 1 random_forest: pr_auc range,"[0,1]",0.9918395390185811,PASS
+fold 1 xgboost: prediction length,13505,13505,PASS
+fold 1 xgboost: binary predictions,True,True,PASS
+fold 1 xgboost: finite scores,True,True,PASS
+fold 1 xgboost: probability score domain,True,True,PASS
+fold 1 xgboost: convergence warnings,0,0,PASS
+fold 1 xgboost: accuracy range,"[0,1]",0.9655683080340615,PASS
+fold 1 xgboost: precision range,"[0,1]",0.9556031024338059,PASS
+fold 1 xgboost: recall range,"[0,1]",0.9817282593762879,PASS
+fold 1 xgboost: f1 range,"[0,1]",0.9684895303923562,PASS
+fold 1 xgboost: roc_auc range,"[0,1]",0.9919683561797209,PASS
+fold 1 xgboost: pr_auc range,"[0,1]",0.9925358906123412,PASS
+fold 1 linear_svm: prediction length,13505,13505,PASS
+fold 1 linear_svm: binary predictions,True,True,PASS
+fold 1 linear_svm: finite scores,True,True,PASS
+fold 1 linear_svm: convergence warnings,0,0,PASS
+fold 1 linear_svm: accuracy range,"[0,1]",0.9829692706405035,PASS
+fold 1 linear_svm: precision range,"[0,1]",0.983669548511047,PASS
+fold 1 linear_svm: recall range,"[0,1]",0.9847506525621651,PASS
+fold 1 linear_svm: f1 range,"[0,1]",0.9842098036523411,PASS
+fold 1 linear_svm: roc_auc range,"[0,1]",0.9979716699293855,PASS
+fold 1 linear_svm: pr_auc range,"[0,1]",0.9979677926532502,PASS
+fold 2: processed TRAIN nonempty,True,True,PASS
+fold 2: processed validation nonempty,True,True,PASS
+fold 2: matrix TRAIN rows,52308,52308,PASS
+fold 2: matrix validation rows,12947,12947,PASS
+fold 2: TRAIN feature count,5000,5000,PASS
+fold 2: validation feature count,5000,5000,PASS
+fold 2: TRAIN matrix finite,True,True,PASS
+fold 2: validation matrix finite,True,True,PASS
+fold 2: IDF finite,True,True,PASS
+fold 2 random_forest: prediction length,12947,12947,PASS
+fold 2 random_forest: binary predictions,True,True,PASS
+fold 2 random_forest: finite scores,True,True,PASS
+fold 2 random_forest: probability score domain,True,True,PASS
+fold 2 random_forest: convergence warnings,0,0,PASS
+fold 2 random_forest: accuracy range,"[0,1]",0.9610720630261836,PASS
+fold 2 random_forest: precision range,"[0,1]",0.9505443234836704,PASS
+fold 2 random_forest: recall range,"[0,1]",0.9704668148618609,PASS
+fold 2 random_forest: f1 range,"[0,1]",0.9604022627278441,PASS
+fold 2 random_forest: roc_auc range,"[0,1]",0.9924321681735736,PASS
+fold 2 random_forest: pr_auc range,"[0,1]",0.9916738347548792,PASS
+fold 2 xgboost: prediction length,12947,12947,PASS
+fold 2 xgboost: binary predictions,True,True,PASS
+fold 2 xgboost: finite scores,True,True,PASS
+fold 2 xgboost: probability score domain,True,True,PASS
+fold 2 xgboost: convergence warnings,0,0,PASS
+fold 2 xgboost: accuracy range,"[0,1]",0.9684869081640535,PASS
+fold 2 xgboost: precision range,"[0,1]",0.9556002475247525,PASS
+fold 2 xgboost: recall range,"[0,1]",0.9807875516036837,PASS
+fold 2 xgboost: f1 range,"[0,1]",0.9680300893276916,PASS
+fold 2 xgboost: roc_auc range,"[0,1]",0.9951533480203962,PASS
+fold 2 xgboost: pr_auc range,"[0,1]",0.9945286082521388,PASS
+fold 2 linear_svm: prediction length,12947,12947,PASS
+fold 2 linear_svm: binary predictions,True,True,PASS
+fold 2 linear_svm: finite scores,True,True,PASS
+fold 2 linear_svm: convergence warnings,0,0,PASS
+fold 2 linear_svm: accuracy range,"[0,1]",0.985479261605005,PASS
+fold 2 linear_svm: precision range,"[0,1]",0.9841521394611727,PASS
+fold 2 linear_svm: recall range,"[0,1]",0.9860273102572246,PASS
+fold 2 linear_svm: f1 range,"[0,1]",0.9850888324873096,PASS
+fold 2 linear_svm: roc_auc range,"[0,1]",0.9986580427335361,PASS
+fold 2 linear_svm: pr_auc range,"[0,1]",0.998381262570097,PASS
+fold 3: processed TRAIN nonempty,True,True,PASS
+fold 3: processed validation nonempty,True,True,PASS
+fold 3: matrix TRAIN rows,52892,52892,PASS
+fold 3: matrix validation rows,12363,12363,PASS
+fold 3: TRAIN feature count,5000,5000,PASS
+fold 3: validation feature count,5000,5000,PASS
+fold 3: TRAIN matrix finite,True,True,PASS
+fold 3: validation matrix finite,True,True,PASS
+fold 3: IDF finite,True,True,PASS
+fold 3 random_forest: prediction length,12363,12363,PASS
+fold 3 random_forest: binary predictions,True,True,PASS
+fold 3 random_forest: finite scores,True,True,PASS
+fold 3 random_forest: probability score domain,True,True,PASS
+fold 3 random_forest: convergence warnings,0,0,PASS
+fold 3 random_forest: accuracy range,"[0,1]",0.9568066003397234,PASS
+fold 3 random_forest: precision range,"[0,1]",0.9456403902741211,PASS
+fold 3 random_forest: recall range,"[0,1]",0.9709015741771346,PASS
+fold 3 random_forest: f1 range,"[0,1]",0.9581045033736074,PASS
+fold 3 random_forest: roc_auc range,"[0,1]",0.9919198570364456,PASS
+fold 3 random_forest: pr_auc range,"[0,1]",0.9921746304352076,PASS
+fold 3 xgboost: prediction length,12363,12363,PASS
+fold 3 xgboost: binary predictions,True,True,PASS
+fold 3 xgboost: finite scores,True,True,PASS
+fold 3 xgboost: probability score domain,True,True,PASS
+fold 3 xgboost: convergence warnings,0,0,PASS
+fold 3 xgboost: accuracy range,"[0,1]",0.9670791878993772,PASS
+fold 3 xgboost: precision range,"[0,1]",0.9563935443823712,PASS
+fold 3 xgboost: recall range,"[0,1]",0.979965018285896,PASS
+fold 3 xgboost: f1 range,"[0,1]",0.9680358124558235,PASS
+fold 3 xgboost: roc_auc range,"[0,1]",0.9947345619639018,PASS
+fold 3 xgboost: pr_auc range,"[0,1]",0.9948109054427388,PASS
+fold 3 linear_svm: prediction length,12363,12363,PASS
+fold 3 linear_svm: binary predictions,True,True,PASS
+fold 3 linear_svm: finite scores,True,True,PASS
+fold 3 linear_svm: convergence warnings,0,0,PASS
+fold 3 linear_svm: accuracy range,"[0,1]",0.9822049664320958,PASS
+fold 3 linear_svm: precision range,"[0,1]",0.980218388985599,PASS
+fold 3 linear_svm: recall range,"[0,1]",0.9848942598187311,PASS
+fold 3 linear_svm: f1 range,"[0,1]",0.9825507614213198,PASS
+fold 3 linear_svm: roc_auc range,"[0,1]",0.9978953850200628,PASS
+fold 3 linear_svm: pr_auc range,"[0,1]",0.997843415663867,PASS
+fold 4: processed TRAIN nonempty,True,True,PASS
+fold 4: processed validation nonempty,True,True,PASS
+fold 4: matrix TRAIN rows,51545,51545,PASS
+fold 4: matrix validation rows,13710,13710,PASS
+fold 4: TRAIN feature count,5000,5000,PASS
+fold 4: validation feature count,5000,5000,PASS
+fold 4: TRAIN matrix finite,True,True,PASS
+fold 4: validation matrix finite,True,True,PASS
+fold 4: IDF finite,True,True,PASS
+fold 4 random_forest: prediction length,13710,13710,PASS
+fold 4 random_forest: binary predictions,True,True,PASS
+fold 4 random_forest: finite scores,True,True,PASS
+fold 4 random_forest: probability score domain,True,True,PASS
+fold 4 random_forest: convergence warnings,0,0,PASS
+fold 4 random_forest: accuracy range,"[0,1]",0.9590080233406273,PASS
+fold 4 random_forest: precision range,"[0,1]",0.9526527435465041,PASS
+fold 4 random_forest: recall range,"[0,1]",0.9738761437475136,PASS
+fold 4 random_forest: f1 range,"[0,1]",0.9631475409836066,PASS
+fold 4 random_forest: roc_auc range,"[0,1]",0.9921899903373633,PASS
+fold 4 random_forest: pr_auc range,"[0,1]",0.9934439270997576,PASS
+fold 4 xgboost: prediction length,13710,13710,PASS
+fold 4 xgboost: binary predictions,True,True,PASS
+fold 4 xgboost: finite scores,True,True,PASS
+fold 4 xgboost: probability score domain,True,True,PASS
+fold 4 xgboost: convergence warnings,0,0,PASS
+fold 4 xgboost: accuracy range,"[0,1]",0.9652078774617068,PASS
+fold 4 xgboost: precision range,"[0,1]",0.9576315107540814,PASS
+fold 4 xgboost: recall range,"[0,1]",0.9801087388940459,PASS
+fold 4 xgboost: f1 range,"[0,1]",0.9687397601415558,PASS
+fold 4 xgboost: roc_auc range,"[0,1]",0.9944335638005403,PASS
+fold 4 xgboost: pr_auc range,"[0,1]",0.9953481136504677,PASS
+fold 4 linear_svm: prediction length,13710,13710,PASS
+fold 4 linear_svm: binary predictions,True,True,PASS
+fold 4 linear_svm: finite scores,True,True,PASS
+fold 4 linear_svm: convergence warnings,0,0,PASS
+fold 4 linear_svm: accuracy range,"[0,1]",0.9832239241429613,PASS
+fold 4 linear_svm: precision range,"[0,1]",0.9843646482045846,PASS
+fold 4 linear_svm: recall range,"[0,1]",0.9851478583742209,PASS
+fold 4 linear_svm: f1 range,"[0,1]",0.9847560975609756,PASS
+fold 4 linear_svm: roc_auc range,"[0,1]",0.9977952804347526,PASS
+fold 4 linear_svm: pr_auc range,"[0,1]",0.9980427427832768,PASS
+fold 5: processed TRAIN nonempty,True,True,PASS
+fold 5: processed validation nonempty,True,True,PASS
+fold 5: matrix TRAIN rows,52525,52525,PASS
+fold 5: matrix validation rows,12730,12730,PASS
+fold 5: TRAIN feature count,5000,5000,PASS
+fold 5: validation feature count,5000,5000,PASS
+fold 5: TRAIN matrix finite,True,True,PASS
+fold 5: validation matrix finite,True,True,PASS
+fold 5: IDF finite,True,True,PASS
+fold 5 random_forest: prediction length,12730,12730,PASS
+fold 5 random_forest: binary predictions,True,True,PASS
+fold 5 random_forest: finite scores,True,True,PASS
+fold 5 random_forest: probability score domain,True,True,PASS
+fold 5 random_forest: convergence warnings,0,0,PASS
+fold 5 random_forest: accuracy range,"[0,1]",0.9556166535742341,PASS
+fold 5 random_forest: precision range,"[0,1]",0.9443203811225249,PASS
+fold 5 random_forest: recall range,"[0,1]",0.9707682889501071,PASS
+fold 5 random_forest: f1 range,"[0,1]",0.9573617085502981,PASS
+fold 5 random_forest: roc_auc range,"[0,1]",0.9922298848769006,PASS
+fold 5 random_forest: pr_auc range,"[0,1]",0.9923413123782758,PASS
+fold 5 xgboost: prediction length,12730,12730,PASS
+fold 5 xgboost: binary predictions,True,True,PASS
+fold 5 xgboost: finite scores,True,True,PASS
+fold 5 xgboost: probability score domain,True,True,PASS
+fold 5 xgboost: convergence warnings,0,0,PASS
+fold 5 xgboost: accuracy range,"[0,1]",0.9642576590730558,PASS
+fold 5 xgboost: precision range,"[0,1]",0.9511652070654594,PASS
+fold 5 xgboost: recall range,"[0,1]",0.9807162534435262,PASS
+fold 5 xgboost: f1 range,"[0,1]",0.9657147162986964,PASS
+fold 5 xgboost: roc_auc range,"[0,1]",0.9942785371764479,PASS
+fold 5 xgboost: pr_auc range,"[0,1]",0.9944657212741584,PASS
+fold 5 linear_svm: prediction length,12730,12730,PASS
+fold 5 linear_svm: binary predictions,True,True,PASS
+fold 5 linear_svm: finite scores,True,True,PASS
+fold 5 linear_svm: convergence warnings,0,0,PASS
+fold 5 linear_svm: accuracy range,"[0,1]",0.9810683424980361,PASS
+fold 5 linear_svm: precision range,"[0,1]",0.9817792068595927,PASS
+fold 5 linear_svm: recall range,"[0,1]",0.9813284358738904,PASS
+fold 5 linear_svm: f1 range,"[0,1]",0.9815537696134711,PASS
+fold 5 linear_svm: roc_auc range,"[0,1]",0.9978314504475077,PASS
+fold 5 linear_svm: pr_auc range,"[0,1]",0.9978963466147037,PASS
+five independently fitted fold IDF hashes,5,5,PASS
+random_forest: every row has OOF prediction,True,True,PASS
+random_forest: every row has finite OOF score,True,True,PASS
+xgboost: every row has OOF prediction,True,True,PASS
+xgboost: every row has finite OOF score,True,True,PASS
+linear_svm: every row has OOF prediction,True,True,PASS
+linear_svm: every row has finite OOF score,True,True,PASS
+fold-model metric rows,15,15,PASS
+each model evaluated on five folds,True,True,PASS
+OOF export excludes raw email text,True,True,PASS
+staged fold assignments re-read rows,65255,65255,PASS
+staged OOF re-read rows,65255,65255,PASS
+staged OOF record order,True,exact ordered match,PASS
+CV summary model rows,3,3,PASS
+OOF metric model rows,3,3,PASS
+all fold group overlaps zero,True,True,PASS
+all T9 validation checks PASS,True,True,PASS

@@ -1,0 +1,7 @@
+test_type,purpose,expected,actual,status
+synthetic_unit_test,NFKC + casefold + whitespace collapse,hello world,hello world,PASS
+synthetic_unit_test,preserve URL/email/digits/punctuation,"visit https://example.com/a?x=1, email test@example.com #42!","visit https://example.com/a?x=1, email test@example.com #42!",PASS
+synthetic_unit_test,collapse all whitespace runs,a b c d,a b c d,PASS
+corpus_validation,TRAIN row count after primary preprocessing,65255,65255,PASS
+corpus_validation,Empty processed TRAIN texts,0,0,PASS
+corpus_validation,Unique processed TRAIN texts,65255,65255,PASS

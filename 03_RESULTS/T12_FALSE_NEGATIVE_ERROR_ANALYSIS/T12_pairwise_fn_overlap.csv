@@ -1,0 +1,4 @@
+model_a,model_b,fn_a,fn_b,fn_intersection,fn_union,fn_jaccard,a_missed_b_caught,b_missed_a_caught
+random_forest,xgboost,185,130,96,219,0.4383561643835616,89,34
+random_forest,linear_svm,185,134,70,249,0.28112449799196787,115,64
+xgboost,linear_svm,130,134,63,201,0.31343283582089554,67,71

@@ -1,0 +1,10 @@
+metric,model_a,model_a_display,model_b,model_b_display,point_difference_a_minus_b,bootstrap_mean_difference,ci95_lower,ci95_upper,ci95_excludes_zero,direction_consistency,bootstrap_replicates,bootstrap_seed,resampling_unit
+accuracy,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,-0.0025852221487404625,-0.002583270628849161,-0.005389476099277674,-0.00025569034268436996,True,0.985,2000,42,split_group_id
+recall,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,-0.0063269297135626346,-0.006390316579752442,-0.009403251194664045,-0.0036271438968362474,True,1.0,2000,42,split_group_id
+specificity,random_forest,Random Forest RF06,xgboost,XGBoost XGB05,0.0015113350125944836,0.0015511639274366712,-0.0033872166528428394,0.00559758350119914,False,0.7455,2000,42,split_group_id
+accuracy,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,-0.004809715625563649,-0.004877867668369016,-0.009995794757733073,0.0027418931113414443,False,0.9145,2000,42,split_group_id
+recall,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,-0.005866789370758019,-0.0058870523625147286,-0.009402410002354214,-0.002607197262195374,True,1.0,2000,42,split_group_id
+specificity,random_forest,Random Forest RF06,linear_svm,Linear SVM SVM01_BASELINE,-0.003652392947103178,-0.003849010074226061,-0.013270723081391128,0.01140422132665158,False,0.743,2000,42,split_group_id
+accuracy,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,-0.002224493476823186,-0.0022945970395198555,-0.008155189874609527,0.007135245333270168,False,0.7435,2000,42,split_group_id
+recall,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,0.0004601403428046158,0.000503264217237714,-0.002338485589151629,0.0033856992823384524,False,0.626,2000,42,split_group_id
+specificity,xgboost,XGBoost XGB05,linear_svm,Linear SVM SVM01_BASELINE,-0.0051637279596976615,-0.005400174001662733,-0.01657745657841732,0.013454830995472055,False,0.7505,2000,42,split_group_id

@@ -1,0 +1,54 @@
+{
+  "stage": "T3",
+  "package_status": "VERIFIED",
+  "drive_release_package": {
+    "format": "ordered binary parts of one deterministic gzip stream",
+    "assembled_file": "T3_model_ready_grouped.csv.gz",
+    "assembled_bytes": 62541407,
+    "assembled_sha256": "6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e",
+    "parts": [
+      {
+        "order": 0,
+        "file": "T3_model_ready_grouped.csv.gz.00.part",
+        "bytes": 16777216,
+        "sha256": "22568236ef071ae97780836729a15f0c4f8fb3d3b9adf164766bd187abc7e6c4"
+      },
+      {
+        "order": 1,
+        "file": "T3_model_ready_grouped.csv.gz.01.part",
+        "bytes": 16777216,
+        "sha256": "8ddfe499a533763080494a45fdefb3c0b7d21701c33b9df5bcb9af5eca13f1c9"
+      },
+      {
+        "order": 2,
+        "file": "T3_model_ready_grouped.csv.gz.02.part",
+        "bytes": 16777216,
+        "sha256": "33c5364c09b051549a3fc570dff7326d556cb4d945a468cf8b0545e5b0f11a41"
+      },
+      {
+        "order": 3,
+        "file": "T3_model_ready_grouped.csv.gz.03.part",
+        "bytes": 12209759,
+        "sha256": "c813a385acb95b87188e33aa80df5bc522cb763ee1ae5d2e2356fb25d985493c"
+      }
+    ]
+  },
+  "uncompressed_release": {
+    "file": "T3_model_ready_grouped.csv",
+    "bytes": 173664981,
+    "sha256": "ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13"
+  },
+  "verification": {
+    "ordered_parts_sha256_matches_assembled_gzip": true,
+    "assembled_gzip_integrity_test": "PASS",
+    "uncompressed_sha256_matches_T3_audit_manifest": true,
+    "records": 81888,
+    "split_groups": 72998
+  },
+  "usage": {
+    "assemble_in_colab": "cat T3_model_ready_grouped.csv.gz.00.part T3_model_ready_grouped.csv.gz.01.part T3_model_ready_grouped.csv.gz.02.part T3_model_ready_grouped.csv.gz.03.part > T3_model_ready_grouped.csv.gz",
+    "pandas": "pd.read_csv('T3_model_ready_grouped.csv.gz', compression='gzip')",
+    "t4_requirement": "Keep split_group_id atomic during partitioning and fit TF-IDF on training data only."
+  },
+  "note": "Concatenating the four Drive parts in numeric order recreates the deterministic gzip byte-for-byte; that gzip expands byte-for-byte to the independently validated T3_model_ready_grouped.csv release."
+}

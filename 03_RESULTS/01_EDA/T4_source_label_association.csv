@@ -1,0 +1,2 @@
+chi_square,degrees_of_freedom,p_value,cramers_v,n_records,interpretation_note
+7585.168180306561,5,0.0,0.3043494176894405,81888,This diagnostic quantifies association between source dataset and class label. A strong association is a validity risk because models may learn source-specific corpus artefacts in addition to phishing-related language.

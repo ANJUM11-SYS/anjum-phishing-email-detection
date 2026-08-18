@@ -1,0 +1,7 @@
+topic,permitted_claim,prohibited_overclaim
+Final model comparison,Use T11 locked holdout as primary final performance evidence.,Do not replace T11 with T14 sensitivity results.
+Statistical comparison,RF differs from stronger models in important comparisons; SVM vs XGB remains statistically unresolved in primary overall/recall comparisons.,Do not say SVM statistically beats XGBoost.
+Robustness,Use T14 as stress-test evidence that tempers and supports T11 conclusions.,"Do not use T14 to retune models, thresholds or choose a new winner."
+Preprocessing,Primary conservative representation is the implemented pipeline; aggressive representation is sensitivity-only.,Do not describe aggressive cleaning as the final pipeline.
+External validity,"Results are corpus-, source- and time-bound.",Do not claim universal phishing detection or live deployment readiness.
+Operational recommendation,SVM is default overall; XGB can be preferred when false-negative cost dominates.,Do not present the 10.25 cost-ratio boundary as a universal economic constant.

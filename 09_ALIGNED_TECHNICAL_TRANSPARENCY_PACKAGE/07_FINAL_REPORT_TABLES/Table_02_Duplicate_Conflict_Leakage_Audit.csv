@@ -1,0 +1,5 @@
+definition,policy,distinct_fingerprints,duplicate_groups,rows_in_duplicate_groups,redundant_rows,conflict_groups,conflict_rows,cross_source_groups,cross_source_rows,rows_in_duplicate_groups_rate,redundant_rows_rate
+Exact text,report only; subsumed by case-folded decision rule,82391,92,187,95,0,0,0,0,0.0022670513784157,0.0011517105933128
+Whitespace-normalized,report only; subsumed by case-folded decision rule,81892,482,1076,594,0,0,0,0,0.0130446378779429,0.0072012220255558
+Case-folded normalized,deduplicate same-label groups; quarantine conflicting groups,81888,486,1084,598,0,0,2,4,0.0131416240331692,0.007249715103169
+Volatile-token template,split containment only; no automatic deletion,74854,1650,9282,7632,0,0,2,4,0.1125281866013626,0.0925247920859297

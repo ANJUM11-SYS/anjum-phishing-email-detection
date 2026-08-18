@@ -1,0 +1,301 @@
+{
+  "candidate_grid": {
+    "linear_svm": [
+      {
+        "candidate_id": "SVM01_BASELINE",
+        "overrides": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate_id": "SVM02",
+        "overrides": {
+          "C": 0.25
+        }
+      },
+      {
+        "candidate_id": "SVM03",
+        "overrides": {
+          "C": 0.5
+        }
+      },
+      {
+        "candidate_id": "SVM04",
+        "overrides": {
+          "C": 2.0
+        }
+      },
+      {
+        "candidate_id": "SVM05",
+        "overrides": {
+          "C": 4.0
+        }
+      }
+    ],
+    "random_forest": [
+      {
+        "candidate_id": "RF01_BASELINE",
+        "overrides": {
+          "max_depth": 20,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF02",
+        "overrides": {
+          "max_depth": 30,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF03",
+        "overrides": {
+          "max_depth": 40,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF04",
+        "overrides": {
+          "max_depth": 20,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "RF05",
+        "overrides": {
+          "max_depth": 30,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "RF06",
+        "overrides": {
+          "max_depth": 40,
+          "n_estimators": 200
+        }
+      }
+    ],
+    "xgboost": [
+      {
+        "candidate_id": "XGB01_BASELINE",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB02",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 4,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB03",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB04",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB05",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB06",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 4,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB07",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB08",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "n_estimators": 200
+        }
+      }
+    ]
+  },
+  "created_utc": "2026-07-27T11:22:15Z",
+  "experiment_contract": {
+    "T11_rule": "evaluate all three locked tuned models once on the locked holdout after independent T10 audit",
+    "cross_algorithm_elimination_performed": false,
+    "fresh_fold_tfidf_fit_count": 5,
+    "full_train_T7R1_matrix_used_for_tuning_CV_scoring": false,
+    "locked_holdout_content_accessed": false,
+    "locked_holdout_transformed": false,
+    "locked_holdout_used_for_parameter_selection": false,
+    "model_hyperparameters_tuned": true,
+    "one_selected_configuration_per_algorithm": true,
+    "performance_threshold_gate_used": false,
+    "tfidf_hyperparameters_tuned": false
+  },
+  "final_refit": {
+    "full_train_matrix": "T7R1_train_tfidf.npz",
+    "holdout_transformation": "deferred to T11",
+    "matrix_sha256": "1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d",
+    "scope": "selected configuration for each algorithm fitted once on the full locked TRAIN representation",
+    "vectorizer": "T7R1_tfidf_vectorizer.joblib",
+    "vectorizer_sha256": "2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a"
+  },
+  "fold_source": {
+    "exact_SGKF_reproduction_required": true,
+    "file": "T9_fold_assignments.csv.gz",
+    "generator": {
+      "class": "StratifiedGroupKFold",
+      "n_splits": 5,
+      "random_state": 42,
+      "shuffle": true
+    },
+    "sha256": "4569381daf84fee2e056a3523208cf66aeaf239169a59f4bab191208e65645da"
+  },
+  "input": {
+    "file": "T6R3_train.csv.gz",
+    "groups": 58398,
+    "rows": 65255,
+    "sha256": "31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4"
+  },
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "pr_auc"
+  ],
+  "models": {
+    "linear_svm": {
+      "class": "LinearSVC",
+      "fixed_base_params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": "auto",
+        "loss": "squared_hinge",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001
+      }
+    },
+    "random_forest": {
+      "class": "RandomForestClassifier",
+      "fixed_base_params": {
+        "bootstrap": true,
+        "class_weight": "balanced",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "random_state": 42
+      }
+    },
+    "xgboost": {
+      "class": "XGBClassifier",
+      "fixed_base_params": {
+        "colsample_bytree": 1.0,
+        "device": "cpu",
+        "eval_metric": "logloss",
+        "learning_rate": 0.1,
+        "max_bin": 32,
+        "max_depth": 6,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "subsample": 1.0,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    }
+  },
+  "preprocessing": {
+    "learned_parameters": false,
+    "policy": "PRIMARY_CONSERVATIVE",
+    "steps": [
+      "NFKC",
+      "casefold",
+      "collapse_whitespace",
+      "strip"
+    ]
+  },
+  "selection_rule": {
+    "performance_threshold_gate": false,
+    "primary": "highest five-fold mean F1",
+    "scope": "select one tuned configuration within each algorithm; do not eliminate or rank algorithms for T11",
+    "tie_breakers_in_order": [
+      "higher five-fold mean Recall",
+      "higher five-fold mean PR-AUC",
+      "higher five-fold mean ROC-AUC",
+      "lower total fit seconds",
+      "lexicographically smaller candidate_id"
+    ]
+  },
+  "software": {
+    "joblib": "1.5.3",
+    "numpy": "2.0.2",
+    "pandas": "2.2.2",
+    "python": "3.12.13",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.16.3",
+    "xgboost": "3.3.0"
+  },
+  "stage": "T10",
+  "tfidf": {
+    "analyzer": "word",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "float32",
+    "encoding": "utf-8",
+    "fit_scope": "each fold TRAIN only",
+    "hyperparameters_tuned": false,
+    "input": "content",
+    "lowercase": false,
+    "max_df": 1.0,
+    "max_features": 5000,
+    "min_df": 1,
+    "must_reproduce_T9_fold_feature_and_IDF_hashes": true,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": false,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "validation_action": "transform_only",
+    "vocabulary": null
+  },
+  "title": "Leakage-Safe Controlled Hyperparameter Tuning"
+}

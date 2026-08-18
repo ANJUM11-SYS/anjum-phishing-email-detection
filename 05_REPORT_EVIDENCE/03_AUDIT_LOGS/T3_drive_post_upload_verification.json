@@ -1,0 +1,65 @@
+{
+  "stage": "T3",
+  "timestamp_utc": "2026-07-24T13:38:23Z",
+  "status": "PASS",
+  "drive_model_ready_parts": [
+    {
+      "order": 0,
+      "drive_file_id": "1QhIHX6n2iTfK6oo8VWtUPieyhkBr3Wfv",
+      "file": "T3_model_ready_grouped.csv.gz.00.part",
+      "bytes": 16777216,
+      "downloaded_sha256": "22568236ef071ae97780836729a15f0c4f8fb3d3b9adf164766bd187abc7e6c4",
+      "matches_package_manifest": true
+    },
+    {
+      "order": 1,
+      "drive_file_id": "1unxIXRt91erpnxzKTJ74HHCr_klkAuJu",
+      "file": "T3_model_ready_grouped.csv.gz.01.part",
+      "bytes": 16777216,
+      "downloaded_sha256": "8ddfe499a533763080494a45fdefb3c0b7d21701c33b9df5bcb9af5eca13f1c9",
+      "matches_package_manifest": true
+    },
+    {
+      "order": 2,
+      "drive_file_id": "1_-xrAmR_qOG1pxQE2DmWSvtK1OEdygFs",
+      "file": "T3_model_ready_grouped.csv.gz.02.part",
+      "bytes": 16777216,
+      "downloaded_sha256": "33c5364c09b051549a3fc570dff7326d556cb4d945a468cf8b0545e5b0f11a41",
+      "matches_package_manifest": true
+    },
+    {
+      "order": 3,
+      "drive_file_id": "1Jeyjqzyp47ZTNbGgGbYmz6PnCZxdBAbL",
+      "file": "T3_model_ready_grouped.csv.gz.03.part",
+      "bytes": 12209759,
+      "downloaded_sha256": "c813a385acb95b87188e33aa80df5bc522cb763ee1ae5d2e2356fb25d985493c",
+      "matches_package_manifest": true
+    }
+  ],
+  "assembled_package": {
+    "file": "T3_model_ready_grouped.csv.gz",
+    "bytes": 62541407,
+    "sha256": "6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e",
+    "ordered_part_concatenation_verified_locally": true,
+    "gzip_integrity_test": "PASS"
+  },
+  "uncompressed_release": {
+    "file": "T3_model_ready_grouped.csv",
+    "bytes": 173664981,
+    "sha256": "ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13",
+    "matches_T3_audit_manifest": true
+  },
+  "control_and_evidence_checks": {
+    "T3_GATE_txt_drive_bytes": 422,
+    "T3_GATE_contains_PASS_FOR_T4": true,
+    "notebook_drive_bytes": 6641,
+    "independent_validation_checks_drive_bytes": 1063,
+    "technical_readout_verified": true,
+    "technical_decision_log_verified": true,
+    "technical_code_audit_register_T3_row_verified": true,
+    "live_processed_folder_contains_only_authoritative_T3_parts": true,
+    "preliminary_and_incomplete_T3_files_moved_to_recoverable_archive": true
+  },
+  "archive_folder_id": "1Td1nIQaeNCNZeDQsTCKbUKEpkM2VmWjQ",
+  "conclusion": "All four Drive-resident model-ready parts match their package-manifest SHA-256 values. T3 is unambiguous and ready for downstream use subject to the split_group_id and training-only TF-IDF controls."
+}

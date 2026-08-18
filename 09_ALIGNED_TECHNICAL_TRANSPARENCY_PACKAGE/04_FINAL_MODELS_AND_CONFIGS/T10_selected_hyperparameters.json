@@ -1,0 +1,101 @@
+{
+  "all_three_proceed_to_T11": true,
+  "cross_algorithm_winner_selected": false,
+  "selected_per_algorithm": {
+    "linear_svm": {
+      "candidate_id": "SVM01_BASELINE",
+      "candidate_overrides": {
+        "C": 1.0
+      },
+      "model": "Linear SVM",
+      "resolved_params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": "auto",
+        "loss": "squared_hinge",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001
+      },
+      "selection_metrics": {
+        "f1_mean": 0.9836318529470833,
+        "f1_sd": 0.0015172286889858148,
+        "pr_auc_mean": 0.998026312057039,
+        "recall_mean": 0.9844297033772464,
+        "recall_sd": 0.0018031067312162853,
+        "roc_auc_mean": 0.9980303657130489
+      }
+    },
+    "random_forest": {
+      "candidate_id": "RF06",
+      "candidate_overrides": {
+        "max_depth": 40,
+        "n_estimators": 200
+      },
+      "model": "Random Forest",
+      "resolved_params": {
+        "bootstrap": true,
+        "class_weight": "balanced",
+        "max_depth": 40,
+        "max_features": "sqrt",
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "selection_metrics": {
+        "f1_mean": 0.9750760239614861,
+        "f1_sd": 0.0012122494214966116,
+        "pr_auc_mean": 0.996320425476015,
+        "recall_mean": 0.979492531451902,
+        "recall_sd": 0.0008884639259106973,
+        "roc_auc_mean": 0.9961868764834142
+      }
+    },
+    "xgboost": {
+      "candidate_id": "XGB05",
+      "candidate_overrides": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_estimators": 200
+      },
+      "model": "XGBoost",
+      "resolved_params": {
+        "colsample_bytree": 1.0,
+        "device": "cpu",
+        "eval_metric": "logloss",
+        "learning_rate": 0.1,
+        "max_bin": 32,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "subsample": 1.0,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "selection_metrics": {
+        "f1_mean": 0.9767702354672814,
+        "f1_sd": 0.0009155808523532242,
+        "pr_auc_mean": 0.997316958608705,
+        "recall_mean": 0.9852128041224406,
+        "recall_sd": 0.0014950565177117847,
+        "roc_auc_mean": 0.9971627319623864
+      }
+    }
+  },
+  "selection_rule": {
+    "performance_threshold_gate": false,
+    "primary": "highest five-fold mean F1",
+    "scope": "select one tuned configuration within each algorithm; do not eliminate or rank algorithms for T11",
+    "tie_breakers_in_order": [
+      "higher five-fold mean Recall",
+      "higher five-fold mean PR-AUC",
+      "higher five-fold mean ROC-AUC",
+      "lower total fit seconds",
+      "lexicographically smaller candidate_id"
+    ]
+  },
+  "stage": "T10"
+}

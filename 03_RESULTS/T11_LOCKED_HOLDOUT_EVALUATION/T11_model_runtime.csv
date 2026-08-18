@@ -1,0 +1,4 @@
+model_key,model,selected_candidate_id,score_interface,predict_and_score_seconds,warnings_count,model_file_bytes
+random_forest,Random Forest,RF06,predict_proba_positive,1.5696722369999634,0,83985337
+xgboost,XGBoost,XGB05,predict_proba_positive,0.16462531999997054,0,501878
+linear_svm,Linear SVM,SVM01_BASELINE,decision_function,0.014195499999971162,0,40731

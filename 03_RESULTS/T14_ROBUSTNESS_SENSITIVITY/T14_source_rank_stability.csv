@@ -1,0 +1,13 @@
+metric,model_key,model,n_source_removal_conditions,rank1_count,mean_rank,min_rank,max_rank,selection_permitted
+accuracy,random_forest,Random Forest RF06,6,0,2.8333333333333335,2.0,3.0,False
+accuracy,xgboost,XGBoost XGB05,6,1,2.0,1.0,3.0,False
+accuracy,linear_svm,Linear SVM SVM01_BASELINE,6,6,1.0,1.0,1.0,False
+f1,random_forest,Random Forest RF06,6,0,2.8333333333333335,2.0,3.0,False
+f1,xgboost,XGBoost XGB05,6,1,2.0,1.0,3.0,False
+f1,linear_svm,Linear SVM SVM01_BASELINE,6,5,1.1666666666666667,1.0,2.0,False
+recall,random_forest,Random Forest RF06,6,0,3.0,3.0,3.0,False
+recall,xgboost,XGBoost XGB05,6,5,1.1666666666666667,1.0,2.0,False
+recall,linear_svm,Linear SVM SVM01_BASELINE,6,1,1.8333333333333333,1.0,2.0,False
+specificity,random_forest,Random Forest RF06,6,0,2.0,2.0,2.0,False
+specificity,xgboost,XGBoost XGB05,6,0,2.8333333333333335,2.0,3.0,False
+specificity,linear_svm,Linear SVM SVM01_BASELINE,6,6,1.0,1.0,1.0,False

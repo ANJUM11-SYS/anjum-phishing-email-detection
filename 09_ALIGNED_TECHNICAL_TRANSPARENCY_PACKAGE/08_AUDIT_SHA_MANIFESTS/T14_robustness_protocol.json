@@ -1,0 +1,114 @@
+{
+  "analysis_contract": {
+    "preprocessing_sensitivity": {
+      "collision_control": "merge original split_group_id relationships with aggressive-text collision relationships before folds",
+      "cross_validation": {
+        "class": "StratifiedGroupKFold",
+        "n_splits": 5,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "fixed_models": {
+        "linear_svm": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "dual": "auto",
+          "loss": "squared_hinge",
+          "max_iter": 5000,
+          "penalty": "l2",
+          "random_state": 42,
+          "tol": 0.0001
+        },
+        "random_forest": {
+          "bootstrap": true,
+          "class_weight": "balanced",
+          "max_depth": 40,
+          "max_features": "sqrt",
+          "n_estimators": 200,
+          "n_jobs": -1,
+          "random_state": 42
+        },
+        "xgboost": {
+          "colsample_bytree": 1.0,
+          "device": "cpu",
+          "eval_metric": "logloss",
+          "learning_rate": 0.1,
+          "max_bin": 32,
+          "max_depth": 6,
+          "n_estimators": 200,
+          "n_jobs": 2,
+          "objective": "binary:logistic",
+          "random_state": 42,
+          "subsample": 1.0,
+          "tree_method": "hist",
+          "verbosity": 0
+        }
+      },
+      "hyperparameter_search": false,
+      "input": "T6-R3 TRAIN only",
+      "locked_holdout_raw_content_accessed": false,
+      "model_selection": false,
+      "representations": [
+        "PRIMARY_CONSERVATIVE",
+        "AGGRESSIVE_SENSITIVITY"
+      ],
+      "tfidf": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "float32",
+        "encoding": "utf-8",
+        "fit_scope": "fold_train_only",
+        "input": "content",
+        "lowercase": false,
+        "max_df": 1.0,
+        "max_features": 5000,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      },
+      "threshold_optimisation": false
+    },
+    "source_aware": {
+      "input": "locked T12 paired correctness matrix only",
+      "model_fit": false,
+      "model_inference": false,
+      "operations": [
+        "source-level metrics",
+        "equal-source macro summary",
+        "leave-one-source-out descriptive sensitivity"
+      ],
+      "raw_email_text": false
+    },
+    "split_group_aware": {
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 42,
+      "input": "locked T12 paired correctness matrix only",
+      "model_fit": false,
+      "model_inference": false,
+      "operations": [
+        "equal-group weighting",
+        "cluster bootstrap over complete split_group_id clusters"
+      ],
+      "raw_email_text": false
+    }
+  },
+  "created_utc": "2026-07-28T13:24:45Z",
+  "dependence_rule": "T13 record-level paired inference remains the primary inferential analysis. T14 cluster bootstrap is a robustness sensitivity that resamples complete split_group_id clusters.",
+  "interpretation_rule": "T14 stress-tests robustness only. It cannot revise T11 predictions, thresholds, selected models, or the primary conservative pipeline. Any sensitivity difference is reported as a limitation/robustness finding.",
+  "stage": "T14",
+  "title": "Robustness and Sensitivity Analysis",
+  "upstream_gate": "T13 STATUS: PASS_FOR_T14"
+}

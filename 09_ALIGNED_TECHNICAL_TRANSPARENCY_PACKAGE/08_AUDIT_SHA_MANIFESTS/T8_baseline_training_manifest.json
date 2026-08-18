@@ -1,0 +1,351 @@
+{
+  "stage": "T8",
+  "status": "T8 STATUS: PASS_FOR_T9",
+  "title": "Controlled Baseline Model Training \u2014 Random Forest + XGBoost + Linear SVM",
+  "created_utc": "2026-07-25T13:29:55Z",
+  "input_lock": {
+    "train_rows": 65255,
+    "train_groups": 58398,
+    "features": 5000,
+    "matrix_nnz": 8358192,
+    "zero_vector_rows": 54,
+    "label_0": 31314,
+    "label_1": 33941,
+    "matrix_file_sha256": "1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d",
+    "metadata_file_sha256": "b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d",
+    "matrix_semantic_sha256": "68846166681fdc6135b3f1003797fa9a1bf4a074da0c5510cdd4bcad2832caf8",
+    "record_order_sha256": "cb690c0c47a293bdc4b756c3c58001713c0bd5bd74c7b053e7fd477be6c45fc6"
+  },
+  "software_versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.2.2",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.3.0",
+    "joblib": "1.5.3"
+  },
+  "model_specs": {
+    "random_forest": {
+      "display": "Random Forest",
+      "class": "RandomForestClassifier",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "bootstrap": true,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "guard": "max_depth=20 fixed before performance evaluation"
+    },
+    "xgboost": {
+      "display": "XGBoost",
+      "class": "XGBClassifier",
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "tree_method": "hist",
+        "max_bin": 32,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": 0
+      },
+      "guard": "max_bin=32 fixed before performance evaluation"
+    },
+    "linear_svm": {
+      "display": "Linear SVM",
+      "class": "LinearSVC",
+      "params": {
+        "C": 1.0,
+        "penalty": "l2",
+        "loss": "squared_hinge",
+        "dual": "auto",
+        "class_weight": "balanced",
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "random_state": 42
+      },
+      "guard": "LinearSVC used for scalable sparse-text SVM baseline"
+    }
+  },
+  "experiment_contract": {
+    "stage": "T8",
+    "input_scope": "T7-R1 TRAIN matrix + aligned TRAIN labels only",
+    "locked_holdout_content_accessed": false,
+    "locked_holdout_transformed": false,
+    "cross_validation_performed": false,
+    "hyperparameter_tuning_performed": false,
+    "generalisation_metrics_computed": false,
+    "model_ranking_performed": false,
+    "baseline_parameters_selected_from_performance": false,
+    "all_training_rows_preserved": true,
+    "documented_zero_vectors_preserved": true,
+    "T9_rule": "Fresh TF-IDF fit inside each group-aware CV training fold",
+    "T11_rule": "Locked holdout remains unopened until final protocol is locked"
+  },
+  "fit_summary": [
+    {
+      "model_key": "random_forest",
+      "model": "Random Forest",
+      "trained_rows": 65255,
+      "features": 5000,
+      "zero_vector_rows_included": 54,
+      "fit_seconds": 52.34818882100001,
+      "serialization_seconds": 0.33423157000004267,
+      "joblib_bytes": 4402361,
+      "warnings_count": 0,
+      "convergence_warning": false,
+      "status": "PASS"
+    },
+    {
+      "model_key": "xgboost",
+      "model": "XGBoost",
+      "trained_rows": 65255,
+      "features": 5000,
+      "zero_vector_rows_included": 54,
+      "fit_seconds": 28.785472567000056,
+      "serialization_seconds": 0.010575320000043575,
+      "joblib_bytes": 112239,
+      "warnings_count": 0,
+      "convergence_warning": false,
+      "status": "PASS"
+    },
+    {
+      "model_key": "linear_svm",
+      "model": "Linear SVM",
+      "trained_rows": 65255,
+      "features": 5000,
+      "zero_vector_rows_included": 54,
+      "fit_seconds": 7.881711406000022,
+      "serialization_seconds": 0.0026058379999085446,
+      "joblib_bytes": 36736,
+      "warnings_count": 0,
+      "convergence_warning": false,
+      "status": "PASS"
+    }
+  ],
+  "functional_probe_summary": [
+    {
+      "model_key": "random_forest",
+      "model": "Random Forest",
+      "probe_rows": 257,
+      "score_interface": "predict_proba_positive",
+      "binary_prediction_domain": true,
+      "scores_finite": true,
+      "score_domain_valid": true,
+      "zero_vector_probe_rows": 54,
+      "zero_vector_prediction_valid": true,
+      "reload_predictions_exact": true,
+      "reload_scores_equivalent": true,
+      "performance_metric": "NOT_COMPUTED"
+    },
+    {
+      "model_key": "xgboost",
+      "model": "XGBoost",
+      "probe_rows": 257,
+      "score_interface": "predict_proba_positive",
+      "binary_prediction_domain": true,
+      "scores_finite": true,
+      "score_domain_valid": true,
+      "zero_vector_probe_rows": 54,
+      "zero_vector_prediction_valid": true,
+      "reload_predictions_exact": true,
+      "reload_scores_equivalent": true,
+      "performance_metric": "NOT_COMPUTED"
+    },
+    {
+      "model_key": "linear_svm",
+      "model": "Linear SVM",
+      "probe_rows": 257,
+      "score_interface": "decision_function",
+      "binary_prediction_domain": true,
+      "scores_finite": true,
+      "score_domain_valid": true,
+      "zero_vector_probe_rows": 54,
+      "zero_vector_prediction_valid": true,
+      "reload_predictions_exact": true,
+      "reload_scores_equivalent": true,
+      "performance_metric": "NOT_COMPUTED"
+    }
+  ],
+  "structure_summary": [
+    {
+      "model_key": "random_forest",
+      "model": "Random Forest",
+      "feature_count": 5000,
+      "metric1": "fitted_estimators",
+      "value1": 100,
+      "metric2": "max_observed_tree_depth",
+      "value2": 20
+    },
+    {
+      "model_key": "xgboost",
+      "model": "XGBoost",
+      "feature_count": 5000,
+      "metric1": "boosted_rounds",
+      "value1": 100,
+      "metric2": "max_depth_config",
+      "value2": 6
+    },
+    {
+      "model_key": "linear_svm",
+      "model": "Linear SVM",
+      "feature_count": 5000,
+      "metric1": "solver_iterations",
+      "value1": 74,
+      "metric2": "nonzero_coefficients",
+      "value2": 5000
+    }
+  ],
+  "quality_gate_checks": {
+    "T7-R1 prerequisite gate": true,
+    "T7 manifest stage": true,
+    "T7 manifest status": true,
+    "T6 selected candidate": true,
+    "T6 train rows": true,
+    "T6 train groups": true,
+    "T6 label0": true,
+    "T6 label1": true,
+    "all T7 quality gates": true,
+    "all T7 post-write gates": true,
+    "T7 artefact count": true,
+    "T7 live SHA:T7R1_train_tfidf.npz": true,
+    "T7 live SHA:T7R1_train_metadata.csv": true,
+    "T7 live SHA:T7R1_tfidf_vectorizer.joblib": true,
+    "T7 live SHA:T7R1_vocabulary_and_idf.csv": true,
+    "T7 live SHA:T7R1_tfidf_config.json": true,
+    "T7 live SHA:T7R1_preprocessing_validation.csv": true,
+    "T7 live SHA:T7R1_feature_statistics.csv": true,
+    "T7 live SHA:T7R1_zero_vector_rows.csv": true,
+    "T7 live SHA:T7R1_zero_vector_summary.csv": true,
+    "matrix file SHA": true,
+    "metadata file SHA": true,
+    "vectorizer file SHA": true,
+    "software:python": true,
+    "software:numpy": true,
+    "software:pandas": true,
+    "software:scipy": true,
+    "software:scikit_learn": true,
+    "software:xgboost": true,
+    "software:joblib": true,
+    "matrix shape": true,
+    "matrix dtype": true,
+    "matrix nnz": true,
+    "matrix finite": true,
+    "matrix semantic SHA": true,
+    "metadata rows": true,
+    "metadata columns": true,
+    "record IDs unique": true,
+    "groups": true,
+    "label0": true,
+    "label1": true,
+    "binary labels": true,
+    "six sources": true,
+    "record-order SHA": true,
+    "zero-vector rows": true,
+    "feature-order SHA": true,
+    "IDF SHA": true,
+    "contract:locked_holdout_content_accessed": true,
+    "contract:locked_holdout_transformed": true,
+    "contract:cross_validation_performed": true,
+    "contract:hyperparameter_tuning_performed": true,
+    "contract:generalisation_metrics_computed": true,
+    "contract:model_ranking_performed": true,
+    "contract:baseline_parameters_selected_from_performance": true,
+    "Random Forest:no convergence warning": true,
+    "Random Forest:features": true,
+    "Random Forest:classes": true,
+    "Random Forest:probe predictions": true,
+    "Random Forest:probe scores finite": true,
+    "Random Forest:score domain": true,
+    "Random Forest:zero rows predictable": true,
+    "RF estimators": true,
+    "RF max depth <=20": true,
+    "Random Forest:reload predictions": true,
+    "Random Forest:reload score interface": true,
+    "Random Forest:reload scores": true,
+    "XGBoost:no convergence warning": true,
+    "XGBoost:features": true,
+    "XGBoost:classes": true,
+    "XGBoost:probe predictions": true,
+    "XGBoost:probe scores finite": true,
+    "XGBoost:score domain": true,
+    "XGBoost:zero rows predictable": true,
+    "XGB boosted rounds": true,
+    "XGBoost:reload predictions": true,
+    "XGBoost:reload score interface": true,
+    "XGBoost:reload scores": true,
+    "Linear SVM:no convergence warning": true,
+    "Linear SVM:features": true,
+    "Linear SVM:classes": true,
+    "Linear SVM:probe predictions": true,
+    "Linear SVM:probe scores finite": true,
+    "Linear SVM:score domain": true,
+    "Linear SVM:zero rows predictable": true,
+    "SVM converged": true,
+    "SVM coefficient shape": true,
+    "Linear SVM:reload predictions": true,
+    "Linear SVM:reload score interface": true,
+    "Linear SVM:reload scores": true
+  },
+  "artifact_sha256": {
+    "T8_random_forest_baseline.joblib": {
+      "sha256": "36aa90769c81e5f29b4bd174b1e3fdfbd4d16cd9a887228d62e62b64d04e842a",
+      "bytes": 4402361,
+      "category": "model"
+    },
+    "T8_xgboost_baseline.joblib": {
+      "sha256": "063ef5fd2eaadda6d2c58e7db77c31bfb5394f10b54ef57602dad02cdbe17314",
+      "bytes": 112239,
+      "category": "model"
+    },
+    "T8_xgboost_baseline.json": {
+      "sha256": "5124add098f615179008ae274bf65566f44d1e05f40b2e9d80c340a6ea645394",
+      "bytes": 426917,
+      "category": "model"
+    },
+    "T8_linear_svm_baseline.joblib": {
+      "sha256": "ff785c0fe9d9c0b8d333a29337ac152886e7bad3061d96f55d7bce407084db55",
+      "bytes": 36736,
+      "category": "model"
+    },
+    "T8_baseline_model_specifications.json": {
+      "sha256": "ebec4fa3becae72adaa8a4c36472c9d90f41699af2834bb8bfd49185d369659c",
+      "bytes": 2335,
+      "category": "audit"
+    },
+    "T8_training_runtime.csv": {
+      "sha256": "3e708b56ad2f3e9893c2d80c86b65ff799c85162b5e5506b463a0c09e058eb1c",
+      "bytes": 439,
+      "category": "audit"
+    },
+    "T8_functional_probe.csv": {
+      "sha256": "f10b243038182fbcb1adb88c43a75d49e77630e881bef5f03becd521601ab8c8",
+      "bytes": 502,
+      "category": "audit"
+    },
+    "T8_model_structure_summary.csv": {
+      "sha256": "a25156691b668f09e86b75d0e796568b927e2b4b9eaad59b1eb6d6012bbdfee1",
+      "bytes": 275,
+      "category": "audit"
+    },
+    "T8_validation_checks.csv": {
+      "sha256": "4fa717815455648b9730ec3bde3e38ed2f1cd4a6a49c1a2bc5f826686e9c76ad",
+      "bytes": 5991,
+      "category": "audit"
+    }
+  },
+  "downstream_rule": {
+    "T9": "Group-aware CV with fresh TF-IDF fitting inside each CV training fold",
+    "T10": "Tune only inside group-aware CV",
+    "T11": "Open locked holdout once after final protocol is locked"
+  }
+}

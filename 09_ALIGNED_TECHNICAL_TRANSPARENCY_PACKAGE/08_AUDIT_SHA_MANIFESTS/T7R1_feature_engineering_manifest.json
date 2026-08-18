@@ -1,0 +1,220 @@
+{
+  "stage": "T7-R1",
+  "status": "T7-R1 STATUS: PASS_FOR_T8",
+  "created_utc": "2026-07-25T12:38:49Z",
+  "purpose": "Zero-vector-aware train-only TF-IDF feature engineering for fair RF/XGBoost/SVM comparison",
+  "upstream_lock": {
+    "t6r3_gate": "T6-R3 STATUS: PASS_FOR_T7",
+    "t6r3_selected_candidate_id": 441,
+    "t6r3_train_file": "T6R3_train.csv.gz",
+    "t6r3_train_file_sha256": "31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4",
+    "t6r3_train_rows": 65255,
+    "t6r3_train_groups": 58398
+  },
+  "leakage_control": {
+    "fit_scope": "TRAIN ONLY",
+    "locked_test_content_accessed": false,
+    "locked_test_matrix_created": false,
+    "locked_test_transform_deferred_to": "T11",
+    "labels_used_for_vectorizer_fit": false,
+    "source_dataset_used_for_vectorizer_fit": false,
+    "split_group_id_used_for_vectorizer_fit": false,
+    "feature_selection_uses_test_data": false
+  },
+  "repair_provenance": {
+    "supersedes": "T7-R1 REVIEW_REQUIRED",
+    "repair_reason": "Original T7 incorrectly required zero TF-IDF rows to equal zero. T7-R1 preserves the exact locked representation and replaces that mis-specified fatal gate with transparent zero-vector diagnostics.",
+    "preprocessing_changed": false,
+    "tfidf_configuration_changed": false,
+    "max_features_changed": false,
+    "token_pattern_changed": false,
+    "training_rows_dropped": false,
+    "locked_test_accessed": false
+  },
+  "zero_vector_policy": {
+    "rows_preserved": true,
+    "mere_presence_is_blocking": false,
+    "diagnostic_required": true,
+    "pipeline_changed_after_observation": false
+  },
+  "preprocessing": {
+    "unicode_nfkc": true,
+    "casefold": true,
+    "collapse_whitespace": true,
+    "remove_urls": false,
+    "remove_email_addresses": false,
+    "remove_digits": false,
+    "remove_punctuation": false,
+    "stemming": false,
+    "lemmatization": false
+  },
+  "tfidf": {
+    "input": "content",
+    "encoding": "utf-8",
+    "decode_error": "strict",
+    "strip_accents": null,
+    "lowercase": false,
+    "preprocessor": null,
+    "tokenizer": null,
+    "analyzer": "word",
+    "stop_words": null,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_df": 1.0,
+    "min_df": 1,
+    "max_features": 5000,
+    "vocabulary": null,
+    "binary": false,
+    "dtype": "float32",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false
+  },
+  "train_feature_matrix": {
+    "shape": [
+      65255,
+      5000
+    ],
+    "dtype": "float32",
+    "nnz": 8358192,
+    "density": 0.02561701632058846,
+    "zero_feature_rows": 54,
+    "zero_feature_rows_pct": 0.08275227951881083,
+    "zero_vector_risk_flag": "PRESENT_DOCUMENTED_NONBLOCKING",
+    "zero_vector_unexplained_anomalies": 0,
+    "all_training_rows_preserved": true,
+    "unigram_features": 2892,
+    "bigram_features": 2108
+  },
+  "reproducibility": {
+    "train_record_order_sha256": "cb690c0c47a293bdc4b756c3c58001713c0bd5bd74c7b053e7fd477be6c45fc6",
+    "processed_train_rows_sha256": "2affb139f88e8b7831b3dac927ffc6c471aeac91e3951260e6d0ccacbf090943",
+    "feature_names_order_sha256": "37c2951cf660b2dc82a56d1570165b8ffa7544861ad8bf7d87e275f817dd8036",
+    "idf_sha256": "5d41dcac49386f3f7a65a9434e86d5c6f21e78d905ff5b492b1442999af1f2a9",
+    "matrix_semantic_sha256": "68846166681fdc6135b3f1003797fa9a1bf4a074da0c5510cdd4bcad2832caf8",
+    "software_versions": {
+      "python": "3.12.13",
+      "numpy": "2.0.2",
+      "pandas": "2.2.2",
+      "scipy": "1.16.3",
+      "scikit_learn": "1.6.1",
+      "joblib": "1.5.3"
+    }
+  },
+  "artifact_sha256": {
+    "T7R1_train_tfidf.npz": "1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d",
+    "T7R1_train_metadata.csv": "b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d",
+    "T7R1_tfidf_vectorizer.joblib": "2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a",
+    "T7R1_vocabulary_and_idf.csv": "881e03ee405083987a0ebdbea1b25651849214388749e1f6f31131df6fad02e3",
+    "T7R1_tfidf_config.json": "77c13de114094061328b800399744107fac7b3fb038c457c48bf2a88c23415d0",
+    "T7R1_preprocessing_validation.csv": "0fd129f8ebdcde7cb0f53723588c06df676cb9aa0c159a41e40174fd58124f25",
+    "T7R1_feature_statistics.csv": "a4243d55c92b22b6f6a4615df871f58f66e1d83877153026ec8593249c5cdbf2",
+    "T7R1_zero_vector_rows.csv": "45317415227bf64458d20c13f765112b972ecba81821197d2a01d4c82ea8e292",
+    "T7R1_zero_vector_summary.csv": "5a8f91c9f7cb3fca03de6d3ae940589e96ce2e5ee22c95b7ec87121a9fbee0fe"
+  },
+  "quality_gate_checks": {
+    "t5r1_gate": true,
+    "t6r3_gate_exact": true,
+    "t6_manifest_stage": true,
+    "t6_manifest_status": true,
+    "t6_manifest_selected_candidate": true,
+    "t6_manifest_feasible_candidates": true,
+    "locked_test_sentinel_exists": true,
+    "locked_test_usage_rule_present": true,
+    "original_t7_review_gate_exact": true,
+    "train_sha256_matches_t6_lock": true,
+    "required_train_columns_present": true,
+    "train_rows": true,
+    "train_groups": true,
+    "record_id_unique": true,
+    "both_classes": true,
+    "all_six_sources": true,
+    "raw_email_text_nonblank": true,
+    "train_label0_matches_manifest": true,
+    "train_label1_matches_manifest": true,
+    "processed_empty_rows_zero": true,
+    "processed_texts_unique_within_train": true,
+    "matrix_rows_equal_train_rows": true,
+    "feature_count_exactly_5000": true,
+    "matrix_values_finite": true,
+    "idf_values_finite": true,
+    "vocabulary_size_matches_matrix": true,
+    "idf_size_matches_matrix": true,
+    "feature_names_unique": true,
+    "contains_unigrams_and_bigrams": true,
+    "matrix_dtype_float32": true,
+    "nonzero_rows_l2_normalized": true,
+    "zero_vector_rows_fully_accounted": true,
+    "zero_vector_rows_preserved_in_matrix": true,
+    "zero_vector_unexplained_anomaly_zero": true,
+    "matrix_roundtrip_shape": true,
+    "matrix_roundtrip_nnz": true,
+    "matrix_roundtrip_semantic_sha256": true,
+    "vectorizer_roundtrip_idf_sha256": true,
+    "metadata_roundtrip_rows": true,
+    "metadata_row_order_exact": true,
+    "vocabulary_roundtrip_rows": true,
+    "vectorizer_roundtrip_vocab": true,
+    "vectorizer_roundtrip_idf": true,
+    "serialized_vectorizer_reproduces_train_probe": true,
+    "drive_zero_vector_diagnostic_rows_verified": true,
+    "drive_matrix_shape_verified": true,
+    "drive_matrix_nnz_verified": true,
+    "drive_matrix_semantic_sha256_verified": true,
+    "drive_vectorizer_idf_sha256_verified": true,
+    "drive_metadata_rows_verified": true,
+    "drive_vectorizer_features_verified": true
+  },
+  "post_write_sha256_verification": {
+    "T7R1_train_tfidf.npz": {
+      "expected_sha256": "1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d",
+      "actual_sha256": "1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d",
+      "status": "PASS"
+    },
+    "T7R1_train_metadata.csv": {
+      "expected_sha256": "b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d",
+      "actual_sha256": "b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d",
+      "status": "PASS"
+    },
+    "T7R1_tfidf_vectorizer.joblib": {
+      "expected_sha256": "2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a",
+      "actual_sha256": "2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a",
+      "status": "PASS"
+    },
+    "T7R1_vocabulary_and_idf.csv": {
+      "expected_sha256": "881e03ee405083987a0ebdbea1b25651849214388749e1f6f31131df6fad02e3",
+      "actual_sha256": "881e03ee405083987a0ebdbea1b25651849214388749e1f6f31131df6fad02e3",
+      "status": "PASS"
+    },
+    "T7R1_tfidf_config.json": {
+      "expected_sha256": "77c13de114094061328b800399744107fac7b3fb038c457c48bf2a88c23415d0",
+      "actual_sha256": "77c13de114094061328b800399744107fac7b3fb038c457c48bf2a88c23415d0",
+      "status": "PASS"
+    },
+    "T7R1_preprocessing_validation.csv": {
+      "expected_sha256": "0fd129f8ebdcde7cb0f53723588c06df676cb9aa0c159a41e40174fd58124f25",
+      "actual_sha256": "0fd129f8ebdcde7cb0f53723588c06df676cb9aa0c159a41e40174fd58124f25",
+      "status": "PASS"
+    },
+    "T7R1_feature_statistics.csv": {
+      "expected_sha256": "a4243d55c92b22b6f6a4615df871f58f66e1d83877153026ec8593249c5cdbf2",
+      "actual_sha256": "a4243d55c92b22b6f6a4615df871f58f66e1d83877153026ec8593249c5cdbf2",
+      "status": "PASS"
+    },
+    "T7R1_zero_vector_rows.csv": {
+      "expected_sha256": "45317415227bf64458d20c13f765112b972ecba81821197d2a01d4c82ea8e292",
+      "actual_sha256": "45317415227bf64458d20c13f765112b972ecba81821197d2a01d4c82ea8e292",
+      "status": "PASS"
+    },
+    "T7R1_zero_vector_summary.csv": {
+      "expected_sha256": "5a8f91c9f7cb3fca03de6d3ae940589e96ce2e5ee22c95b7ec87121a9fbee0fe",
+      "actual_sha256": "5a8f91c9f7cb3fca03de6d3ae940589e96ce2e5ee22c95b7ec87121a9fbee0fe",
+      "status": "PASS"
+    }
+  },
+  "elapsed_seconds": 85.93505653599999
+}

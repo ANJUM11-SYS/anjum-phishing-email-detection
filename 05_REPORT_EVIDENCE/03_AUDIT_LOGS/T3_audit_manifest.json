@@ -1,0 +1,203 @@
+{
+  "stage": "T3",
+  "status": "PASS_FOR_T4",
+  "timestamp_utc": "2026-07-24T13:19:59.331832+00:00",
+  "input": {
+    "file": "T2_canonical_reconstructed_raw.csv",
+    "rows": 82486,
+    "sha256": "03a59a6edc15d8b0bca1a6772b005de63041c28649764cb46458d800d283e443",
+    "expected_sha256": "03a59a6edc15d8b0bca1a6772b005de63041c28649764cb46458d800d283e443",
+    "sources": [
+      "CEAS_08",
+      "Enron",
+      "Ling",
+      "Nazario",
+      "Nigerian_Fraud",
+      "SpamAssasin"
+    ],
+    "class_counts": {
+      "0": 39595,
+      "1": 42891
+    }
+  },
+  "definitions": {
+    "exact": "SHA-256 of the exact UTF-8 email_text value.",
+    "whitespace_normalized": "Unicode NFKC, NUL replacement, whitespace collapse, and trim; case preserved.",
+    "casefold_normalized": "Whitespace-normalized text followed by Unicode casefold; the deterministic deduplication decision rule.",
+    "volatile_token_template": "Case-folded normalized text with only URLs, email addresses, IP addresses, UUID/long-hex identifiers, and numeric tokens replaced; split containment only.",
+    "verified_near_duplicate": "64-bit word 1-2 gram SimHash LSH candidate, Hamming distance <=3, length ratio >=0.85, and exact five-token-shingle Jaccard >=0.90."
+  },
+  "disposition": {
+    "retained_records": 81888,
+    "removed_duplicate_records": 598,
+    "removed_duplicate_rate": 0.007249715103169022,
+    "quarantined_conflict_records": 0,
+    "released_records": 81888,
+    "released_class_counts": {
+      "0": 39254,
+      "1": 42634
+    }
+  },
+  "leakage_controls": {
+    "split_groups": 72998,
+    "multi_record_split_groups": 2417,
+    "records_in_multi_record_split_groups": 11307,
+    "verified_near_duplicate_pairs": 13568,
+    "verified_cross_source_near_pairs": 286,
+    "verified_cross_label_near_pairs": 0,
+    "dense_lsh_buckets_not_pair_expanded": 22,
+    "future_split_requirement": "Use split_group_id as an atomic grouping key before TF-IDF fitting. Fit TF-IDF on training text only."
+  },
+  "gate_checks": {
+    "t2_input_sha256_matches_lock": true,
+    "row_count_matches_t2_lock": true,
+    "class_counts_match_t2_lock": true,
+    "all_six_sources_present": true,
+    "record_ids_unique": true,
+    "provenance_complete": true,
+    "labels_binary": true,
+    "no_casefold_label_conflict_in_release": true,
+    "no_verified_near_duplicate_cross_label_pair": true,
+    "record_disposition_reconciles": true,
+    "released_record_ids_unique": true,
+    "released_casefold_fingerprints_unique": true,
+    "template_groups_share_split_group": true,
+    "verified_near_pairs_share_split_group": true
+  },
+  "outputs": {
+    "T3_model_ready_grouped.csv": {
+      "relative_path": "01_DATA/02_PROCESSED/T3_model_ready_grouped.csv",
+      "bytes": 173664981,
+      "sha256": "ad2ea4b377d5940af6c97eb4d1b1d3bb981baeccaefc2747ec78208377fafb13"
+    },
+    "T3_duplicate_conflict_leakage_summary.csv": {
+      "relative_path": "05_REPORT_EVIDENCE/02_TABLES/T3_duplicate_conflict_leakage_summary.csv",
+      "bytes": 778,
+      "sha256": "084c3ba1f1dd3674640fc383a55be8e38b5abffa6d960d257035b61e2a981e6c"
+    },
+    "T3_exact_duplicate_groups.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_exact_duplicate_groups.csv",
+      "bytes": 10048,
+      "sha256": "72ff03a74c28b55ea462f0a5569b124168e29e777f3ed320c323111670a13389"
+    },
+    "T3_whitespace_normalized_duplicate_groups.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_whitespace_normalized_duplicate_groups.csv",
+      "bytes": 51156,
+      "sha256": "f39faa270b07c3c6c76ea0f25138d295b24125fcd90b5c23d022a599b0a61b49"
+    },
+    "T3_casefold_duplicate_groups.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_casefold_duplicate_groups.csv",
+      "bytes": 51637,
+      "sha256": "d70057d98856680463ee07a0e6d65686f5e3113c78d40d25722d166deee0d3bd"
+    },
+    "T3_template_duplicate_groups.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_template_duplicate_groups.csv",
+      "bytes": 253969,
+      "sha256": "f995ee69decfb760755262e4d39349e3ed75d7487f9d60ab20565b7886367a9b"
+    },
+    "T3_label_conflicts.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_label_conflicts.csv",
+      "bytes": 68,
+      "sha256": "82bed16b07fe74db265d8ba26260851692b272de03954f198e678a3ec39128ec"
+    },
+    "T3_quarantined_label_conflicts.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_quarantined_label_conflicts.csv",
+      "bytes": 154,
+      "sha256": "fc959d36dc0099dae33708a038c1732cca8372f85889643129bce796a5eb6432"
+    },
+    "T3_verified_near_duplicate_pairs.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_verified_near_duplicate_pairs.csv",
+      "bytes": 1211256,
+      "sha256": "e3611fe62db60f4648d891d8b09c31aed04fb3ace7e8d5a1ddc3e8dacb233340"
+    },
+    "T3_near_duplicate_dense_buckets.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_near_duplicate_dense_buckets.csv",
+      "bytes": 651,
+      "sha256": "6071e8d5e10ca16ee41b1e26da242a34d5841a797aeb2e8850f7bdfbb561c5a1"
+    },
+    "T3_split_group_summary.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_split_group_summary.csv",
+      "bytes": 251537,
+      "sha256": "e70339af9d42f23fe068ddc9e9886dc55c802748e73c1f4e83c84aa1c52d1334"
+    },
+    "T3_record_disposition.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_record_disposition.csv",
+      "bytes": 28679812,
+      "sha256": "b18fe9e9ebeff7c8ca35db7a146af0c522637ed99642a7019bd1cd4ed41bbcb4"
+    },
+    "T3_cross_source_overlap_matrix.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_cross_source_overlap_matrix.csv",
+      "bytes": 186,
+      "sha256": "10c792a28094c207e8e1ead8d50554c61661cde2b6e879d65206eb1d8fa0da71"
+    },
+    "T3_source_disposition_summary.csv": {
+      "relative_path": "05_REPORT_EVIDENCE/02_TABLES/T3_source_disposition_summary.csv",
+      "bytes": 377,
+      "sha256": "0f68aa0f18db6c9745fa1ff92e3918195763350c266357a3cc0f1d4be0c6b4a4"
+    },
+    "T3_technical_audit_report.md": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_technical_audit_report.md",
+      "bytes": 3991,
+      "sha256": "8e93945ebfc0d6a8ca1d59be21693179b40fc612c285bddd64a56f987e8523a3"
+    },
+    "T3_GATE.txt": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_GATE.txt",
+      "bytes": 422,
+      "sha256": "0d24e8b1c4ff41947d2260381fecbd0ac849c95f581c8e1b81c3829fc496bbe5"
+    },
+    "03_T3_Duplicate_Conflict_and_Leakage_Audit.ipynb": {
+      "relative_path": "02_NOTEBOOKS/01_DATA_PREP_AND_EDA/03_T3_Duplicate_Conflict_and_Leakage_Audit.ipynb",
+      "bytes": 6641,
+      "sha256": "dcaf30a69e8fe67dff6afa791391f9a6085887388d48712e636b8fd805b87a0f"
+    },
+    "T3_audit_engine.py": {
+      "relative_path": "02_NOTEBOOKS/01_DATA_PREP_AND_EDA/T3_audit_engine.py",
+      "bytes": 61304,
+      "sha256": "d558b1ebe3055d3957c55f358a666387c1a1158e6a8c8672301dcf90fc457887"
+    },
+    "T3_duplicate_definition_comparison.png": {
+      "relative_path": "05_REPORT_EVIDENCE/01_FIGURES/T3_duplicate_definition_comparison.png",
+      "bytes": 76028,
+      "sha256": "f41e7ce80371a02c533f932ee0f108c08ac8c2c92f47a3dec376bd92d3a2272e"
+    },
+    "T3_record_disposition.png": {
+      "relative_path": "05_REPORT_EVIDENCE/01_FIGURES/T3_record_disposition.png",
+      "bytes": 54658,
+      "sha256": "52e482759df5fd04eaf2ff5c6982ea3b7a01da5a8f753959c08e92940fc100fb"
+    },
+    "T3_cross_source_overlap_heatmap.png": {
+      "relative_path": "05_REPORT_EVIDENCE/01_FIGURES/T3_cross_source_overlap_heatmap.png",
+      "bytes": 110368,
+      "sha256": "de3f2e0dd68218369fa284befb01368439867c68420dfe7540aa4df84b50c37e"
+    },
+    "T3_cross_source_overlap_matrix_long.csv": {
+      "relative_path": "05_REPORT_EVIDENCE/02_TABLES/T3_cross_source_overlap_matrix_long.csv",
+      "bytes": 779,
+      "sha256": "7bc9575a61b380d10df2d691743ffb050d82ce0c5d70ccd2117b799711c30498"
+    },
+    "T3_chart_map.csv": {
+      "relative_path": "05_REPORT_EVIDENCE/03_AUDIT_LOGS/T3_chart_map.csv",
+      "bytes": 880,
+      "sha256": "9c2c5b3fe3411bd843e4a0f27374a474b04b29c0ec4aef984b22432de73f8a92"
+    },
+    "T3_independent_validation_checks.csv": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_independent_validation_checks.csv",
+      "bytes": 1063,
+      "sha256": "78bb2d953aba9506e7a6ea013a9174d87fbdb7409149bb2030309ab99041793f"
+    },
+    "T3_independent_validation_report.md": {
+      "relative_path": "01_DATA/03_AUDIT_REPORTS/T3_independent_validation_report.md",
+      "bytes": 1550,
+      "sha256": "8cf01b5e75c1ee1f434ed8d462591c02b5a432af048f00220ea2a7ed2efa9905"
+    }
+  },
+  "scope_note": "No train/test split, TF-IDF fitting, class balancing, hyperparameter tuning, cross-validation, or model training was performed in T3.",
+  "limitation": "Near-duplicate screening is high-precision and auditable but not a proof of exhaustive semantic equivalence. Dense LSH buckets are inventoried rather than expanded quadratically; exact template equality remains included in split grouping.",
+  "independent_validation": {
+    "assessment": "READY_TO_SHARE",
+    "checks": 24,
+    "passed": 24,
+    "failed": [],
+    "report": "T3_independent_validation_report.md"
+  }
+}

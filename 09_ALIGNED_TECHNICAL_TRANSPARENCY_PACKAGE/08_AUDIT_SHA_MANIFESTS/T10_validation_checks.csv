@@ -1,0 +1,1230 @@
+check,expected,actual,status
+T9 gate exists,True,True,PASS
+T9 prerequisite gate,T9 STATUS: PASS_FOR_T10,T9 STATUS: PASS_FOR_T10,PASS
+upstream exists:T9_cv_protocol.json,True,True,PASS
+upstream SHA256:T9_cv_protocol.json,bcf2e21923a7ca033ea26405b3956256240ff52e2ca1c968ed63676fceafb3b0,bcf2e21923a7ca033ea26405b3956256240ff52e2ca1c968ed63676fceafb3b0,PASS
+upstream exists:T9_fold_assignments.csv.gz,True,True,PASS
+upstream SHA256:T9_fold_assignments.csv.gz,4569381daf84fee2e056a3523208cf66aeaf239169a59f4bab191208e65645da,4569381daf84fee2e056a3523208cf66aeaf239169a59f4bab191208e65645da,PASS
+upstream exists:T9_fold_feature_audit.csv,True,True,PASS
+upstream SHA256:T9_fold_feature_audit.csv,85177f91126bd6dc5a18e89a743fbfd292fac99eae35170b99fe9e9aee1606ec,85177f91126bd6dc5a18e89a743fbfd292fac99eae35170b99fe9e9aee1606ec,PASS
+upstream exists:T9_cv_summary.csv,True,True,PASS
+upstream SHA256:T9_cv_summary.csv,4b535303da2316249d4c8f6aa2871e232fc239d597e62423ca808da6c8a59e07,4b535303da2316249d4c8f6aa2871e232fc239d597e62423ca808da6c8a59e07,PASS
+upstream exists:T8_baseline_model_specifications.json,True,True,PASS
+upstream SHA256:T8_baseline_model_specifications.json,ebec4fa3becae72adaa8a4c36472c9d90f41699af2834bb8bfd49185d369659c,ebec4fa3becae72adaa8a4c36472c9d90f41699af2834bb8bfd49185d369659c,PASS
+upstream exists:T6R3_train.csv.gz,True,True,PASS
+upstream SHA256:T6R3_train.csv.gz,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,PASS
+upstream exists:T7R1_train_metadata.csv,True,True,PASS
+upstream SHA256:T7R1_train_metadata.csv,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,b6122f3c616909fe0d3a20ba4552d7fc4bd87c901adcd57adb7322fb7473677d,PASS
+upstream exists:T7R1_train_tfidf.npz,True,True,PASS
+upstream SHA256:T7R1_train_tfidf.npz,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,1ff5a1dfd2f554299cb0087272311570485df10b43af6a24f597015a4749221d,PASS
+upstream exists:T7R1_tfidf_vectorizer.joblib,True,True,PASS
+upstream SHA256:T7R1_tfidf_vectorizer.joblib,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,2e57815d6b8b20471bc3bd3aa8a929e8ec6a59b00b91c2c1a9f211689096463a,PASS
+software:python,3.12.13,3.12.13,PASS
+software:numpy,2.0.2,2.0.2,PASS
+software:pandas,2.2.2,2.2.2,PASS
+software:scipy,1.16.3,1.16.3,PASS
+software:scikit_learn,1.6.1,1.6.1,PASS
+software:xgboost,3.3.0,3.3.0,PASS
+software:joblib,1.5.3,1.5.3,PASS
+T9 CV protocol unchanged,"{'class': 'StratifiedGroupKFold', 'n_splits': 5, 'shuffle': True, 'random_state': 42}","{'class': 'StratifiedGroupKFold', 'n_splits': 5, 'random_state': 42, 'shuffle': True}",PASS
+T9 fold TF-IDF fit scope,fold_train_only,fold_train_only,PASS
+T9 locked holdout access flag,False,False,PASS
+three model specifications,"{'xgboost', 'random_forest', 'linear_svm'}","{'xgboost', 'random_forest', 'linear_svm'}",PASS
+required TRAIN columns present,True,True,PASS
+TRAIN rows,65255,65255,PASS
+TRAIN groups,58398,58398,PASS
+TRAIN label0,31314,31314,PASS
+TRAIN label1,33941,33941,PASS
+TRAIN sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+TRAIN record IDs unique,True,True,PASS
+TRAIN aligns with T7 metadata:record_id,True,exact ordered match,PASS
+TRAIN aligns with T7 metadata:source_dataset,True,exact ordered match,PASS
+TRAIN aligns with T7 metadata:label,True,exact ordered match,PASS
+TRAIN aligns with T7 metadata:split_group_id,True,exact ordered match,PASS
+T9 fold assignment rows,65255,65255,PASS
+T9 fold assignment record order,True,exact ordered match,PASS
+T9 fold assignment group order,True,exact ordered match,PASS
+T9 fold IDs,"{1, 2, 3, 4, 5}","{1, 2, 3, 4, 5}",PASS
+each split_group_id confined to one fold,True,True,PASS
+locked T9 folds reproduce StratifiedGroupKFold exactly,True,True,PASS
+fold 1: group overlap,0,0,PASS
+fold 1: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 1: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 2: group overlap,0,0,PASS
+fold 2: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 2: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 3: group overlap,0,0,PASS
+fold 3: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 3: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 4: group overlap,0,0,PASS
+fold 4: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 4: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 5: group overlap,0,0,PASS
+fold 5: train both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+fold 5: validation both classes,"{0, 1}","{np.int8(0), np.int8(1)}",PASS
+total tuning candidates,19,19,PASS
+random_forest: candidate IDs unique,True,True,PASS
+random_forest: baseline candidate included,True,True,PASS
+xgboost: candidate IDs unique,True,True,PASS
+xgboost: baseline candidate included,True,True,PASS
+linear_svm: candidate IDs unique,True,True,PASS
+linear_svm: baseline candidate included,True,True,PASS
+random_forest: baseline candidate reproduces T8 parameters,"{'n_estimators': 100, 'max_depth': 20, 'max_features': 'sqrt', 'class_weight': 'balanced', 'bootstrap': True, 'random_state': 42, 'n_jobs': -1}","{'n_estimators': 100, 'max_depth': 20, 'max_features': 'sqrt', 'class_weight': 'balanced', 'bootstrap': True, 'random_state': 42, 'n_jobs': -1}",PASS
+xgboost: baseline candidate reproduces T8 parameters,"{'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 6, 'objective': 'binary:logistic', 'eval_metric': 'logloss', 'tree_method': 'hist', 'max_bin': 32, 'subsample': 1.0, 'colsample_bytree': 1.0, 'device': 'cpu', 'random_state': 42, 'n_jobs': 2, 'verbosity': 0}","{'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 6, 'objective': 'binary:logistic', 'eval_metric': 'logloss', 'tree_method': 'hist', 'max_bin': 32, 'subsample': 1.0, 'colsample_bytree': 1.0, 'device': 'cpu', 'random_state': 42, 'n_jobs': 2, 'verbosity': 0}",PASS
+linear_svm: baseline candidate reproduces T8 parameters,"{'C': 1.0, 'penalty': 'l2', 'loss': 'squared_hinge', 'dual': 'auto', 'class_weight': 'balanced', 'tol': 0.0001, 'max_iter': 5000, 'random_state': 42}","{'C': 1.0, 'penalty': 'l2', 'loss': 'squared_hinge', 'dual': 'auto', 'class_weight': 'balanced', 'tol': 0.0001, 'max_iter': 5000, 'random_state': 42}",PASS
+fold 1: processed TRAIN nonempty,True,True,PASS
+fold 1: processed validation nonempty,True,True,PASS
+fold 1: TRAIN matrix shape,"(51750, 5000)","(51750, 5000)",PASS
+fold 1: validation matrix shape,"(13505, 5000)","(13505, 5000)",PASS
+fold 1: TRAIN matrix finite,True,True,PASS
+fold 1: validation matrix finite,True,True,PASS
+fold 1: IDF finite,True,True,PASS
+fold 1: feature hash reproduces T9,815ead13103bbfde1cd90a2b80c010eb7e8c8248cccc4277e02dc8738ba17bfb,815ead13103bbfde1cd90a2b80c010eb7e8c8248cccc4277e02dc8738ba17bfb,PASS
+fold 1: IDF hash reproduces T9,95cea066ada3dcebb2f8a791472691fe47f663977b6350bada6b57faebf544ea,95cea066ada3dcebb2f8a791472691fe47f663977b6350bada6b57faebf544ea,PASS
+fold 1: TRAIN zero vectors reproduce T9,40,40,PASS
+fold 1: validation zero vectors reproduce T9,19,19,PASS
+fold 1 RF01_BASELINE: convergence warnings,0,0,PASS
+fold 1 RF01_BASELINE: prediction length,13505,13505,PASS
+fold 1 RF01_BASELINE: binary predictions,True,True,PASS
+fold 1 RF01_BASELINE: finite scores,True,True,PASS
+fold 1 RF01_BASELINE: probability score domain,True,True,PASS
+fold 1 RF01_BASELINE: accuracy range,"[0,1]",0.9570529433543132,PASS
+fold 1 RF01_BASELINE: precision range,"[0,1]",0.9514759401536595,PASS
+fold 1 RF01_BASELINE: recall range,"[0,1]",0.9697760681412282,PASS
+fold 1 RF01_BASELINE: f1 range,"[0,1]",0.9605388488229691,PASS
+fold 1 RF01_BASELINE: roc_auc range,"[0,1]",0.9912984172176234,PASS
+fold 1 RF01_BASELINE: pr_auc range,"[0,1]",0.9918395390185811,PASS
+fold 1 RF02: convergence warnings,0,0,PASS
+fold 1 RF02: prediction length,13505,13505,PASS
+fold 1 RF02: binary predictions,True,True,PASS
+fold 1 RF02: finite scores,True,True,PASS
+fold 1 RF02: probability score domain,True,True,PASS
+fold 1 RF02: accuracy range,"[0,1]",0.9681599407626805,PASS
+fold 1 RF02: precision range,"[0,1]",0.965475057768112,PASS
+fold 1 RF02: recall range,"[0,1]",0.9758208545129825,PASS
+fold 1 RF02: f1 range,"[0,1]",0.9706203880841761,PASS
+fold 1 RF02: roc_auc range,"[0,1]",0.9946709390712348,PASS
+fold 1 RF02: pr_auc range,"[0,1]",0.9950498183580591,PASS
+fold 1 RF03: convergence warnings,0,0,PASS
+fold 1 RF03: prediction length,13505,13505,PASS
+fold 1 RF03: binary predictions,True,True,PASS
+fold 1 RF03: finite scores,True,True,PASS
+fold 1 RF03: probability score domain,True,True,PASS
+fold 1 RF03: accuracy range,"[0,1]",0.9739355794150315,PASS
+fold 1 RF03: precision range,"[0,1]",0.9707761315753703,PASS
+fold 1 RF03: recall range,"[0,1]",0.9811787333424921,PASS
+fold 1 RF03: f1 range,"[0,1]",0.9759497130363487,PASS
+fold 1 RF03: roc_auc range,"[0,1]",0.9959123484792953,PASS
+fold 1 RF03: pr_auc range,"[0,1]",0.9962119390807311,PASS
+fold 1 RF04: convergence warnings,0,0,PASS
+fold 1 RF04: prediction length,13505,13505,PASS
+fold 1 RF04: binary predictions,True,True,PASS
+fold 1 RF04: finite scores,True,True,PASS
+fold 1 RF04: probability score domain,True,True,PASS
+fold 1 RF04: accuracy range,"[0,1]",0.9580155497963717,PASS
+fold 1 RF04: precision range,"[0,1]",0.9508328855454057,PASS
+fold 1 RF04: recall range,"[0,1]",0.9723863168017585,PASS
+fold 1 RF04: f1 range,"[0,1]",0.9614888270053658,PASS
+fold 1 RF04: roc_auc range,"[0,1]",0.991865882725619,PASS
+fold 1 RF04: pr_auc range,"[0,1]",0.9923944669631388,PASS
+fold 1 RF05: convergence warnings,0,0,PASS
+fold 1 RF05: prediction length,13505,13505,PASS
+fold 1 RF05: binary predictions,True,True,PASS
+fold 1 RF05: finite scores,True,True,PASS
+fold 1 RF05: probability score domain,True,True,PASS
+fold 1 RF05: accuracy range,"[0,1]",0.9691965938541282,PASS
+fold 1 RF05: precision range,"[0,1]",0.9640297498309669,PASS
+fold 1 RF05: recall range,"[0,1]",0.9793927737326555,PASS
+fold 1 RF05: f1 range,"[0,1]",0.9716505383671801,PASS
+fold 1 RF05: roc_auc range,"[0,1]",0.9947747695704328,PASS
+fold 1 RF05: pr_auc range,"[0,1]",0.9951312322637742,PASS
+fold 1 RF06: convergence warnings,0,0,PASS
+fold 1 RF06: prediction length,13505,13505,PASS
+fold 1 RF06: binary predictions,True,True,PASS
+fold 1 RF06: finite scores,True,True,PASS
+fold 1 RF06: probability score domain,True,True,PASS
+fold 1 RF06: accuracy range,"[0,1]",0.9730470196223621,PASS
+fold 1 RF06: precision range,"[0,1]",0.9702162382700938,PASS
+fold 1 RF06: recall range,"[0,1]",0.9800796812749004,PASS
+fold 1 RF06: f1 range,"[0,1]",0.9751230180426462,PASS
+fold 1 RF06: roc_auc range,"[0,1]",0.9962551623429738,PASS
+fold 1 RF06: pr_auc range,"[0,1]",0.9965441868812055,PASS
+fold 1 XGB01_BASELINE: convergence warnings,0,0,PASS
+fold 1 XGB01_BASELINE: prediction length,13505,13505,PASS
+fold 1 XGB01_BASELINE: binary predictions,True,True,PASS
+fold 1 XGB01_BASELINE: finite scores,True,True,PASS
+fold 1 XGB01_BASELINE: probability score domain,True,True,PASS
+fold 1 XGB01_BASELINE: accuracy range,"[0,1]",0.9655683080340615,PASS
+fold 1 XGB01_BASELINE: precision range,"[0,1]",0.9556031024338059,PASS
+fold 1 XGB01_BASELINE: recall range,"[0,1]",0.9817282593762879,PASS
+fold 1 XGB01_BASELINE: f1 range,"[0,1]",0.9684895303923562,PASS
+fold 1 XGB01_BASELINE: roc_auc range,"[0,1]",0.9919683561797209,PASS
+fold 1 XGB01_BASELINE: pr_auc range,"[0,1]",0.9925358906123412,PASS
+fold 1 XGB02: convergence warnings,0,0,PASS
+fold 1 XGB02: prediction length,13505,13505,PASS
+fold 1 XGB02: binary predictions,True,True,PASS
+fold 1 XGB02: finite scores,True,True,PASS
+fold 1 XGB02: probability score domain,True,True,PASS
+fold 1 XGB02: accuracy range,"[0,1]",0.9540910773787487,PASS
+fold 1 XGB02: precision range,"[0,1]",0.9388427573480954,PASS
+fold 1 XGB02: recall range,"[0,1]",0.9785684846819618,PASS
+fold 1 XGB02: f1 range,"[0,1]",0.9582940939055563,PASS
+fold 1 XGB02: roc_auc range,"[0,1]",0.9881027746077842,PASS
+fold 1 XGB02: pr_auc range,"[0,1]",0.9886375700825618,PASS
+fold 1 XGB03: convergence warnings,0,0,PASS
+fold 1 XGB03: prediction length,13505,13505,PASS
+fold 1 XGB03: binary predictions,True,True,PASS
+fold 1 XGB03: finite scores,True,True,PASS
+fold 1 XGB03: probability score domain,True,True,PASS
+fold 1 XGB03: accuracy range,"[0,1]",0.9546834505738615,PASS
+fold 1 XGB03: precision range,"[0,1]",0.9439339459315488,PASS
+fold 1 XGB03: recall range,"[0,1]",0.9737601318862481,PASS
+fold 1 XGB03: f1 range,"[0,1]",0.9586150933189073,PASS
+fold 1 XGB03: roc_auc range,"[0,1]",0.9867110972793033,PASS
+fold 1 XGB03: pr_auc range,"[0,1]",0.9875408783551436,PASS
+fold 1 XGB04: convergence warnings,0,0,PASS
+fold 1 XGB04: prediction length,13505,13505,PASS
+fold 1 XGB04: binary predictions,True,True,PASS
+fold 1 XGB04: finite scores,True,True,PASS
+fold 1 XGB04: probability score domain,True,True,PASS
+fold 1 XGB04: accuracy range,"[0,1]",0.9392077008515365,PASS
+fold 1 XGB04: precision range,"[0,1]",0.9233088620870478,PASS
+fold 1 XGB04: recall range,"[0,1]",0.9675779640060448,PASS
+fold 1 XGB04: f1 range,"[0,1]",0.9449252029248004,PASS
+fold 1 XGB04: roc_auc range,"[0,1]",0.9783844230287772,PASS
+fold 1 XGB04: pr_auc range,"[0,1]",0.9793209660635744,PASS
+fold 1 XGB05: convergence warnings,0,0,PASS
+fold 1 XGB05: prediction length,13505,13505,PASS
+fold 1 XGB05: binary predictions,True,True,PASS
+fold 1 XGB05: finite scores,True,True,PASS
+fold 1 XGB05: probability score domain,True,True,PASS
+fold 1 XGB05: accuracy range,"[0,1]",0.9756386523509811,PASS
+fold 1 XGB05: precision range,"[0,1]",0.9689608636977058,PASS
+fold 1 XGB05: recall range,"[0,1]",0.9863992306635527,PASS
+fold 1 XGB05: f1 range,"[0,1]",0.977602287425965,PASS
+fold 1 XGB05: roc_auc range,"[0,1]",0.9969054958649399,PASS
+fold 1 XGB05: pr_auc range,"[0,1]",0.9971922600903205,PASS
+fold 1 XGB06: convergence warnings,0,0,PASS
+fold 1 XGB06: prediction length,13505,13505,PASS
+fold 1 XGB06: binary predictions,True,True,PASS
+fold 1 XGB06: finite scores,True,True,PASS
+fold 1 XGB06: probability score domain,True,True,PASS
+fold 1 XGB06: accuracy range,"[0,1]",0.9677156608663458,PASS
+fold 1 XGB06: precision range,"[0,1]",0.9573586418927951,PASS
+fold 1 XGB06: recall range,"[0,1]",0.9839263635114713,PASS
+fold 1 XGB06: f1 range,"[0,1]",0.970460704607046,PASS
+fold 1 XGB06: roc_auc range,"[0,1]",0.9936475064108798,PASS
+fold 1 XGB06: pr_auc range,"[0,1]",0.9940446122782824,PASS
+fold 1 XGB07: convergence warnings,0,0,PASS
+fold 1 XGB07: prediction length,13505,13505,PASS
+fold 1 XGB07: binary predictions,True,True,PASS
+fold 1 XGB07: finite scores,True,True,PASS
+fold 1 XGB07: probability score domain,True,True,PASS
+fold 1 XGB07: accuracy range,"[0,1]",0.9665309144761199,PASS
+fold 1 XGB07: precision range,"[0,1]",0.9566555183946488,PASS
+fold 1 XGB07: recall range,"[0,1]",0.9824151669185328,PASS
+fold 1 XGB07: f1 range,"[0,1]",0.9693642402060458,PASS
+fold 1 XGB07: roc_auc range,"[0,1]",0.9926985898690647,PASS
+fold 1 XGB07: pr_auc range,"[0,1]",0.9931987861743892,PASS
+fold 1 XGB08: convergence warnings,0,0,PASS
+fold 1 XGB08: prediction length,13505,13505,PASS
+fold 1 XGB08: binary predictions,True,True,PASS
+fold 1 XGB08: finite scores,True,True,PASS
+fold 1 XGB08: probability score domain,True,True,PASS
+fold 1 XGB08: accuracy range,"[0,1]",0.9537948907811922,PASS
+fold 1 XGB08: precision range,"[0,1]",0.9395060097741381,PASS
+fold 1 XGB08: recall range,"[0,1]",0.9771946695974721,PASS
+fold 1 XGB08: f1 range,"[0,1]",0.9579797979797979,PASS
+fold 1 XGB08: roc_auc range,"[0,1]",0.9875925256515727,PASS
+fold 1 XGB08: pr_auc range,"[0,1]",0.9882406993139732,PASS
+fold 1 SVM01_BASELINE: convergence warnings,0,0,PASS
+fold 1 SVM01_BASELINE: prediction length,13505,13505,PASS
+fold 1 SVM01_BASELINE: binary predictions,True,True,PASS
+fold 1 SVM01_BASELINE: finite scores,True,True,PASS
+fold 1 SVM01_BASELINE: accuracy range,"[0,1]",0.9829692706405035,PASS
+fold 1 SVM01_BASELINE: precision range,"[0,1]",0.983669548511047,PASS
+fold 1 SVM01_BASELINE: recall range,"[0,1]",0.9847506525621651,PASS
+fold 1 SVM01_BASELINE: f1 range,"[0,1]",0.9842098036523411,PASS
+fold 1 SVM01_BASELINE: roc_auc range,"[0,1]",0.9979716699293855,PASS
+fold 1 SVM01_BASELINE: pr_auc range,"[0,1]",0.9979677926532502,PASS
+fold 1 SVM02: convergence warnings,0,0,PASS
+fold 1 SVM02: prediction length,13505,13505,PASS
+fold 1 SVM02: binary predictions,True,True,PASS
+fold 1 SVM02: finite scores,True,True,PASS
+fold 1 SVM02: accuracy range,"[0,1]",0.9828211773417252,PASS
+fold 1 SVM02: precision range,"[0,1]",0.982208840837553,PASS
+fold 1 SVM02: recall range,"[0,1]",0.9859870861382058,PASS
+fold 1 SVM02: f1 range,"[0,1]",0.9840943370355135,PASS
+fold 1 SVM02: roc_auc range,"[0,1]",0.9982996114614396,PASS
+fold 1 SVM02: pr_auc range,"[0,1]",0.9983177420488978,PASS
+fold 1 SVM03: convergence warnings,0,0,PASS
+fold 1 SVM03: prediction length,13505,13505,PASS
+fold 1 SVM03: binary predictions,True,True,PASS
+fold 1 SVM03: finite scores,True,True,PASS
+fold 1 SVM03: accuracy range,"[0,1]",0.9833395038874491,PASS
+fold 1 SVM03: precision range,"[0,1]",0.9832830912578788,PASS
+fold 1 SVM03: recall range,"[0,1]",0.9858497046297569,PASS
+fold 1 SVM03: f1 range,"[0,1]",0.9845647252521095,PASS
+fold 1 SVM03: roc_auc range,"[0,1]",0.9982273681176134,PASS
+fold 1 SVM03: pr_auc range,"[0,1]",0.9982258783825348,PASS
+fold 1 SVM04: convergence warnings,0,0,PASS
+fold 1 SVM04: prediction length,13505,13505,PASS
+fold 1 SVM04: binary predictions,True,True,PASS
+fold 1 SVM04: finite scores,True,True,PASS
+fold 1 SVM04: accuracy range,"[0,1]",0.9820807108478341,PASS
+fold 1 SVM04: precision range,"[0,1]",0.9828461644023604,PASS
+fold 1 SVM04: recall range,"[0,1]",0.9839263635114713,PASS
+fold 1 SVM04: f1 range,"[0,1]",0.9833859673211589,PASS
+fold 1 SVM04: roc_auc range,"[0,1]",0.997633489878231,PASS
+fold 1 SVM04: pr_auc range,"[0,1]",0.9976233709149399,PASS
+fold 1 SVM05: convergence warnings,0,0,PASS
+fold 1 SVM05: prediction length,13505,13505,PASS
+fold 1 SVM05: binary predictions,True,True,PASS
+fold 1 SVM05: finite scores,True,True,PASS
+fold 1 SVM05: accuracy range,"[0,1]",0.9805997778600518,PASS
+fold 1 SVM05: precision range,"[0,1]",0.9809458533241947,PASS
+fold 1 SVM05: recall range,"[0,1]",0.9831020744607776,PASS
+fold 1 SVM05: f1 range,"[0,1]",0.9820227802936736,PASS
+fold 1 SVM05: roc_auc range,"[0,1]",0.9973041140708718,PASS
+fold 1 SVM05: pr_auc range,"[0,1]",0.997296282918767,PASS
+fold 2: processed TRAIN nonempty,True,True,PASS
+fold 2: processed validation nonempty,True,True,PASS
+fold 2: TRAIN matrix shape,"(52308, 5000)","(52308, 5000)",PASS
+fold 2: validation matrix shape,"(12947, 5000)","(12947, 5000)",PASS
+fold 2: TRAIN matrix finite,True,True,PASS
+fold 2: validation matrix finite,True,True,PASS
+fold 2: IDF finite,True,True,PASS
+fold 2: feature hash reproduces T9,126e560ac140043230381fc5466bfffdfeb89802ee7843e74dc9b90301fccedd,126e560ac140043230381fc5466bfffdfeb89802ee7843e74dc9b90301fccedd,PASS
+fold 2: IDF hash reproduces T9,57289a8b19b7957297dc32e50a32e36d78bea6e5325741bd437c827c3140a4df,57289a8b19b7957297dc32e50a32e36d78bea6e5325741bd437c827c3140a4df,PASS
+fold 2: TRAIN zero vectors reproduce T9,42,42,PASS
+fold 2: validation zero vectors reproduce T9,12,12,PASS
+fold 2 RF01_BASELINE: convergence warnings,0,0,PASS
+fold 2 RF01_BASELINE: prediction length,12947,12947,PASS
+fold 2 RF01_BASELINE: binary predictions,True,True,PASS
+fold 2 RF01_BASELINE: finite scores,True,True,PASS
+fold 2 RF01_BASELINE: probability score domain,True,True,PASS
+fold 2 RF01_BASELINE: accuracy range,"[0,1]",0.9610720630261836,PASS
+fold 2 RF01_BASELINE: precision range,"[0,1]",0.9505443234836704,PASS
+fold 2 RF01_BASELINE: recall range,"[0,1]",0.9704668148618609,PASS
+fold 2 RF01_BASELINE: f1 range,"[0,1]",0.9604022627278441,PASS
+fold 2 RF01_BASELINE: roc_auc range,"[0,1]",0.9924321681735736,PASS
+fold 2 RF01_BASELINE: pr_auc range,"[0,1]",0.9916738347548792,PASS
+fold 2 RF02: convergence warnings,0,0,PASS
+fold 2 RF02: prediction length,12947,12947,PASS
+fold 2 RF02: binary predictions,True,True,PASS
+fold 2 RF02: finite scores,True,True,PASS
+fold 2 RF02: probability score domain,True,True,PASS
+fold 2 RF02: accuracy range,"[0,1]",0.9697227156870317,PASS
+fold 2 RF02: precision range,"[0,1]",0.9647466163046899,PASS
+fold 2 RF02: recall range,"[0,1]",0.9733248650365195,PASS
+fold 2 RF02: f1 range,"[0,1]",0.9690167562440721,PASS
+fold 2 RF02: roc_auc range,"[0,1]",0.9955501203307852,PASS
+fold 2 RF02: pr_auc range,"[0,1]",0.9950189064215518,PASS
+fold 2 RF03: convergence warnings,0,0,PASS
+fold 2 RF03: prediction length,12947,12947,PASS
+fold 2 RF03: binary predictions,True,True,PASS
+fold 2 RF03: finite scores,True,True,PASS
+fold 2 RF03: probability score domain,True,True,PASS
+fold 2 RF03: accuracy range,"[0,1]",0.9734301382559666,PASS
+fold 2 RF03: precision range,"[0,1]",0.9688188976377953,PASS
+fold 2 RF03: recall range,"[0,1]",0.9768180374722134,PASS
+fold 2 RF03: f1 range,"[0,1]",0.9728020240354206,PASS
+fold 2 RF03: roc_auc range,"[0,1]",0.9965465644962643,PASS
+fold 2 RF03: pr_auc range,"[0,1]",0.9961800155131151,PASS
+fold 2 RF04: convergence warnings,0,0,PASS
+fold 2 RF04: prediction length,12947,12947,PASS
+fold 2 RF04: binary predictions,True,True,PASS
+fold 2 RF04: finite scores,True,True,PASS
+fold 2 RF04: probability score domain,True,True,PASS
+fold 2 RF04: accuracy range,"[0,1]",0.9596817795628331,PASS
+fold 2 RF04: precision range,"[0,1]",0.9505460218408737,PASS
+fold 2 RF04: recall range,"[0,1]",0.9674499841219435,PASS
+fold 2 RF04: f1 range,"[0,1]",0.9589235127478754,PASS
+fold 2 RF04: roc_auc range,"[0,1]",0.992597539720335,PASS
+fold 2 RF04: pr_auc range,"[0,1]",0.9918111356769879,PASS
+fold 2 RF05: convergence warnings,0,0,PASS
+fold 2 RF05: prediction length,12947,12947,PASS
+fold 2 RF05: binary predictions,True,True,PASS
+fold 2 RF05: finite scores,True,True,PASS
+fold 2 RF05: probability score domain,True,True,PASS
+fold 2 RF05: accuracy range,"[0,1]",0.9699544295975902,PASS
+fold 2 RF05: precision range,"[0,1]",0.9643250039289644,PASS
+fold 2 RF05: recall range,"[0,1]",0.9742775484280723,PASS
+fold 2 RF05: f1 range,"[0,1]",0.9692757286154332,PASS
+fold 2 RF05: roc_auc range,"[0,1]",0.9956686744165464,PASS
+fold 2 RF05: pr_auc range,"[0,1]",0.9951877280741543,PASS
+fold 2 RF06: convergence warnings,0,0,PASS
+fold 2 RF06: prediction length,12947,12947,PASS
+fold 2 RF06: binary predictions,True,True,PASS
+fold 2 RF06: finite scores,True,True,PASS
+fold 2 RF06: probability score domain,True,True,PASS
+fold 2 RF06: accuracy range,"[0,1]",0.9740480420174558,PASS
+fold 2 RF06: precision range,"[0,1]",0.9690056639395846,PASS
+fold 2 RF06: recall range,"[0,1]",0.9779295014290251,PASS
+fold 2 RF06: f1 range,"[0,1]",0.9734471313418682,PASS
+fold 2 RF06: roc_auc range,"[0,1]",0.9967072554909444,PASS
+fold 2 RF06: pr_auc range,"[0,1]",0.9963849561546975,PASS
+fold 2 XGB01_BASELINE: convergence warnings,0,0,PASS
+fold 2 XGB01_BASELINE: prediction length,12947,12947,PASS
+fold 2 XGB01_BASELINE: binary predictions,True,True,PASS
+fold 2 XGB01_BASELINE: finite scores,True,True,PASS
+fold 2 XGB01_BASELINE: probability score domain,True,True,PASS
+fold 2 XGB01_BASELINE: accuracy range,"[0,1]",0.9684869081640535,PASS
+fold 2 XGB01_BASELINE: precision range,"[0,1]",0.9556002475247525,PASS
+fold 2 XGB01_BASELINE: recall range,"[0,1]",0.9807875516036837,PASS
+fold 2 XGB01_BASELINE: f1 range,"[0,1]",0.9680300893276916,PASS
+fold 2 XGB01_BASELINE: roc_auc range,"[0,1]",0.9951533480203962,PASS
+fold 2 XGB01_BASELINE: pr_auc range,"[0,1]",0.9945286082521388,PASS
+fold 2 XGB02: convergence warnings,0,0,PASS
+fold 2 XGB02: prediction length,12947,12947,PASS
+fold 2 XGB02: binary predictions,True,True,PASS
+fold 2 XGB02: finite scores,True,True,PASS
+fold 2 XGB02: probability score domain,True,True,PASS
+fold 2 XGB02: accuracy range,"[0,1]",0.955356453232409,PASS
+fold 2 XGB02: precision range,"[0,1]",0.9353120243531202,PASS
+fold 2 XGB02: recall range,"[0,1]",0.9757065735154017,PASS
+fold 2 XGB02: f1 range,"[0,1]",0.9550823748834317,PASS
+fold 2 XGB02: roc_auc range,"[0,1]",0.9917100019720407,PASS
+fold 2 XGB02: pr_auc range,"[0,1]",0.9905601438812199,PASS
+fold 2 XGB03: convergence warnings,0,0,PASS
+fold 2 XGB03: prediction length,12947,12947,PASS
+fold 2 XGB03: binary predictions,True,True,PASS
+fold 2 XGB03: finite scores,True,True,PASS
+fold 2 XGB03: probability score domain,True,True,PASS
+fold 2 XGB03: accuracy range,"[0,1]",0.9543523596199892,PASS
+fold 2 XGB03: precision range,"[0,1]",0.9357153763933425,PASS
+fold 2 XGB03: recall range,"[0,1]",0.9730073039060019,PASS
+fold 2 XGB03: f1 range,"[0,1]",0.9539970421109987,PASS
+fold 2 XGB03: roc_auc range,"[0,1]",0.9905244252938755,PASS
+fold 2 XGB03: pr_auc range,"[0,1]",0.9890023943955504,PASS
+fold 2 XGB04: convergence warnings,0,0,PASS
+fold 2 XGB04: prediction length,12947,12947,PASS
+fold 2 XGB04: binary predictions,True,True,PASS
+fold 2 XGB04: finite scores,True,True,PASS
+fold 2 XGB04: probability score domain,True,True,PASS
+fold 2 XGB04: accuracy range,"[0,1]",0.9351973430138256,PASS
+fold 2 XGB04: precision range,"[0,1]",0.9091590466196972,PASS
+fold 2 XGB04: recall range,"[0,1]",0.9630041282946967,PASS
+fold 2 XGB04: f1 range,"[0,1]",0.9353072711851338,PASS
+fold 2 XGB04: roc_auc range,"[0,1]",0.982778959351841,PASS
+fold 2 XGB04: pr_auc range,"[0,1]",0.9800590582117108,PASS
+fold 2 XGB05: convergence warnings,0,0,PASS
+fold 2 XGB05: prediction length,12947,12947,PASS
+fold 2 XGB05: binary predictions,True,True,PASS
+fold 2 XGB05: finite scores,True,True,PASS
+fold 2 XGB05: probability score domain,True,True,PASS
+fold 2 XGB05: accuracy range,"[0,1]",0.9772147987950877,PASS
+fold 2 XGB05: precision range,"[0,1]",0.9670141590166486,PASS
+fold 2 XGB05: recall range,"[0,1]",0.9868212130835186,PASS
+fold 2 XGB05: f1 range,"[0,1]",0.9768172888015717,PASS
+fold 2 XGB05: roc_auc range,"[0,1]",0.9975900768666054,PASS
+fold 2 XGB05: pr_auc range,"[0,1]",0.9973485314947972,PASS
+fold 2 XGB06: convergence warnings,0,0,PASS
+fold 2 XGB06: prediction length,12947,12947,PASS
+fold 2 XGB06: binary predictions,True,True,PASS
+fold 2 XGB06: finite scores,True,True,PASS
+fold 2 XGB06: probability score domain,True,True,PASS
+fold 2 XGB06: accuracy range,"[0,1]",0.9701089055379625,PASS
+fold 2 XGB06: precision range,"[0,1]",0.9582881066832067,PASS
+fold 2 XGB06: recall range,"[0,1]",0.9812638932994602,PASS
+fold 2 XGB06: f1 range,"[0,1]",0.9696399152741821,PASS
+fold 2 XGB06: roc_auc range,"[0,1]",0.995862917327934,PASS
+fold 2 XGB06: pr_auc range,"[0,1]",0.9953780605286164,PASS
+fold 2 XGB07: convergence warnings,0,0,PASS
+fold 2 XGB07: prediction length,12947,12947,PASS
+fold 2 XGB07: binary predictions,True,True,PASS
+fold 2 XGB07: finite scores,True,True,PASS
+fold 2 XGB07: probability score domain,True,True,PASS
+fold 2 XGB07: accuracy range,"[0,1]",0.9686413841044257,PASS
+fold 2 XGB07: precision range,"[0,1]",0.9553323029366306,PASS
+fold 2 XGB07: recall range,"[0,1]",0.9814226738647189,PASS
+fold 2 XGB07: f1 range,"[0,1]",0.9682017543859649,PASS
+fold 2 XGB07: roc_auc range,"[0,1]",0.9952062072144406,PASS
+fold 2 XGB07: pr_auc range,"[0,1]",0.9946185337532609,PASS
+fold 2 XGB08: convergence warnings,0,0,PASS
+fold 2 XGB08: prediction length,12947,12947,PASS
+fold 2 XGB08: binary predictions,True,True,PASS
+fold 2 XGB08: finite scores,True,True,PASS
+fold 2 XGB08: probability score domain,True,True,PASS
+fold 2 XGB08: accuracy range,"[0,1]",0.9545840735305476,PASS
+fold 2 XGB08: precision range,"[0,1]",0.934154501216545,PASS
+fold 2 XGB08: recall range,"[0,1]",0.9753890123848841,PASS
+fold 2 XGB08: f1 range,"[0,1]",0.9543265496349231,PASS
+fold 2 XGB08: roc_auc range,"[0,1]",0.9915361528947233,PASS
+fold 2 XGB08: pr_auc range,"[0,1]",0.9902856998234243,PASS
+fold 2 SVM01_BASELINE: convergence warnings,0,0,PASS
+fold 2 SVM01_BASELINE: prediction length,12947,12947,PASS
+fold 2 SVM01_BASELINE: binary predictions,True,True,PASS
+fold 2 SVM01_BASELINE: finite scores,True,True,PASS
+fold 2 SVM01_BASELINE: accuracy range,"[0,1]",0.985479261605005,PASS
+fold 2 SVM01_BASELINE: precision range,"[0,1]",0.9841521394611727,PASS
+fold 2 SVM01_BASELINE: recall range,"[0,1]",0.9860273102572246,PASS
+fold 2 SVM01_BASELINE: f1 range,"[0,1]",0.9850888324873096,PASS
+fold 2 SVM01_BASELINE: roc_auc range,"[0,1]",0.9986580427335361,PASS
+fold 2 SVM01_BASELINE: pr_auc range,"[0,1]",0.998381262570097,PASS
+fold 2 SVM02: convergence warnings,0,0,PASS
+fold 2 SVM02: prediction length,12947,12947,PASS
+fold 2 SVM02: binary predictions,True,True,PASS
+fold 2 SVM02: finite scores,True,True,PASS
+fold 2 SVM02: accuracy range,"[0,1]",0.984938595813702,PASS
+fold 2 SVM02: precision range,"[0,1]",0.9830615798638594,PASS
+fold 2 SVM02: recall range,"[0,1]",0.9860273102572246,PASS
+fold 2 SVM02: f1 range,"[0,1]",0.9845422116527943,PASS
+fold 2 SVM02: roc_auc range,"[0,1]",0.9987486448488302,PASS
+fold 2 SVM02: pr_auc range,"[0,1]",0.998515994929003,PASS
+fold 2 SVM03: convergence warnings,0,0,PASS
+fold 2 SVM03: prediction length,12947,12947,PASS
+fold 2 SVM03: binary predictions,True,True,PASS
+fold 2 SVM03: finite scores,True,True,PASS
+fold 2 SVM03: accuracy range,"[0,1]",0.9854020236348189,PASS
+fold 2 SVM03: precision range,"[0,1]",0.9839961971161464,PASS
+fold 2 SVM03: recall range,"[0,1]",0.9860273102572246,PASS
+fold 2 SVM03: f1 range,"[0,1]",0.9850107066381156,PASS
+fold 2 SVM03: roc_auc range,"[0,1]",0.9987475224715454,PASS
+fold 2 SVM03: pr_auc range,"[0,1]",0.9984944755955423,PASS
+fold 2 SVM04: convergence warnings,0,0,PASS
+fold 2 SVM04: prediction length,12947,12947,PASS
+fold 2 SVM04: binary predictions,True,True,PASS
+fold 2 SVM04: finite scores,True,True,PASS
+fold 2 SVM04: accuracy range,"[0,1]",0.9846296439329575,PASS
+fold 2 SVM04: precision range,"[0,1]",0.9822868891349044,PASS
+fold 2 SVM04: recall range,"[0,1]",0.9861860908224833,PASS
+fold 2 SVM04: f1 range,"[0,1]",0.9842326281594168,PASS
+fold 2 SVM04: roc_auc range,"[0,1]",0.9984754773219848,PASS
+fold 2 SVM04: pr_auc range,"[0,1]",0.9981748056424664,PASS
+fold 2 SVM05: convergence warnings,0,0,PASS
+fold 2 SVM05: prediction length,12947,12947,PASS
+fold 2 SVM05: binary predictions,True,True,PASS
+fold 2 SVM05: finite scores,True,True,PASS
+fold 2 SVM05: accuracy range,"[0,1]",0.9830848845292346,PASS
+fold 2 SVM05: precision range,"[0,1]",0.9805533596837944,PASS
+fold 2 SVM05: recall range,"[0,1]",0.984757065735154,PASS
+fold 2 SVM05: f1 range,"[0,1]",0.9826507169452586,PASS
+fold 2 SVM05: roc_auc range,"[0,1]",0.9981963158228306,PASS
+fold 2 SVM05: pr_auc range,"[0,1]",0.9978673071442135,PASS
+fold 3: processed TRAIN nonempty,True,True,PASS
+fold 3: processed validation nonempty,True,True,PASS
+fold 3: TRAIN matrix shape,"(52892, 5000)","(52892, 5000)",PASS
+fold 3: validation matrix shape,"(12363, 5000)","(12363, 5000)",PASS
+fold 3: TRAIN matrix finite,True,True,PASS
+fold 3: validation matrix finite,True,True,PASS
+fold 3: IDF finite,True,True,PASS
+fold 3: feature hash reproduces T9,2430a3c22074a4c263e9ccd64e9b3f0dbe6075108bc20ae82a318f74de04b8d0,2430a3c22074a4c263e9ccd64e9b3f0dbe6075108bc20ae82a318f74de04b8d0,PASS
+fold 3: IDF hash reproduces T9,d84e509ac0a16449f86b55ebd0b8abc05368d118f27f3856bc909f0f0e7e6725,d84e509ac0a16449f86b55ebd0b8abc05368d118f27f3856bc909f0f0e7e6725,PASS
+fold 3: TRAIN zero vectors reproduce T9,49,49,PASS
+fold 3: validation zero vectors reproduce T9,5,5,PASS
+fold 3 RF01_BASELINE: convergence warnings,0,0,PASS
+fold 3 RF01_BASELINE: prediction length,12363,12363,PASS
+fold 3 RF01_BASELINE: binary predictions,True,True,PASS
+fold 3 RF01_BASELINE: finite scores,True,True,PASS
+fold 3 RF01_BASELINE: probability score domain,True,True,PASS
+fold 3 RF01_BASELINE: accuracy range,"[0,1]",0.9568066003397234,PASS
+fold 3 RF01_BASELINE: precision range,"[0,1]",0.9456403902741211,PASS
+fold 3 RF01_BASELINE: recall range,"[0,1]",0.9709015741771346,PASS
+fold 3 RF01_BASELINE: f1 range,"[0,1]",0.9581045033736074,PASS
+fold 3 RF01_BASELINE: roc_auc range,"[0,1]",0.9919198570364456,PASS
+fold 3 RF01_BASELINE: pr_auc range,"[0,1]",0.9921746304352076,PASS
+fold 3 RF02: convergence warnings,0,0,PASS
+fold 3 RF02: prediction length,12363,12363,PASS
+fold 3 RF02: binary predictions,True,True,PASS
+fold 3 RF02: finite scores,True,True,PASS
+fold 3 RF02: probability score domain,True,True,PASS
+fold 3 RF02: accuracy range,"[0,1]",0.9670791878993772,PASS
+fold 3 RF02: precision range,"[0,1]",0.9606829573934837,PASS
+fold 3 RF02: recall range,"[0,1]",0.9751947845444426,PASS
+fold 3 RF02: f1 range,"[0,1]",0.9678844788132249,PASS
+fold 3 RF02: roc_auc range,"[0,1]",0.9950732846857799,PASS
+fold 3 RF02: pr_auc range,"[0,1]",0.9951580630513953,PASS
+fold 3 RF03: convergence warnings,0,0,PASS
+fold 3 RF03: prediction length,12363,12363,PASS
+fold 3 RF03: binary predictions,True,True,PASS
+fold 3 RF03: finite scores,True,True,PASS
+fold 3 RF03: probability score domain,True,True,PASS
+fold 3 RF03: accuracy range,"[0,1]",0.9732265631319259,PASS
+fold 3 RF03: precision range,"[0,1]",0.969577553593947,PASS
+fold 3 RF03: recall range,"[0,1]",0.9780569247893147,PASS
+fold 3 RF03: f1 range,"[0,1]",0.9737987809704741,PASS
+fold 3 RF03: roc_auc range,"[0,1]",0.9960268471330926,PASS
+fold 3 RF03: pr_auc range,"[0,1]",0.9961301047576585,PASS
+fold 3 RF04: convergence warnings,0,0,PASS
+fold 3 RF04: prediction length,12363,12363,PASS
+fold 3 RF04: binary predictions,True,True,PASS
+fold 3 RF04: finite scores,True,True,PASS
+fold 3 RF04: probability score domain,True,True,PASS
+fold 3 RF04: accuracy range,"[0,1]",0.9569683733721589,PASS
+fold 3 RF04: precision range,"[0,1]",0.9466252909231962,PASS
+fold 3 RF04: recall range,"[0,1]",0.9701065352202258,PASS
+fold 3 RF04: f1 range,"[0,1]",0.9582220826134757,PASS
+fold 3 RF04: roc_auc range,"[0,1]",0.9921373474432287,PASS
+fold 3 RF04: pr_auc range,"[0,1]",0.9923881544157983,PASS
+fold 3 RF05: convergence warnings,0,0,PASS
+fold 3 RF05: prediction length,12363,12363,PASS
+fold 3 RF05: binary predictions,True,True,PASS
+fold 3 RF05: finite scores,True,True,PASS
+fold 3 RF05: probability score domain,True,True,PASS
+fold 3 RF05: accuracy range,"[0,1]",0.9686160317075143,PASS
+fold 3 RF05: precision range,"[0,1]",0.9620986687548942,PASS
+fold 3 RF05: recall range,"[0,1]",0.9767848624582605,PASS
+fold 3 RF05: f1 range,"[0,1]",0.9693861448635,PASS
+fold 3 RF05: roc_auc range,"[0,1]",0.9952388370849732,PASS
+fold 3 RF05: pr_auc range,"[0,1]",0.9953567993015895,PASS
+fold 3 RF06: convergence warnings,0,0,PASS
+fold 3 RF06: prediction length,12363,12363,PASS
+fold 3 RF06: binary predictions,True,True,PASS
+fold 3 RF06: finite scores,True,True,PASS
+fold 3 RF06: probability score domain,True,True,PASS
+fold 3 RF06: accuracy range,"[0,1]",0.9743589743589743,PASS
+fold 3 RF06: precision range,"[0,1]",0.9699401951526597,PASS
+fold 3 RF06: recall range,"[0,1]",0.979965018285896,PASS
+fold 3 RF06: f1 range,"[0,1]",0.9749268369848928,PASS
+fold 3 RF06: roc_auc range,"[0,1]",0.9961988917832345,PASS
+fold 3 RF06: pr_auc range,"[0,1]",0.9962689997104132,PASS
+fold 3 XGB01_BASELINE: convergence warnings,0,0,PASS
+fold 3 XGB01_BASELINE: prediction length,12363,12363,PASS
+fold 3 XGB01_BASELINE: binary predictions,True,True,PASS
+fold 3 XGB01_BASELINE: finite scores,True,True,PASS
+fold 3 XGB01_BASELINE: probability score domain,True,True,PASS
+fold 3 XGB01_BASELINE: accuracy range,"[0,1]",0.9670791878993772,PASS
+fold 3 XGB01_BASELINE: precision range,"[0,1]",0.9563935443823712,PASS
+fold 3 XGB01_BASELINE: recall range,"[0,1]",0.979965018285896,PASS
+fold 3 XGB01_BASELINE: f1 range,"[0,1]",0.9680358124558235,PASS
+fold 3 XGB01_BASELINE: roc_auc range,"[0,1]",0.9947345619639018,PASS
+fold 3 XGB01_BASELINE: pr_auc range,"[0,1]",0.9948109054427388,PASS
+fold 3 XGB02: convergence warnings,0,0,PASS
+fold 3 XGB02: prediction length,12363,12363,PASS
+fold 3 XGB02: binary predictions,True,True,PASS
+fold 3 XGB02: finite scores,True,True,PASS
+fold 3 XGB02: probability score domain,True,True,PASS
+fold 3 XGB02: accuracy range,"[0,1]",0.9549462104667152,PASS
+fold 3 XGB02: precision range,"[0,1]",0.9393010423053342,PASS
+fold 3 XGB02: recall range,"[0,1]",0.9743997455875338,PASS
+fold 3 XGB02: f1 range,"[0,1]",0.9565285257160696,PASS
+fold 3 XGB02: roc_auc range,"[0,1]",0.9908974453149587,PASS
+fold 3 XGB02: pr_auc range,"[0,1]",0.9908443529817257,PASS
+fold 3 XGB03: convergence warnings,0,0,PASS
+fold 3 XGB03: prediction length,12363,12363,PASS
+fold 3 XGB03: binary predictions,True,True,PASS
+fold 3 XGB03: finite scores,True,True,PASS
+fold 3 XGB03: probability score domain,True,True,PASS
+fold 3 XGB03: accuracy range,"[0,1]",0.953732912723449,PASS
+fold 3 XGB03: precision range,"[0,1]",0.9379500536234104,PASS
+fold 3 XGB03: recall range,"[0,1]",0.9734456988392431,PASS
+fold 3 XGB03: f1 range,"[0,1]",0.9553682896379525,PASS
+fold 3 XGB03: roc_auc range,"[0,1]",0.9905408427245402,PASS
+fold 3 XGB03: pr_auc range,"[0,1]",0.9906121872657745,PASS
+fold 3 XGB04: convergence warnings,0,0,PASS
+fold 3 XGB04: prediction length,12363,12363,PASS
+fold 3 XGB04: binary predictions,True,True,PASS
+fold 3 XGB04: finite scores,True,True,PASS
+fold 3 XGB04: probability score domain,True,True,PASS
+fold 3 XGB04: accuracy range,"[0,1]",0.9360187656717626,PASS
+fold 3 XGB04: precision range,"[0,1]",0.9137567730282962,PASS
+fold 3 XGB04: recall range,"[0,1]",0.9653363014787725,PASS
+fold 3 XGB04: f1 range,"[0,1]",0.9388386298615944,PASS
+fold 3 XGB04: roc_auc range,"[0,1]",0.9833141166195709,PASS
+fold 3 XGB04: pr_auc range,"[0,1]",0.9827638736067701,PASS
+fold 3 XGB05: convergence warnings,0,0,PASS
+fold 3 XGB05: prediction length,12363,12363,PASS
+fold 3 XGB05: binary predictions,True,True,PASS
+fold 3 XGB05: finite scores,True,True,PASS
+fold 3 XGB05: probability score domain,True,True,PASS
+fold 3 XGB05: accuracy range,"[0,1]",0.9769473428779423,PASS
+fold 3 XGB05: precision range,"[0,1]",0.9696495619524406,PASS
+fold 3 XGB05: recall range,"[0,1]",0.9855302909842583,PASS
+fold 3 XGB05: f1 range,"[0,1]",0.9775254317482849,PASS
+fold 3 XGB05: roc_auc range,"[0,1]",0.997267390632928,PASS
+fold 3 XGB05: pr_auc range,"[0,1]",0.9973338206816634,PASS
+fold 3 XGB06: convergence warnings,0,0,PASS
+fold 3 XGB06: prediction length,12363,12363,PASS
+fold 3 XGB06: binary predictions,True,True,PASS
+fold 3 XGB06: finite scores,True,True,PASS
+fold 3 XGB06: probability score domain,True,True,PASS
+fold 3 XGB06: accuracy range,"[0,1]",0.9695866699021273,PASS
+fold 3 XGB06: precision range,"[0,1]",0.9584431694836408,PASS
+fold 3 XGB06: recall range,"[0,1]",0.982827158530768,PASS
+fold 3 XGB06: f1 range,"[0,1]",0.9704820222954939,PASS
+fold 3 XGB06: roc_auc range,"[0,1]",0.9952395439026166,PASS
+fold 3 XGB06: pr_auc range,"[0,1]",0.9953420586549969,PASS
+fold 3 XGB07: convergence warnings,0,0,PASS
+fold 3 XGB07: prediction length,12363,12363,PASS
+fold 3 XGB07: binary predictions,True,True,PASS
+fold 3 XGB07: finite scores,True,True,PASS
+fold 3 XGB07: probability score domain,True,True,PASS
+fold 3 XGB07: accuracy range,"[0,1]",0.9665129822858529,PASS
+fold 3 XGB07: precision range,"[0,1]",0.9567718861763334,PASS
+fold 3 XGB07: recall range,"[0,1]",0.9783749403720783,PASS
+fold 3 XGB07: f1 range,"[0,1]",0.9674528301886792,PASS
+fold 3 XGB07: roc_auc range,"[0,1]",0.994815610387036,PASS
+fold 3 XGB07: pr_auc range,"[0,1]",0.9949097277678524,PASS
+fold 3 XGB08: convergence warnings,0,0,PASS
+fold 3 XGB08: prediction length,12363,12363,PASS
+fold 3 XGB08: binary predictions,True,True,PASS
+fold 3 XGB08: finite scores,True,True,PASS
+fold 3 XGB08: probability score domain,True,True,PASS
+fold 3 XGB08: accuracy range,"[0,1]",0.953409366658578,PASS
+fold 3 XGB08: precision range,"[0,1]",0.9377777777777778,PASS
+fold 3 XGB08: recall range,"[0,1]",0.9729686754650978,PASS
+fold 3 XGB08: f1 range,"[0,1]",0.9550491649758077,PASS
+fold 3 XGB08: roc_auc range,"[0,1]",0.9907718673802767,PASS
+fold 3 XGB08: pr_auc range,"[0,1]",0.990620621560836,PASS
+fold 3 SVM01_BASELINE: convergence warnings,0,0,PASS
+fold 3 SVM01_BASELINE: prediction length,12363,12363,PASS
+fold 3 SVM01_BASELINE: binary predictions,True,True,PASS
+fold 3 SVM01_BASELINE: finite scores,True,True,PASS
+fold 3 SVM01_BASELINE: accuracy range,"[0,1]",0.9822049664320958,PASS
+fold 3 SVM01_BASELINE: precision range,"[0,1]",0.980218388985599,PASS
+fold 3 SVM01_BASELINE: recall range,"[0,1]",0.9848942598187311,PASS
+fold 3 SVM01_BASELINE: f1 range,"[0,1]",0.9825507614213198,PASS
+fold 3 SVM01_BASELINE: roc_auc range,"[0,1]",0.9978953850200628,PASS
+fold 3 SVM01_BASELINE: pr_auc range,"[0,1]",0.997843415663867,PASS
+fold 3 SVM02: convergence warnings,0,0,PASS
+fold 3 SVM02: prediction length,12363,12363,PASS
+fold 3 SVM02: binary predictions,True,True,PASS
+fold 3 SVM02: finite scores,True,True,PASS
+fold 3 SVM02: accuracy range,"[0,1]",0.9807490091401764,PASS
+fold 3 SVM02: precision range,"[0,1]",0.9775848460931333,PASS
+fold 3 SVM02: recall range,"[0,1]",0.9847352520273494,PASS
+fold 3 SVM02: f1 range,"[0,1]",0.9811470215462611,PASS
+fold 3 SVM02: roc_auc range,"[0,1]",0.9977962473009383,PASS
+fold 3 SVM02: pr_auc range,"[0,1]",0.9977047752354704,PASS
+fold 3 SVM03: convergence warnings,0,0,PASS
+fold 3 SVM03: prediction length,12363,12363,PASS
+fold 3 SVM03: binary predictions,True,True,PASS
+fold 3 SVM03: finite scores,True,True,PASS
+fold 3 SVM03: accuracy range,"[0,1]",0.9817196473347893,PASS
+fold 3 SVM03: precision range,"[0,1]",0.9792885375494071,PASS
+fold 3 SVM03: recall range,"[0,1]",0.9848942598187311,PASS
+fold 3 SVM03: f1 range,"[0,1]",0.9820833993974949,PASS
+fold 3 SVM03: roc_auc range,"[0,1]",0.9979199142101393,PASS
+fold 3 SVM03: pr_auc range,"[0,1]",0.9978518865102908,PASS
+fold 3 SVM04: convergence warnings,0,0,PASS
+fold 3 SVM04: prediction length,12363,12363,PASS
+fold 3 SVM04: binary predictions,True,True,PASS
+fold 3 SVM04: finite scores,True,True,PASS
+fold 3 SVM04: accuracy range,"[0,1]",0.9810725552050473,PASS
+fold 3 SVM04: precision range,"[0,1]",0.9786561264822135,PASS
+fold 3 SVM04: recall range,"[0,1]",0.984258228653204,PASS
+fold 3 SVM04: f1 range,"[0,1]",0.9814491834469637,PASS
+fold 3 SVM04: roc_auc range,"[0,1]",0.997729099624795,PASS
+fold 3 SVM04: pr_auc range,"[0,1]",0.9976750587801602,PASS
+fold 3 SVM05: convergence warnings,0,0,PASS
+fold 3 SVM05: prediction length,12363,12363,PASS
+fold 3 SVM05: binary predictions,True,True,PASS
+fold 3 SVM05: finite scores,True,True,PASS
+fold 3 SVM05: accuracy range,"[0,1]",0.9788077327509505,PASS
+fold 3 SVM05: precision range,"[0,1]",0.9764426877470356,PASS
+fold 3 SVM05: recall range,"[0,1]",0.9820321195738592,PASS
+fold 3 SVM05: f1 range,"[0,1]",0.9792294276201047,PASS
+fold 3 SVM05: roc_auc range,"[0,1]",0.9974361106223016,PASS
+fold 3 SVM05: pr_auc range,"[0,1]",0.9973611928766222,PASS
+fold 4: processed TRAIN nonempty,True,True,PASS
+fold 4: processed validation nonempty,True,True,PASS
+fold 4: TRAIN matrix shape,"(51545, 5000)","(51545, 5000)",PASS
+fold 4: validation matrix shape,"(13710, 5000)","(13710, 5000)",PASS
+fold 4: TRAIN matrix finite,True,True,PASS
+fold 4: validation matrix finite,True,True,PASS
+fold 4: IDF finite,True,True,PASS
+fold 4: feature hash reproduces T9,0726c73ddfb94c0786374f0f322829209d9e4e9abad6b55b0442467f8e5a8d7d,0726c73ddfb94c0786374f0f322829209d9e4e9abad6b55b0442467f8e5a8d7d,PASS
+fold 4: IDF hash reproduces T9,154ef391096780ab4f6c82cd33aeb239ee0d2e9180f7af84736648c11386c3b6,154ef391096780ab4f6c82cd33aeb239ee0d2e9180f7af84736648c11386c3b6,PASS
+fold 4: TRAIN zero vectors reproduce T9,43,43,PASS
+fold 4: validation zero vectors reproduce T9,10,10,PASS
+fold 4 RF01_BASELINE: convergence warnings,0,0,PASS
+fold 4 RF01_BASELINE: prediction length,13710,13710,PASS
+fold 4 RF01_BASELINE: binary predictions,True,True,PASS
+fold 4 RF01_BASELINE: finite scores,True,True,PASS
+fold 4 RF01_BASELINE: probability score domain,True,True,PASS
+fold 4 RF01_BASELINE: accuracy range,"[0,1]",0.9590080233406273,PASS
+fold 4 RF01_BASELINE: precision range,"[0,1]",0.9526527435465041,PASS
+fold 4 RF01_BASELINE: recall range,"[0,1]",0.9738761437475136,PASS
+fold 4 RF01_BASELINE: f1 range,"[0,1]",0.9631475409836066,PASS
+fold 4 RF01_BASELINE: roc_auc range,"[0,1]",0.9921899903373633,PASS
+fold 4 RF01_BASELINE: pr_auc range,"[0,1]",0.9934439270997576,PASS
+fold 4 RF02: convergence warnings,0,0,PASS
+fold 4 RF02: prediction length,13710,13710,PASS
+fold 4 RF02: binary predictions,True,True,PASS
+fold 4 RF02: finite scores,True,True,PASS
+fold 4 RF02: probability score domain,True,True,PASS
+fold 4 RF02: accuracy range,"[0,1]",0.9698030634573304,PASS
+fold 4 RF02: precision range,"[0,1]",0.9662436216145492,PASS
+fold 4 RF02: recall range,"[0,1]",0.9793130884498077,PASS
+fold 4 RF02: f1 range,"[0,1]",0.9727344573234984,PASS
+fold 4 RF02: roc_auc range,"[0,1]",0.9950635665892075,PASS
+fold 4 RF02: pr_auc range,"[0,1]",0.9958402636357804,PASS
+fold 4 RF03: convergence warnings,0,0,PASS
+fold 4 RF03: prediction length,13710,13710,PASS
+fold 4 RF03: binary predictions,True,True,PASS
+fold 4 RF03: finite scores,True,True,PASS
+fold 4 RF03: probability score domain,True,True,PASS
+fold 4 RF03: accuracy range,"[0,1]",0.9733770970094822,PASS
+fold 4 RF03: precision range,"[0,1]",0.9732260617251385,PASS
+fold 4 RF03: recall range,"[0,1]",0.9785174380055696,PASS
+fold 4 RF03: f1 range,"[0,1]",0.9758645771341665,PASS
+fold 4 RF03: roc_auc range,"[0,1]",0.995162598350071,PASS
+fold 4 RF03: pr_auc range,"[0,1]",0.99581996615807,PASS
+fold 4 RF04: convergence warnings,0,0,PASS
+fold 4 RF04: prediction length,13710,13710,PASS
+fold 4 RF04: binary predictions,True,True,PASS
+fold 4 RF04: finite scores,True,True,PASS
+fold 4 RF04: probability score domain,True,True,PASS
+fold 4 RF04: accuracy range,"[0,1]",0.9585703865791393,PASS
+fold 4 RF04: precision range,"[0,1]",0.9516776784557586,PASS
+fold 4 RF04: recall range,"[0,1]",0.9741413605622596,PASS
+fold 4 RF04: f1 range,"[0,1]",0.9627785058977719,PASS
+fold 4 RF04: roc_auc range,"[0,1]",0.9921942142880927,PASS
+fold 4 RF04: pr_auc range,"[0,1]",0.9934265384126746,PASS
+fold 4 RF05: convergence warnings,0,0,PASS
+fold 4 RF05: prediction length,13710,13710,PASS
+fold 4 RF05: binary predictions,True,True,PASS
+fold 4 RF05: finite scores,True,True,PASS
+fold 4 RF05: probability score domain,True,True,PASS
+fold 4 RF05: accuracy range,"[0,1]",0.9692924872355945,PASS
+fold 4 RF05: precision range,"[0,1]",0.9668240230789404,PASS
+fold 4 RF05: recall range,"[0,1]",0.9777217875613314,PASS
+fold 4 RF05: f1 range,"[0,1]",0.9722423682995978,PASS
+fold 4 RF05: roc_auc range,"[0,1]",0.9949364396446129,PASS
+fold 4 RF05: pr_auc range,"[0,1]",0.9956926349343821,PASS
+fold 4 RF06: convergence warnings,0,0,PASS
+fold 4 RF06: prediction length,13710,13710,PASS
+fold 4 RF06: binary predictions,True,True,PASS
+fold 4 RF06: finite scores,True,True,PASS
+fold 4 RF06: probability score domain,True,True,PASS
+fold 4 RF06: accuracy range,"[0,1]",0.9744711889132021,PASS
+fold 4 RF06: precision range,"[0,1]",0.9739027283511269,PASS
+fold 4 RF06: recall range,"[0,1]",0.9798435220792998,PASS
+fold 4 RF06: f1 range,"[0,1]",0.9768640930724485,PASS
+fold 4 RF06: roc_auc range,"[0,1]",0.9954205280437117,PASS
+fold 4 RF06: pr_auc range,"[0,1]",0.9960341485472817,PASS
+fold 4 XGB01_BASELINE: convergence warnings,0,0,PASS
+fold 4 XGB01_BASELINE: prediction length,13710,13710,PASS
+fold 4 XGB01_BASELINE: binary predictions,True,True,PASS
+fold 4 XGB01_BASELINE: finite scores,True,True,PASS
+fold 4 XGB01_BASELINE: probability score domain,True,True,PASS
+fold 4 XGB01_BASELINE: accuracy range,"[0,1]",0.9652078774617068,PASS
+fold 4 XGB01_BASELINE: precision range,"[0,1]",0.9576315107540814,PASS
+fold 4 XGB01_BASELINE: recall range,"[0,1]",0.9801087388940459,PASS
+fold 4 XGB01_BASELINE: f1 range,"[0,1]",0.9687397601415558,PASS
+fold 4 XGB01_BASELINE: roc_auc range,"[0,1]",0.9944335638005403,PASS
+fold 4 XGB01_BASELINE: pr_auc range,"[0,1]",0.9953481136504677,PASS
+fold 4 XGB02: convergence warnings,0,0,PASS
+fold 4 XGB02: prediction length,13710,13710,PASS
+fold 4 XGB02: binary predictions,True,True,PASS
+fold 4 XGB02: finite scores,True,True,PASS
+fold 4 XGB02: probability score domain,True,True,PASS
+fold 4 XGB02: accuracy range,"[0,1]",0.9518599562363238,PASS
+fold 4 XGB02: precision range,"[0,1]",0.9414859489285256,PASS
+fold 4 XGB02: recall range,"[0,1]",0.9729478848959024,PASS
+fold 4 XGB02: f1 range,"[0,1]",0.9569583931133429,PASS
+fold 4 XGB02: roc_auc range,"[0,1]",0.9907205068981629,PASS
+fold 4 XGB02: pr_auc range,"[0,1]",0.9921009942219021,PASS
+fold 4 XGB03: convergence warnings,0,0,PASS
+fold 4 XGB03: prediction length,13710,13710,PASS
+fold 4 XGB03: binary predictions,True,True,PASS
+fold 4 XGB03: finite scores,True,True,PASS
+fold 4 XGB03: probability score domain,True,True,PASS
+fold 4 XGB03: accuracy range,"[0,1]",0.949525893508388,PASS
+fold 4 XGB03: precision range,"[0,1]",0.9420420808054731,PASS
+fold 4 XGB03: recall range,"[0,1]",0.9677761570083543,PASS
+fold 4 XGB03: f1 range,"[0,1]",0.9547357404500262,PASS
+fold 4 XGB03: roc_auc range,"[0,1]",0.9897752340160062,PASS
+fold 4 XGB03: pr_auc range,"[0,1]",0.9912858794936459,PASS
+fold 4 XGB04: convergence warnings,0,0,PASS
+fold 4 XGB04: prediction length,13710,13710,PASS
+fold 4 XGB04: binary predictions,True,True,PASS
+fold 4 XGB04: finite scores,True,True,PASS
+fold 4 XGB04: probability score domain,True,True,PASS
+fold 4 XGB04: accuracy range,"[0,1]",0.9340627279358132,PASS
+fold 4 XGB04: precision range,"[0,1]",0.9224697644812222,PASS
+fold 4 XGB04: recall range,"[0,1]",0.9608805198249569,PASS
+fold 4 XGB04: f1 range,"[0,1]",0.9412834502468174,PASS
+fold 4 XGB04: roc_auc range,"[0,1]",0.9831790136759055,PASS
+fold 4 XGB04: pr_auc range,"[0,1]",0.9856174823181054,PASS
+fold 4 XGB05: convergence warnings,0,0,PASS
+fold 4 XGB05: prediction length,13710,13710,PASS
+fold 4 XGB05: binary predictions,True,True,PASS
+fold 4 XGB05: finite scores,True,True,PASS
+fold 4 XGB05: probability score domain,True,True,PASS
+fold 4 XGB05: accuracy range,"[0,1]",0.974033552151714,PASS
+fold 4 XGB05: precision range,"[0,1]",0.9695464645144426,PASS
+fold 4 XGB05: recall range,"[0,1]",0.9836891658931176,PASS
+fold 4 XGB05: f1 range,"[0,1]",0.9765666140073723,PASS
+fold 4 XGB05: roc_auc range,"[0,1]",0.9969875492764695,PASS
+fold 4 XGB05: pr_auc range,"[0,1]",0.9974972443984189,PASS
+fold 4 XGB06: convergence warnings,0,0,PASS
+fold 4 XGB06: prediction length,13710,13710,PASS
+fold 4 XGB06: binary predictions,True,True,PASS
+fold 4 XGB06: finite scores,True,True,PASS
+fold 4 XGB06: probability score domain,True,True,PASS
+fold 4 XGB06: accuracy range,"[0,1]",0.9664478482859227,PASS
+fold 4 XGB06: precision range,"[0,1]",0.9599844095101988,PASS
+fold 4 XGB06: recall range,"[0,1]",0.9798435220792998,PASS
+fold 4 XGB06: f1 range,"[0,1]",0.9698123113269458,PASS
+fold 4 XGB06: roc_auc range,"[0,1]",0.9953138974707219,PASS
+fold 4 XGB06: pr_auc range,"[0,1]",0.996060863025146,PASS
+fold 4 XGB07: convergence warnings,0,0,PASS
+fold 4 XGB07: prediction length,13710,13710,PASS
+fold 4 XGB07: binary predictions,True,True,PASS
+fold 4 XGB07: finite scores,True,True,PASS
+fold 4 XGB07: probability score domain,True,True,PASS
+fold 4 XGB07: accuracy range,"[0,1]",0.9652078774617068,PASS
+fold 4 XGB07: precision range,"[0,1]",0.9570393374741201,PASS
+fold 4 XGB07: recall range,"[0,1]",0.980771780930911,PASS
+fold 4 XGB07: f1 range,"[0,1]",0.9687602331521383,PASS
+fold 4 XGB07: roc_auc range,"[0,1]",0.9945434725032306,PASS
+fold 4 XGB07: pr_auc range,"[0,1]",0.9954247428550005,PASS
+fold 4 XGB08: convergence warnings,0,0,PASS
+fold 4 XGB08: prediction length,13710,13710,PASS
+fold 4 XGB08: binary predictions,True,True,PASS
+fold 4 XGB08: finite scores,True,True,PASS
+fold 4 XGB08: probability score domain,True,True,PASS
+fold 4 XGB08: accuracy range,"[0,1]",0.9515681983953319,PASS
+fold 4 XGB08: precision range,"[0,1]",0.9419097802339031,PASS
+fold 4 XGB08: recall range,"[0,1]",0.9718870176369182,PASS
+fold 4 XGB08: f1 range,"[0,1]",0.9566636209372145,PASS
+fold 4 XGB08: roc_auc range,"[0,1]",0.9908673778567263,PASS
+fold 4 XGB08: pr_auc range,"[0,1]",0.992297393320406,PASS
+fold 4 SVM01_BASELINE: convergence warnings,0,0,PASS
+fold 4 SVM01_BASELINE: prediction length,13710,13710,PASS
+fold 4 SVM01_BASELINE: binary predictions,True,True,PASS
+fold 4 SVM01_BASELINE: finite scores,True,True,PASS
+fold 4 SVM01_BASELINE: accuracy range,"[0,1]",0.9832239241429613,PASS
+fold 4 SVM01_BASELINE: precision range,"[0,1]",0.9843646482045846,PASS
+fold 4 SVM01_BASELINE: recall range,"[0,1]",0.9851478583742209,PASS
+fold 4 SVM01_BASELINE: f1 range,"[0,1]",0.9847560975609756,PASS
+fold 4 SVM01_BASELINE: roc_auc range,"[0,1]",0.9977952804347526,PASS
+fold 4 SVM01_BASELINE: pr_auc range,"[0,1]",0.9980427427832768,PASS
+fold 4 SVM02: convergence warnings,0,0,PASS
+fold 4 SVM02: prediction length,13710,13710,PASS
+fold 4 SVM02: binary predictions,True,True,PASS
+fold 4 SVM02: finite scores,True,True,PASS
+fold 4 SVM02: accuracy range,"[0,1]",0.9834427425237053,PASS
+fold 4 SVM02: precision range,"[0,1]",0.9836022216344882,PASS
+fold 4 SVM02: recall range,"[0,1]",0.9863413340405782,PASS
+fold 4 SVM02: f1 range,"[0,1]",0.9849698735350593,PASS
+fold 4 SVM02: roc_auc range,"[0,1]",0.9979028460808046,PASS
+fold 4 SVM02: pr_auc range,"[0,1]",0.9981859145048975,PASS
+fold 4 SVM03: convergence warnings,0,0,PASS
+fold 4 SVM03: prediction length,13710,13710,PASS
+fold 4 SVM03: binary predictions,True,True,PASS
+fold 4 SVM03: finite scores,True,True,PASS
+fold 4 SVM03: accuracy range,"[0,1]",0.9834427425237053,PASS
+fold 4 SVM03: precision range,"[0,1]",0.9843708609271523,PASS
+fold 4 SVM03: recall range,"[0,1]",0.98554568359634,PASS
+fold 4 SVM03: f1 range,"[0,1]",0.9849579219402292,PASS
+fold 4 SVM03: roc_auc range,"[0,1]",0.9978990413007583,PASS
+fold 4 SVM03: pr_auc range,"[0,1]",0.9981610300317317,PASS
+fold 4 SVM04: convergence warnings,0,0,PASS
+fold 4 SVM04: prediction length,13710,13710,PASS
+fold 4 SVM04: binary predictions,True,True,PASS
+fold 4 SVM04: finite scores,True,True,PASS
+fold 4 SVM04: accuracy range,"[0,1]",0.9809628008752735,PASS
+fold 4 SVM04: precision range,"[0,1]",0.9830148619957537,PASS
+fold 4 SVM04: recall range,"[0,1]",0.9823630818193874,PASS
+fold 4 SVM04: f1 range,"[0,1]",0.9826888638323273,PASS
+fold 4 SVM04: roc_auc range,"[0,1]",0.9975585672264543,PASS
+fold 4 SVM04: pr_auc range,"[0,1]",0.9978200284577795,PASS
+fold 4 SVM05: convergence warnings,0,0,PASS
+fold 4 SVM05: prediction length,13710,13710,PASS
+fold 4 SVM05: binary predictions,True,True,PASS
+fold 4 SVM05: finite scores,True,True,PASS
+fold 4 SVM05: accuracy range,"[0,1]",0.9786287381473378,PASS
+fold 4 SVM05: precision range,"[0,1]",0.9807641284160254,PASS
+fold 4 SVM05: recall range,"[0,1]",0.9803739557087919,PASS
+fold 4 SVM05: f1 range,"[0,1]",0.9805690032495523,PASS
+fold 4 SVM05: roc_auc range,"[0,1]",0.997149521127589,PASS
+fold 4 SVM05: pr_auc range,"[0,1]",0.9974510725490775,PASS
+fold 5: processed TRAIN nonempty,True,True,PASS
+fold 5: processed validation nonempty,True,True,PASS
+fold 5: TRAIN matrix shape,"(52525, 5000)","(52525, 5000)",PASS
+fold 5: validation matrix shape,"(12730, 5000)","(12730, 5000)",PASS
+fold 5: TRAIN matrix finite,True,True,PASS
+fold 5: validation matrix finite,True,True,PASS
+fold 5: IDF finite,True,True,PASS
+fold 5: feature hash reproduces T9,358552b3bdef53d127d905df75178671814b38655ca10d0d67f02b5b07dc75d4,358552b3bdef53d127d905df75178671814b38655ca10d0d67f02b5b07dc75d4,PASS
+fold 5: IDF hash reproduces T9,985b33c184a6f1b310292b123bfa716a409ef9775818fd53d87edc91ab1dff16,985b33c184a6f1b310292b123bfa716a409ef9775818fd53d87edc91ab1dff16,PASS
+fold 5: TRAIN zero vectors reproduce T9,44,44,PASS
+fold 5: validation zero vectors reproduce T9,10,10,PASS
+fold 5 RF01_BASELINE: convergence warnings,0,0,PASS
+fold 5 RF01_BASELINE: prediction length,12730,12730,PASS
+fold 5 RF01_BASELINE: binary predictions,True,True,PASS
+fold 5 RF01_BASELINE: finite scores,True,True,PASS
+fold 5 RF01_BASELINE: probability score domain,True,True,PASS
+fold 5 RF01_BASELINE: accuracy range,"[0,1]",0.9556166535742341,PASS
+fold 5 RF01_BASELINE: precision range,"[0,1]",0.9443203811225249,PASS
+fold 5 RF01_BASELINE: recall range,"[0,1]",0.9707682889501071,PASS
+fold 5 RF01_BASELINE: f1 range,"[0,1]",0.9573617085502981,PASS
+fold 5 RF01_BASELINE: roc_auc range,"[0,1]",0.9922298848769006,PASS
+fold 5 RF01_BASELINE: pr_auc range,"[0,1]",0.9923413123782758,PASS
+fold 5 RF02: convergence warnings,0,0,PASS
+fold 5 RF02: prediction length,12730,12730,PASS
+fold 5 RF02: binary predictions,True,True,PASS
+fold 5 RF02: finite scores,True,True,PASS
+fold 5 RF02: probability score domain,True,True,PASS
+fold 5 RF02: accuracy range,"[0,1]",0.9690494893951296,PASS
+fold 5 RF02: precision range,"[0,1]",0.9613766155695822,PASS
+fold 5 RF02: recall range,"[0,1]",0.9790327517600245,PASS
+fold 5 RF02: f1 range,"[0,1]",0.9701243554746739,PASS
+fold 5 RF02: roc_auc range,"[0,1]",0.995120003960018,PASS
+fold 5 RF02: pr_auc range,"[0,1]",0.9951770847360408,PASS
+fold 5 RF03: convergence warnings,0,0,PASS
+fold 5 RF03: prediction length,12730,12730,PASS
+fold 5 RF03: binary predictions,True,True,PASS
+fold 5 RF03: finite scores,True,True,PASS
+fold 5 RF03: probability score domain,True,True,PASS
+fold 5 RF03: accuracy range,"[0,1]",0.9737627651217596,PASS
+fold 5 RF03: precision range,"[0,1]",0.9701243554746739,PASS
+fold 5 RF03: recall range,"[0,1]",0.9790327517600245,PASS
+fold 5 RF03: f1 range,"[0,1]",0.9745581962218159,PASS
+fold 5 RF03: roc_auc range,"[0,1]",0.9961101813763356,PASS
+fold 5 RF03: pr_auc range,"[0,1]",0.9961327061741203,PASS
+fold 5 RF04: convergence warnings,0,0,PASS
+fold 5 RF04: prediction length,12730,12730,PASS
+fold 5 RF04: binary predictions,True,True,PASS
+fold 5 RF04: finite scores,True,True,PASS
+fold 5 RF04: probability score domain,True,True,PASS
+fold 5 RF04: accuracy range,"[0,1]",0.9575019638648861,PASS
+fold 5 RF04: precision range,"[0,1]",0.945311338980532,PASS
+fold 5 RF04: recall range,"[0,1]",0.9735231098867463,PASS
+fold 5 RF04: f1 range,"[0,1]",0.9592098318630777,PASS
+fold 5 RF04: roc_auc range,"[0,1]",0.9923633428203825,PASS
+fold 5 RF04: pr_auc range,"[0,1]",0.9924317540077658,PASS
+fold 5 RF05: convergence warnings,0,0,PASS
+fold 5 RF05: prediction length,12730,12730,PASS
+fold 5 RF05: binary predictions,True,True,PASS
+fold 5 RF05: finite scores,True,True,PASS
+fold 5 RF05: probability score domain,True,True,PASS
+fold 5 RF05: accuracy range,"[0,1]",0.9698350353495679,PASS
+fold 5 RF05: precision range,"[0,1]",0.9624060150375939,PASS
+fold 5 RF05: recall range,"[0,1]",0.9794918885827977,PASS
+fold 5 RF05: f1 range,"[0,1]",0.970873786407767,PASS
+fold 5 RF05: roc_auc range,"[0,1]",0.9954161654892333,PASS
+fold 5 RF05: pr_auc range,"[0,1]",0.995489443328089,PASS
+fold 5 RF06: convergence warnings,0,0,PASS
+fold 5 RF06: prediction length,12730,12730,PASS
+fold 5 RF06: binary predictions,True,True,PASS
+fold 5 RF06: finite scores,True,True,PASS
+fold 5 RF06: probability score domain,True,True,PASS
+fold 5 RF06: accuracy range,"[0,1]",0.9742340926944226,PASS
+fold 5 RF06: precision range,"[0,1]",0.9704366282595512,PASS
+fold 5 RF06: recall range,"[0,1]",0.9796449341903888,PASS
+fold 5 RF06: f1 range,"[0,1]",0.9750190403655751,PASS
+fold 5 RF06: roc_auc range,"[0,1]",0.9963525447562069,PASS
+fold 5 RF06: pr_auc range,"[0,1]",0.9963698360864772,PASS
+fold 5 XGB01_BASELINE: convergence warnings,0,0,PASS
+fold 5 XGB01_BASELINE: prediction length,12730,12730,PASS
+fold 5 XGB01_BASELINE: binary predictions,True,True,PASS
+fold 5 XGB01_BASELINE: finite scores,True,True,PASS
+fold 5 XGB01_BASELINE: probability score domain,True,True,PASS
+fold 5 XGB01_BASELINE: accuracy range,"[0,1]",0.9642576590730558,PASS
+fold 5 XGB01_BASELINE: precision range,"[0,1]",0.9511652070654594,PASS
+fold 5 XGB01_BASELINE: recall range,"[0,1]",0.9807162534435262,PASS
+fold 5 XGB01_BASELINE: f1 range,"[0,1]",0.9657147162986964,PASS
+fold 5 XGB01_BASELINE: roc_auc range,"[0,1]",0.9942785371764479,PASS
+fold 5 XGB01_BASELINE: pr_auc range,"[0,1]",0.9944657212741584,PASS
+fold 5 XGB02: convergence warnings,0,0,PASS
+fold 5 XGB02: prediction length,12730,12730,PASS
+fold 5 XGB02: binary predictions,True,True,PASS
+fold 5 XGB02: finite scores,True,True,PASS
+fold 5 XGB02: probability score domain,True,True,PASS
+fold 5 XGB02: accuracy range,"[0,1]",0.9520031421838178,PASS
+fold 5 XGB02: precision range,"[0,1]",0.9341738747984166,PASS
+fold 5 XGB02: recall range,"[0,1]",0.9752066115702479,PASS
+fold 5 XGB02: f1 range,"[0,1]",0.9542493448146762,PASS
+fold 5 XGB02: roc_auc range,"[0,1]",0.9905461361862854,PASS
+fold 5 XGB02: pr_auc range,"[0,1]",0.9905075745107477,PASS
+fold 5 XGB03: convergence warnings,0,0,PASS
+fold 5 XGB03: prediction length,12730,12730,PASS
+fold 5 XGB03: binary predictions,True,True,PASS
+fold 5 XGB03: finite scores,True,True,PASS
+fold 5 XGB03: probability score domain,True,True,PASS
+fold 5 XGB03: accuracy range,"[0,1]",0.9487038491751767,PASS
+fold 5 XGB03: precision range,"[0,1]",0.9312215867429242,PASS
+fold 5 XGB03: recall range,"[0,1]",0.9718396082032446,PASS
+fold 5 XGB03: f1 range,"[0,1]",0.9510971317306972,PASS
+fold 5 XGB03: roc_auc range,"[0,1]",0.9895098425418574,PASS
+fold 5 XGB03: pr_auc range,"[0,1]",0.9895607169948646,PASS
+fold 5 XGB04: convergence warnings,0,0,PASS
+fold 5 XGB04: prediction length,12730,12730,PASS
+fold 5 XGB04: binary predictions,True,True,PASS
+fold 5 XGB04: finite scores,True,True,PASS
+fold 5 XGB04: probability score domain,True,True,PASS
+fold 5 XGB04: accuracy range,"[0,1]",0.9316575019638649,PASS
+fold 5 XGB04: precision range,"[0,1]",0.9073647871116226,PASS
+fold 5 XGB04: recall range,"[0,1]",0.96541169268442,PASS
+fold 5 XGB04: f1 range,"[0,1]",0.9354886549013792,PASS
+fold 5 XGB04: roc_auc range,"[0,1]",0.982171668758323,PASS
+fold 5 XGB04: pr_auc range,"[0,1]",0.9818147292798182,PASS
+fold 5 XGB05: convergence warnings,0,0,PASS
+fold 5 XGB05: prediction length,12730,12730,PASS
+fold 5 XGB05: binary predictions,True,True,PASS
+fold 5 XGB05: finite scores,True,True,PASS
+fold 5 XGB05: probability score domain,True,True,PASS
+fold 5 XGB05: accuracy range,"[0,1]",0.9744697564807542,PASS
+fold 5 XGB05: precision range,"[0,1]",0.9671933784800602,PASS
+fold 5 XGB05: recall range,"[0,1]",0.9836241199877563,PASS
+fold 5 XGB05: f1 range,"[0,1]",0.9753395553532135,PASS
+fold 5 XGB05: roc_auc range,"[0,1]",0.9970631471709881,PASS
+fold 5 XGB05: pr_auc range,"[0,1]",0.9972129363783253,PASS
+fold 5 XGB06: convergence warnings,0,0,PASS
+fold 5 XGB06: prediction length,12730,12730,PASS
+fold 5 XGB06: binary predictions,True,True,PASS
+fold 5 XGB06: finite scores,True,True,PASS
+fold 5 XGB06: probability score domain,True,True,PASS
+fold 5 XGB06: accuracy range,"[0,1]",0.9663000785545954,PASS
+fold 5 XGB06: precision range,"[0,1]",0.9544439481911567,PASS
+fold 5 XGB06: recall range,"[0,1]",0.9811753902662994,PASS
+fold 5 XGB06: f1 range,"[0,1]",0.9676250848992529,PASS
+fold 5 XGB06: roc_auc range,"[0,1]",0.9952045421446502,PASS
+fold 5 XGB06: pr_auc range,"[0,1]",0.9953646579786481,PASS
+fold 5 XGB07: convergence warnings,0,0,PASS
+fold 5 XGB07: prediction length,12730,12730,PASS
+fold 5 XGB07: binary predictions,True,True,PASS
+fold 5 XGB07: finite scores,True,True,PASS
+fold 5 XGB07: probability score domain,True,True,PASS
+fold 5 XGB07: accuracy range,"[0,1]",0.9636292223095051,PASS
+fold 5 XGB07: precision range,"[0,1]",0.9511071481646605,PASS
+fold 5 XGB07: recall range,"[0,1]",0.9794918885827977,PASS
+fold 5 XGB07: f1 range,"[0,1]",0.9650908542562014,PASS
+fold 5 XGB07: roc_auc range,"[0,1]",0.9943079927747456,PASS
+fold 5 XGB07: pr_auc range,"[0,1]",0.9944775024169297,PASS
+fold 5 XGB08: convergence warnings,0,0,PASS
+fold 5 XGB08: prediction length,12730,12730,PASS
+fold 5 XGB08: binary predictions,True,True,PASS
+fold 5 XGB08: finite scores,True,True,PASS
+fold 5 XGB08: probability score domain,True,True,PASS
+fold 5 XGB08: accuracy range,"[0,1]",0.9512175962293794,PASS
+fold 5 XGB08: precision range,"[0,1]",0.9339498018494056,PASS
+fold 5 XGB08: recall range,"[0,1]",0.9738292011019284,PASS
+fold 5 XGB08: f1 range,"[0,1]",0.9534726904922455,PASS
+fold 5 XGB08: roc_auc range,"[0,1]",0.9903640795932009,PASS
+fold 5 XGB08: pr_auc range,"[0,1]",0.9904147667434103,PASS
+fold 5 SVM01_BASELINE: convergence warnings,0,0,PASS
+fold 5 SVM01_BASELINE: prediction length,12730,12730,PASS
+fold 5 SVM01_BASELINE: binary predictions,True,True,PASS
+fold 5 SVM01_BASELINE: finite scores,True,True,PASS
+fold 5 SVM01_BASELINE: accuracy range,"[0,1]",0.9810683424980361,PASS
+fold 5 SVM01_BASELINE: precision range,"[0,1]",0.9817792068595927,PASS
+fold 5 SVM01_BASELINE: recall range,"[0,1]",0.9813284358738904,PASS
+fold 5 SVM01_BASELINE: f1 range,"[0,1]",0.9815537696134711,PASS
+fold 5 SVM01_BASELINE: roc_auc range,"[0,1]",0.9978314504475077,PASS
+fold 5 SVM01_BASELINE: pr_auc range,"[0,1]",0.9978963466147037,PASS
+fold 5 SVM02: convergence warnings,0,0,PASS
+fold 5 SVM02: prediction length,12730,12730,PASS
+fold 5 SVM02: binary predictions,True,True,PASS
+fold 5 SVM02: finite scores,True,True,PASS
+fold 5 SVM02: accuracy range,"[0,1]",0.9805184603299293,PASS
+fold 5 SVM02: precision range,"[0,1]",0.9805810397553517,PASS
+fold 5 SVM02: recall range,"[0,1]",0.9814814814814815,PASS
+fold 5 SVM02: f1 range,"[0,1]",0.981031054000306,PASS
+fold 5 SVM02: roc_auc range,"[0,1]",0.997946160551067,PASS
+fold 5 SVM02: pr_auc range,"[0,1]",0.9980278270457716,PASS
+fold 5 SVM03: convergence warnings,0,0,PASS
+fold 5 SVM03: prediction length,12730,12730,PASS
+fold 5 SVM03: binary predictions,True,True,PASS
+fold 5 SVM03: finite scores,True,True,PASS
+fold 5 SVM03: accuracy range,"[0,1]",0.9805970149253731,PASS
+fold 5 SVM03: precision range,"[0,1]",0.981319859133364,PASS
+fold 5 SVM03: recall range,"[0,1]",0.9808692990511172,PASS
+fold 5 SVM03: f1 range,"[0,1]",0.981094527363184,PASS
+fold 5 SVM03: roc_auc range,"[0,1]",0.9979409981023925,PASS
+fold 5 SVM03: pr_auc range,"[0,1]",0.9980206983283324,PASS
+fold 5 SVM04: convergence warnings,0,0,PASS
+fold 5 SVM04: prediction length,12730,12730,PASS
+fold 5 SVM04: binary predictions,True,True,PASS
+fold 5 SVM04: finite scores,True,True,PASS
+fold 5 SVM04: accuracy range,"[0,1]",0.9802042419481539,PASS
+fold 5 SVM04: precision range,"[0,1]",0.9817484662576688,PASS
+fold 5 SVM04: recall range,"[0,1]",0.9796449341903888,PASS
+fold 5 SVM04: f1 range,"[0,1]",0.9806955722383943,PASS
+fold 5 SVM04: roc_auc range,"[0,1]",0.9976469361336431,PASS
+fold 5 SVM04: pr_auc range,"[0,1]",0.9977142612370886,PASS
+fold 5 SVM05: convergence warnings,0,0,PASS
+fold 5 SVM05: prediction length,12730,12730,PASS
+fold 5 SVM05: binary predictions,True,True,PASS
+fold 5 SVM05: finite scores,True,True,PASS
+fold 5 SVM05: accuracy range,"[0,1]",0.9794186959937157,PASS
+fold 5 SVM05: precision range,"[0,1]",0.9803921568627451,PASS
+fold 5 SVM05: recall range,"[0,1]",0.9794918885827977,PASS
+fold 5 SVM05: f1 range,"[0,1]",0.9799418159546777,PASS
+fold 5 SVM05: roc_auc range,"[0,1]",0.9973286674677602,PASS
+fold 5 SVM05: pr_auc range,"[0,1]",0.9973962877790059,PASS
+candidate-fold metric rows,95,95,PASS
+every candidate evaluated in all five folds,True,True,PASS
+five distinct fold feature hashes,5,5,PASS
+five distinct fold IDF hashes,5,5,PASS
+candidate summary rows,19,19,PASS
+random_forest: baseline reproduces T9 accuracy_mean,<=1e-10,0.0,PASS
+random_forest: baseline reproduces T9 accuracy_sd,<=1e-10,4.597017211338539e-17,PASS
+random_forest: baseline reproduces T9 precision_mean,<=1e-10,1.1102230246251565e-16,PASS
+random_forest: baseline reproduces T9 precision_sd,<=1e-10,4.206704429243757e-17,PASS
+random_forest: baseline reproduces T9 recall_mean,<=1e-10,1.1102230246251565e-16,PASS
+random_forest: baseline reproduces T9 recall_sd,<=1e-10,9.042246118529107e-17,PASS
+random_forest: baseline reproduces T9 f1_mean,<=1e-10,0.0,PASS
+random_forest: baseline reproduces T9 f1_sd,<=1e-10,9.237402509576498e-17,PASS
+random_forest: baseline reproduces T9 roc_auc_mean,<=1e-10,1.1102230246251565e-16,PASS
+random_forest: baseline reproduces T9 roc_auc_sd,<=1e-10,5.664956351236761e-17,PASS
+random_forest: baseline reproduces T9 pr_auc_mean,<=1e-10,0.0,PASS
+random_forest: baseline reproduces T9 pr_auc_sd,<=1e-10,3.0357660829594124e-17,PASS
+xgboost: baseline reproduces T9 accuracy_mean,<=1e-10,1.1102230246251565e-16,PASS
+xgboost: baseline reproduces T9 accuracy_sd,<=1e-10,8.283304597789254e-17,PASS
+xgboost: baseline reproduces T9 precision_mean,<=1e-10,1.1102230246251565e-16,PASS
+xgboost: baseline reproduces T9 precision_sd,<=1e-10,4.90059381963448e-17,PASS
+xgboost: baseline reproduces T9 recall_mean,<=1e-10,0.0,PASS
+xgboost: baseline reproduces T9 recall_sd,<=1e-10,6.841315708383533e-17,PASS
+xgboost: baseline reproduces T9 f1_mean,<=1e-10,1.1102230246251565e-16,PASS
+xgboost: baseline reproduces T9 f1_sd,<=1e-10,8.500145032286355e-17,PASS
+xgboost: baseline reproduces T9 roc_auc_mean,<=1e-10,0.0,PASS
+xgboost: baseline reproduces T9 roc_auc_sd,<=1e-10,7.37257477290143e-17,PASS
+xgboost: baseline reproduces T9 pr_auc_mean,<=1e-10,1.1102230246251565e-16,PASS
+xgboost: baseline reproduces T9 pr_auc_sd,<=1e-10,6.700369425960417e-17,PASS
+linear_svm: baseline reproduces T9 accuracy_mean,<=1e-10,0.0,PASS
+linear_svm: baseline reproduces T9 accuracy_sd,<=1e-10,4.4885969940899884e-17,PASS
+linear_svm: baseline reproduces T9 precision_mean,<=1e-10,0.0,PASS
+linear_svm: baseline reproduces T9 precision_sd,<=1e-10,6.657001339060997e-17,PASS
+linear_svm: baseline reproduces T9 recall_mean,<=1e-10,0.0,PASS
+linear_svm: baseline reproduces T9 recall_sd,<=1e-10,8.521829075736065e-17,PASS
+linear_svm: baseline reproduces T9 f1_mean,<=1e-10,1.1102230246251565e-16,PASS
+linear_svm: baseline reproduces T9 f1_sd,<=1e-10,1.474514954580286e-17,PASS
+linear_svm: baseline reproduces T9 roc_auc_mean,<=1e-10,1.1102230246251565e-16,PASS
+linear_svm: baseline reproduces T9 roc_auc_sd,<=1e-10,5.963111948670274e-17,PASS
+linear_svm: baseline reproduces T9 pr_auc_mean,<=1e-10,0.0,PASS
+linear_svm: baseline reproduces T9 pr_auc_sd,<=1e-10,3.198396408832238e-18,PASS
+exactly one selected configuration per model,True,"{'linear_svm': 1, 'random_forest': 1, 'xgboost': 1}",PASS
+all three algorithms retained for T11,"{'xgboost', 'random_forest', 'linear_svm'}","{'xgboost', 'random_forest', 'linear_svm'}",PASS
+full TRAIN TF-IDF shape,"(65255, 5000)","(65255, 5000)",PASS
+full TRAIN TF-IDF nnz,8358192,8358192,PASS
+full TRAIN zero vectors,54,54,PASS
+full TRAIN vectorizer features,5000,5000,PASS
+full refit labels align raw TRAIN,True,True,PASS
+random_forest: refit params equal selected params,"{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}","{'n_estimators': 200, 'max_depth': 40, 'max_features': 'sqrt', 'class_weight': 'balanced', 'bootstrap': True, 'random_state': 42, 'n_jobs': -1}",PASS
+random_forest: final refit convergence warnings,0,0,PASS
+random_forest: final refit probe scores finite,True,True,PASS
+random_forest: final refit probe predictions binary,True,True,PASS
+random_forest: reload predictions exact,True,True,PASS
+random_forest: reload scores equivalent,True,True,PASS
+random_forest: reload score interface,predict_proba_positive,predict_proba_positive,PASS
+random_forest: zero-vector prediction coverage,54,54,PASS
+random_forest: zero-vector scores finite,True,True,PASS
+xgboost: refit params equal selected params,"{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}","{'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'objective': 'binary:logistic', 'eval_metric': 'logloss', 'tree_method': 'hist', 'max_bin': 32, 'subsample': 1.0, 'colsample_bytree': 1.0, 'device': 'cpu', 'random_state': 42, 'n_jobs': 2, 'verbosity': 0}",PASS
+xgboost: final refit convergence warnings,0,0,PASS
+xgboost: final refit probe scores finite,True,True,PASS
+xgboost: final refit probe predictions binary,True,True,PASS
+xgboost: reload predictions exact,True,True,PASS
+xgboost: reload scores equivalent,True,True,PASS
+xgboost: reload score interface,predict_proba_positive,predict_proba_positive,PASS
+xgboost: zero-vector prediction coverage,54,54,PASS
+xgboost: zero-vector scores finite,True,True,PASS
+linear_svm: refit params equal selected params,"{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}","{'C': 1.0, 'penalty': 'l2', 'loss': 'squared_hinge', 'dual': 'auto', 'class_weight': 'balanced', 'tol': 0.0001, 'max_iter': 5000, 'random_state': 42}",PASS
+linear_svm: final refit convergence warnings,0,0,PASS
+linear_svm: final refit probe scores finite,True,True,PASS
+linear_svm: final refit probe predictions binary,True,True,PASS
+linear_svm: reload predictions exact,True,True,PASS
+linear_svm: reload scores equivalent,True,True,PASS
+linear_svm: reload score interface,decision_function,decision_function,PASS
+linear_svm: zero-vector prediction coverage,54,54,PASS
+linear_svm: zero-vector scores finite,True,True,PASS
+staged candidate-fold rows re-read,95,95,PASS
+staged candidate summary rows re-read,19,19,PASS
+staged baseline reproduction all PASS,True,True,PASS
+staged final refit reload predictions all exact,True,True,PASS
+staged final refit reload scores all equivalent,True,True,PASS
+all T10 validation checks PASS,True,True,PASS

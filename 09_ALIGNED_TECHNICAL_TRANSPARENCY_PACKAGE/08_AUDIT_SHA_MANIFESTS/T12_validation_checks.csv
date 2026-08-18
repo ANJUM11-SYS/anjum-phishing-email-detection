@@ -1,0 +1,70 @@
+check,expected,actual,status
+T11 gate exists,True,True,PASS
+T11 prerequisite gate,T11 STATUS: PASS_FOR_T12,T11 STATUS: PASS_FOR_T12,PASS
+T11 post-write table exists,True,True,PASS
+T11 predictions exist,True,True,PASS
+T11 metadata exists,True,True,PASS
+T11 metrics exist,True,True,PASS
+T11 confusion exists,True,True,PASS
+no pre-existing T12 results,0,0,PASS
+no pre-existing T12 audit outputs,0,0,PASS
+prediction rows,16633,16633,PASS
+prediction record IDs unique,16633,16633,PASS
+prediction groups,14600,14600,PASS
+label0 count,7940,7940,PASS
+label1 count,8693,8693,PASS
+raw email text absent from predictions,True,True,PASS
+metadata rows,16633,16633,PASS
+raw email text absent from metadata,True,True,PASS
+prediction-metadata record order exact,True,True,PASS
+prediction-metadata labels exact,True,True,PASS
+traceability join complete,True,True,PASS
+random_forest: one saved metric row,1,1,PASS
+random_forest: one saved confusion row,1,1,PASS
+random_forest: recompute accuracy,<=1e-12,0.0,PASS
+random_forest: recompute precision,<=1e-12,0.0,PASS
+random_forest: recompute recall,<=1e-12,0.0,PASS
+random_forest: recompute f1,<=1e-12,0.0,PASS
+random_forest: recompute roc_auc,<=1e-12,0.0,PASS
+random_forest: recompute pr_auc,<=1e-12,1.1102230246251565e-16,PASS
+random_forest: confusion exact,"{'tn': 7685, 'fp': 255, 'fn': 185, 'tp': 8508}","{'tn': 7685, 'fp': 255, 'fn': 185, 'tp': 8508}",PASS
+random_forest: saved confusion exact,"{'tn': 7685, 'fp': 255, 'fn': 185, 'tp': 8508}","{'tn': 7685, 'fp': 255, 'fn': 185, 'tp': 8508}",PASS
+xgboost: one saved metric row,1,1,PASS
+xgboost: one saved confusion row,1,1,PASS
+xgboost: recompute accuracy,<=1e-12,0.0,PASS
+xgboost: recompute precision,<=1e-12,0.0,PASS
+xgboost: recompute recall,<=1e-12,0.0,PASS
+xgboost: recompute f1,<=1e-12,0.0,PASS
+xgboost: recompute roc_auc,<=1e-12,0.0,PASS
+xgboost: recompute pr_auc,<=1e-12,0.0,PASS
+xgboost: confusion exact,"{'tn': 7673, 'fp': 267, 'fn': 130, 'tp': 8563}","{'tn': 7673, 'fp': 267, 'fn': 130, 'tp': 8563}",PASS
+xgboost: saved confusion exact,"{'tn': 7673, 'fp': 267, 'fn': 130, 'tp': 8563}","{'tn': 7673, 'fp': 267, 'fn': 130, 'tp': 8563}",PASS
+linear_svm: one saved metric row,1,1,PASS
+linear_svm: one saved confusion row,1,1,PASS
+linear_svm: recompute accuracy,<=1e-12,0.0,PASS
+linear_svm: recompute precision,<=1e-12,0.0,PASS
+linear_svm: recompute recall,<=1e-12,0.0,PASS
+linear_svm: recompute f1,<=1e-12,0.0,PASS
+linear_svm: recompute roc_auc,<=1e-12,1.1102230246251565e-16,PASS
+linear_svm: recompute pr_auc,<=1e-12,0.0,PASS
+linear_svm: confusion exact,"{'tn': 7714, 'fp': 226, 'fn': 134, 'tp': 8559}","{'tn': 7714, 'fp': 226, 'fn': 134, 'tp': 8559}",PASS
+linear_svm: saved confusion exact,"{'tn': 7714, 'fp': 226, 'fn': 134, 'tp': 8559}","{'tn': 7714, 'fp': 226, 'fn': 134, 'tp': 8559}",PASS
+random_forest: FN count exact,185,185,PASS
+random_forest: FP count exact,255,255,PASS
+xgboost: FN count exact,130,130,PASS
+xgboost: FP count exact,267,267,PASS
+linear_svm: FN count exact,134,134,PASS
+linear_svm: FP count exact,226,226,PASS
+FN record table contains no raw text,True,True,PASS
+FP record table contains no raw text,True,True,PASS
+hard-case table contains no raw text,True,True,PASS
+paired correctness rows,16633,16633,PASS
+paired correctness unique records,16633,16633,PASS
+FN pattern population,8693,8693,PASS
+pairwise rows,3,3,PASS
+pairwise Jaccard bounded,True,True,PASS
+zero-vector rows exact,8,8,PASS
+source error table model-source rows,18,18,PASS
+score summary rows,12,12,PASS
+no overall model winner selected,True,True,PASS
+all T12 validation checks PASS before commit,True,True,PASS

@@ -1,0 +1,62 @@
+{
+  "analysis_population": {
+    "models": [
+      "Random Forest RF06",
+      "XGBoost XGB05",
+      "Linear SVM SVM01_BASELINE"
+    ],
+    "negative_records": 7940,
+    "paired_records": 16633,
+    "positive_records": 8693
+  },
+  "controls": {
+    "locked_T11_or_T12_results_modified": false,
+    "model_fit_performed": false,
+    "model_prediction_performed": false,
+    "model_selection_performed": false,
+    "models_loaded": false,
+    "raw_email_text_used": false,
+    "raw_locked_test_opened": false,
+    "threshold_tuning_performed": false,
+    "vectorizer_loaded": false
+  },
+  "created_utc": "2026-07-27T15:06:22Z",
+  "dependence_note": "Primary McNemar inference is record-level because the locked evaluation unit is the retained email record. Split-group/source sensitivity is reserved for T14 robustness analysis.",
+  "effect_reporting": {
+    "continuity_corrected_mcnemar_secondary_reference": true,
+    "discordant_pair_rate": true,
+    "matched_odds_ratio": true,
+    "normal_approximation_95pct_ci_for_paired_difference": true,
+    "paired_rate_difference": true
+  },
+  "interpretation_rule": "T13 determines whether observed paired performance differences are statistically distinguishable. It does not retrain, retune, alter thresholds, or select a final model from TEST. Operational trade-offs and robustness remain downstream analyses.",
+  "pre_specified_tests": {
+    "additional_transparency": "Holm-adjusted p-values across all 9 pairwise hypotheses are also reported.",
+    "omnibus": {
+      "alpha": 0.05,
+      "scope": "overall paired correctness across all three classifiers",
+      "test": "Cochran Q"
+    },
+    "primary_family": {
+      "comparisons": 3,
+      "multiplicity": "Holm correction across the three primary pairwise comparisons",
+      "scope": "overall correctness",
+      "test": "two-sided exact McNemar / binomial test"
+    },
+    "secondary_negative_family": {
+      "comparisons": 3,
+      "multiplicity": "Holm correction within the negative-class family",
+      "scope": "actual negative records only; paired specificity",
+      "test": "two-sided exact McNemar / binomial test"
+    },
+    "secondary_positive_family": {
+      "comparisons": 3,
+      "multiplicity": "Holm correction within the positive-class family",
+      "scope": "actual positive records only; paired detection/recall",
+      "test": "two-sided exact McNemar / binomial test"
+    }
+  },
+  "stage": "T13",
+  "title": "Paired Statistical Significance Analysis",
+  "upstream_gate": "T12 STATUS: PASS_FOR_T13"
+}

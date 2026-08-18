@@ -1,0 +1,161 @@
+{
+  "stage": "T6-R3",
+  "title": "Locked Holdout Split Integrity Audit",
+  "status": "T6-R3 STATUS: PASS_FOR_T7",
+  "timestamp_utc": "2026-07-25T11:09:18Z",
+  "method": {
+    "splitter": "GroupShuffleSplit",
+    "candidate_count": 500,
+    "random_state": 42,
+    "target_test_fraction": 0.2,
+    "selection_strategy": "Feasibility-first: apply all predeclared metadata-only hard gates to the same 500 deterministic candidates, then minimise the unchanged objective within the feasible subset; tie-break by candidate_id.",
+    "selection_objective_formula": "2.0*abs(test_fraction-0.20) + 4.0*abs(test_positive_rate-full_positive_rate) + 1.0*max_abs(test_source_share-full_source_share)",
+    "feasible_candidate_count": 3,
+    "selected_candidate_id": 441
+  },
+  "repair_provenance": {
+    "supersedes_stage": "T6-R1/T6-R2",
+    "superseded_gate_expected": "T6-R1 STATUS: REVIEW_REQUIRED",
+    "repair_reason": "T6-R1 required feasibility-first candidate selection. T6-R2 implemented that repair but lacked an active-mount guard, so an unmounted Colab session could create a phantom local /content/drive tree and collapse missing-vs-mismatched prerequisite gates into one error. T6-R3 preserves the same data, seed, 500 candidates, hard thresholds and objective, while adding mount-safe preflight diagnostics.",
+    "thresholds_changed": false,
+    "random_state_changed": false,
+    "candidate_count_changed": false,
+    "objective_changed": false,
+    "model_or_text_performance_used_for_selection": false
+  },
+  "authoritative_input": {
+    "records": 81888,
+    "split_groups": 72998,
+    "assembled_package_sha256": "6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e"
+  },
+  "train": {
+    "filename": "T6R3_train.csv.gz",
+    "rows": 65255,
+    "groups": 58398,
+    "label_0": 31314,
+    "label_1": 33941,
+    "file_sha256": "31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4",
+    "record_id_set_sha256": "4e622a2cda88084a59d9760c46e749b89759c25a284494b4ca5864ffcc952b21",
+    "split_group_set_sha256": "140d09eecebae969dff9b62886e40defd0901af105b1bdd6f8a1f83d929a2daa"
+  },
+  "test_locked": {
+    "filename": "T6R3_test_LOCKED.csv.gz",
+    "rows": 16633,
+    "groups": 14600,
+    "label_0": 7940,
+    "label_1": 8693,
+    "file_sha256": "c4167366ff0907af3fb23b1c32a29fd8b4558a1c99f5634375121d3652a3b438",
+    "record_id_set_sha256": "7fb944eb500a66426a1854d7ea8496bb3341f579e5e158cb64747e75368e321e",
+    "split_group_set_sha256": "d0d13c535b80554e283119052943be69e14fe5851a0a7ac1194d6fe198c9663c",
+    "usage_rule": "The locked test partition must NOT be used for TF-IDF vocabulary fitting, IDF fitting, preprocessing selection, feature selection, class balancing, oversampling, undersampling, synthetic sampling, cross-validation, hyperparameter tuning, model fitting, or intermediate model selection. It may be opened only for final model evaluation after the training/CV/tuning protocol is locked."
+  },
+  "split_assignments": {
+    "filename": "T6R3_split_assignments.csv",
+    "file_sha256": "8ea20bf1346019a8bfc605ebbf38bf73cdf64f9145c87245fb6782650742c029",
+    "assignment_set_sha256": "0903264ef4684271a2993042f03b0e7a22e383e5b92ba0b173b69ec6e4f08e0b"
+  },
+  "balance": {
+    "test_fraction": 0.2031188940992575,
+    "full_positive_rate": 0.520637944509574,
+    "train_positive_rate": 0.5201287257681404,
+    "test_positive_rate": 0.5226357241628089,
+    "test_class_rate_delta_percentage_points": 0.1997779653234888,
+    "max_test_source_share_delta_percentage_points": 0.9792492587664867
+  },
+  "leakage_checks": {
+    "record_id": {
+      "overlap_count": 0,
+      "status": "PASS"
+    },
+    "split_group_id": {
+      "overlap_count": 0,
+      "status": "PASS"
+    },
+    "exact_text_sha256": {
+      "overlap_count": 0,
+      "status": "PASS"
+    },
+    "normalized_text_sha256": {
+      "overlap_count": 0,
+      "status": "PASS"
+    },
+    "casefold_text_sha256": {
+      "overlap_count": 0,
+      "status": "PASS"
+    },
+    "template_text_sha256": {
+      "overlap_count": 0,
+      "status": "PASS"
+    }
+  },
+  "group_structure": {
+    "total_records": 81888,
+    "total_groups": 72998,
+    "singleton_groups": 70581,
+    "multi_record_groups": 2417,
+    "largest_group_size": 987,
+    "mixed_label_groups": 0,
+    "cross_source_groups": 228
+  },
+  "quality_gate_checks": {
+    "candidate_count_exactly_500": true,
+    "at_least_one_feasible_candidate": true,
+    "selected_candidate_is_feasible": true,
+    "selected_candidate_is_best_feasible_objective": true,
+    "test_fraction_within_19.5_20.5pct": true,
+    "test_class_rate_delta_le_0.50pp": true,
+    "max_test_source_share_delta_le_1.00pp": true,
+    "train_has_both_classes": true,
+    "test_has_both_classes": true,
+    "train_has_all_six_sources": true,
+    "test_has_all_six_sources": true,
+    "group_containment_no_overlap": true,
+    "zero_overlap_all_identifiers": true
+  },
+  "post_write_verification": {
+    "exists:T6R3_train.csv.gz": true,
+    "exists:T6R3_test_LOCKED.csv.gz": true,
+    "exists:T6R3_split_assignments.csv": true,
+    "exists:T6R3_partition_summary.csv": true,
+    "exists:T6R3_source_balance.csv": true,
+    "exists:T6R3_leakage_audit.csv": true,
+    "exists:T6R3_candidate_selection_top20.csv": true,
+    "exists:T6R3_candidate_feasibility_summary.csv": true,
+    "exists:T6R3_mount_and_prereq_diagnostic.csv": true,
+    "exists:T6R3_group_structure_summary.csv": true,
+    "exists:T6R3_package_validation.csv": true,
+    "row_sum_equals_total": true,
+    "record_id_partition_once": true,
+    "assignment_row_count": true,
+    "assignment_train_ids_match": true,
+    "assignment_test_ids_match": true,
+    "assignment_no_email_text": true,
+    "assignment_metadata_exact_match": true,
+    "audit_no_email_text:T6R3_partition_summary.csv": true,
+    "audit_no_email_text:T6R3_source_balance.csv": true,
+    "audit_no_email_text:T6R3_leakage_audit.csv": true,
+    "audit_no_email_text:T6R3_candidate_selection_top20.csv": true,
+    "audit_no_email_text:T6R3_candidate_feasibility_summary.csv": true,
+    "audit_no_email_text:T6R3_mount_and_prereq_diagnostic.csv": true,
+    "audit_no_email_text:T6R3_group_structure_summary.csv": true,
+    "audit_no_email_text:T6R3_package_validation.csv": true,
+    "reread_zero_overlap_all_identifiers": true,
+    "train_record_id_set_sha_match": true,
+    "test_record_id_set_sha_match": true,
+    "train_group_set_sha_match": true,
+    "test_group_set_sha_match": true,
+    "train_class_counts_match": true,
+    "test_class_counts_match": true,
+    "train_source_counts_match": true,
+    "test_source_counts_match": true,
+    "train_file_sha_recomputable": true,
+    "test_file_sha_recomputable": true,
+    "assign_file_sha_recomputable": true
+  },
+  "software_versions": {
+    "python": "3.12.13",
+    "pandas": "2.2.2",
+    "numpy": "2.0.2",
+    "scikit_learn": "1.6.1"
+  }
+}

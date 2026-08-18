@@ -1,0 +1,7 @@
+source_dataset,input_records,label_0,label_1,retained_records,removed_duplicate_records,quarantined_conflict_records,casefold_duplicate_affected_records
+CEAS_08,39154,17312,21842,38963,191,0,274
+Enron,29767,15791,13976,29423,344,0,687
+Ling,2859,2401,458,2859,0,0,0
+Nazario,1565,0,1565,1552,13,0,26
+Nigerian_Fraud,3332,0,3332,3291,41,0,79
+SpamAssasin,5809,4091,1718,5800,9,0,14

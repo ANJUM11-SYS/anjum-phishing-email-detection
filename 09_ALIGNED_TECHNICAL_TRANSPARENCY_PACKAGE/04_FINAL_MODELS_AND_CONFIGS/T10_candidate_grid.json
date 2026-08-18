@@ -1,0 +1,177 @@
+{
+  "baseline_candidate_ids": {
+    "linear_svm": "SVM01_BASELINE",
+    "random_forest": "RF01_BASELINE",
+    "xgboost": "XGB01_BASELINE"
+  },
+  "candidate_count_total": 19,
+  "candidate_sets": {
+    "linear_svm": [
+      {
+        "candidate_id": "SVM01_BASELINE",
+        "overrides": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate_id": "SVM02",
+        "overrides": {
+          "C": 0.25
+        }
+      },
+      {
+        "candidate_id": "SVM03",
+        "overrides": {
+          "C": 0.5
+        }
+      },
+      {
+        "candidate_id": "SVM04",
+        "overrides": {
+          "C": 2.0
+        }
+      },
+      {
+        "candidate_id": "SVM05",
+        "overrides": {
+          "C": 4.0
+        }
+      }
+    ],
+    "random_forest": [
+      {
+        "candidate_id": "RF01_BASELINE",
+        "overrides": {
+          "max_depth": 20,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF02",
+        "overrides": {
+          "max_depth": 30,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF03",
+        "overrides": {
+          "max_depth": 40,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "RF04",
+        "overrides": {
+          "max_depth": 20,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "RF05",
+        "overrides": {
+          "max_depth": 30,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "RF06",
+        "overrides": {
+          "max_depth": 40,
+          "n_estimators": 200
+        }
+      }
+    ],
+    "xgboost": [
+      {
+        "candidate_id": "XGB01_BASELINE",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB02",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 4,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB03",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB04",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "n_estimators": 100
+        }
+      },
+      {
+        "candidate_id": "XGB05",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB06",
+        "overrides": {
+          "learning_rate": 0.1,
+          "max_depth": 4,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB07",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "n_estimators": 200
+        }
+      },
+      {
+        "candidate_id": "XGB08",
+        "overrides": {
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "n_estimators": 200
+        }
+      }
+    ]
+  },
+  "created_utc": "2026-07-27T11:22:15Z",
+  "fixed_components": [
+    "PRIMARY_CONSERVATIVE preprocessing",
+    "word TF-IDF ngrams=(1,2)",
+    "max_features=5000",
+    "TF-IDF dtype=float32 and L2 norm",
+    "class-weight policy",
+    "random_state=42 where applicable"
+  ],
+  "locked_before_tuning": true,
+  "stage": "T10",
+  "tuned_dimensions_only": {
+    "linear_svm": [
+      "C"
+    ],
+    "random_forest": [
+      "n_estimators",
+      "max_depth"
+    ],
+    "xgboost": [
+      "n_estimators",
+      "learning_rate",
+      "max_depth"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+T1 STATUS: PASS_FOR_T2
+Do not proceed to T2 until ChatGPT has audited the saved T1 evidence.

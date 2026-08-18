@@ -1,0 +1,2 @@
+T5-R1 STATUS: PASS_FOR_T6
+T6 may begin only after independent review of all saved T5-R1 evidence.

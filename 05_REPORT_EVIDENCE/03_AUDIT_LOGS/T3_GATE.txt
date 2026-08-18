@@ -1,0 +1,11 @@
+T3 STATUS: PASS_FOR_T4
+Locked input SHA-256: 03a59a6edc15d8b0bca1a6772b005de63041c28649764cb46458d800d283e443
+Input records: 82,486
+Retained records: 81,888
+Removed duplicate records: 598
+Quarantined conflict records: 0
+Split groups: 72,998
+Verified near-duplicate pairs: 13,568
+
+T4 REQUIREMENT: split on split_group_id before fitting TF-IDF.
+No T3 step performed train/test splitting, feature fitting, or model training.

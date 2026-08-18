@@ -1,0 +1,2 @@
+test,scope,n,k_models,q_statistic,df,p_value,alpha,significant,interpretation
+Cochran Q,"overall correctness across all 16,633 paired observations",16633,3,16.08361204013378,2,0.0003217273790099885,0.05,True,At least one classifier has a different paired correctness rate

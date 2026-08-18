@@ -1,0 +1,133 @@
+check,expected,actual,status
+no pre-existing T14 Drive outputs,0,0,PASS
+upstream exists:T5R1_GATE.txt,True,True,PASS
+upstream exists:T10_GATE.txt,True,True,PASS
+upstream exists:T12_GATE.txt,True,True,PASS
+upstream exists:T13_GATE.txt,True,True,PASS
+upstream exists:T13_post_write_verification.csv,True,True,PASS
+upstream exists:T13_statistical_protocol.json,True,True,PASS
+upstream exists:T13_validation_checks.csv,True,True,PASS
+upstream exists:T6R3_train.csv.gz,True,True,PASS
+upstream exists:T12_paired_correctness_matrix.csv.gz,True,True,PASS
+upstream exists:T10_selection_trace.csv,True,True,PASS
+T5-R1 prerequisite gate,T5-R1 STATUS: PASS_FOR_T6,T5-R1 STATUS: PASS_FOR_T6,PASS
+T10 prerequisite gate,T10 STATUS: PASS_FOR_T11,T10 STATUS: PASS_FOR_T11,PASS
+T12 prerequisite gate,T12 STATUS: PASS_FOR_T13,T12 STATUS: PASS_FOR_T13,PASS
+T13 prerequisite gate,T13 STATUS: PASS_FOR_T14,T13 STATUS: PASS_FOR_T14,PASS
+SHA256:T13_GATE.txt,7aee1486777a321acca903c34115a3626b15f06273e6219600326215fb4a69ce,7aee1486777a321acca903c34115a3626b15f06273e6219600326215fb4a69ce,PASS
+SHA256:T13_post_write_verification.csv,027e046246899adc0d8f6e1b135052619a7a84ae04c5c78515020f0c4ddcad95,027e046246899adc0d8f6e1b135052619a7a84ae04c5c78515020f0c4ddcad95,PASS
+SHA256:T13_statistical_protocol.json,85012fc4e924c67ab5e157b6f47e0fc2cbfa381f469daeb76b8640d132462d4f,85012fc4e924c67ab5e157b6f47e0fc2cbfa381f469daeb76b8640d132462d4f,PASS
+SHA256:T13_validation_checks.csv,d7c8bf4a5d2439c6358ad14157997ce72dd4b827aa02b1162716725013c3e272,d7c8bf4a5d2439c6358ad14157997ce72dd4b827aa02b1162716725013c3e272,PASS
+SHA256:T12_paired_correctness_matrix.csv.gz,d17009827415dd9f27860e65d92b7df5e5f6aaa2e82eb15d64f7d9ab36b0f772,d17009827415dd9f27860e65d92b7df5e5f6aaa2e82eb15d64f7d9ab36b0f772,PASS
+SHA256:T6R3_train.csv.gz,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,31c16858993546607714ec500377d6696ad3a6f5df2fdcf0f269e330e10980b4,PASS
+SHA256:T10_selection_trace.csv,56c2dc3682985c521b85ef5a8ae69433579de9811c928cdcc89a05552f53416d,56c2dc3682985c521b85ef5a8ae69433579de9811c928cdcc89a05552f53416d,PASS
+T13 protected artefact count,11,11,PASS
+T13 post-write statuses,True,True,PASS
+T13 protected exists:T13_cochran_q_overall.csv,True,True,PASS
+T13 protected SHA256:T13_cochran_q_overall.csv,b5b1da5b8064e471880925460582cce869244ca246869bb617943eef9d203241,b5b1da5b8064e471880925460582cce869244ca246869bb617943eef9d203241,PASS
+T13 protected exists:T13_pairwise_contingency_tables.csv,True,True,PASS
+T13 protected SHA256:T13_pairwise_contingency_tables.csv,5b1ae032a466d6c2b7f06a8e2fbc93dfc48fb31d65c3e70fb7eff4eadabcc91f,5b1ae032a466d6c2b7f06a8e2fbc93dfc48fb31d65c3e70fb7eff4eadabcc91f,PASS
+T13 protected exists:T13_primary_overall_mcnemar.csv,True,True,PASS
+T13 protected SHA256:T13_primary_overall_mcnemar.csv,32775049edbbabf3f78e58601f8b9b0c9e66e720d70eabd8d08c8f66c6de8f07,32775049edbbabf3f78e58601f8b9b0c9e66e720d70eabd8d08c8f66c6de8f07,PASS
+T13 protected exists:T13_positive_class_mcnemar.csv,True,True,PASS
+T13 protected SHA256:T13_positive_class_mcnemar.csv,44052492effdc0d18447b856513332330620aa94ce628e53700a747746f0ac01,44052492effdc0d18447b856513332330620aa94ce628e53700a747746f0ac01,PASS
+T13 protected exists:T13_negative_class_mcnemar.csv,True,True,PASS
+T13 protected SHA256:T13_negative_class_mcnemar.csv,554e1f192f0d7f4a7884d4a5141ae5ecfb934266cc9f9274533f728cc2c84ca6,554e1f192f0d7f4a7884d4a5141ae5ecfb934266cc9f9274533f728cc2c84ca6,PASS
+T13 protected exists:T13_all_hypotheses_with_multiplicity.csv,True,True,PASS
+T13 protected SHA256:T13_all_hypotheses_with_multiplicity.csv,a3bcdb1b1ab5430ebf04c6d9bf784af736d32ea2d1bc6554257f31fa8a25902c,a3bcdb1b1ab5430ebf04c6d9bf784af736d32ea2d1bc6554257f31fa8a25902c,PASS
+T13 protected exists:T13_pairwise_effect_sizes.csv,True,True,PASS
+T13 protected SHA256:T13_pairwise_effect_sizes.csv,47c734d1e92e889b2179c23f4092789d342a9b9d7a7fbb6d3a0e862b423c7232,47c734d1e92e889b2179c23f4092789d342a9b9d7a7fbb6d3a0e862b423c7232,PASS
+T13 protected exists:T13_statistical_summary.csv,True,True,PASS
+T13 protected SHA256:T13_statistical_summary.csv,974d135af785076f2b21fb1b156fb5542b06db52fcc3d9794b870f1fe17b9931,974d135af785076f2b21fb1b156fb5542b06db52fcc3d9794b870f1fe17b9931,PASS
+T13 protected exists:T13_statistical_protocol.json,True,True,PASS
+T13 protected SHA256:T13_statistical_protocol.json,85012fc4e924c67ab5e157b6f47e0fc2cbfa381f469daeb76b8640d132462d4f,85012fc4e924c67ab5e157b6f47e0fc2cbfa381f469daeb76b8640d132462d4f,PASS
+T13 protected exists:T13_validation_checks.csv,True,True,PASS
+T13 protected SHA256:T13_validation_checks.csv,d7c8bf4a5d2439c6358ad14157997ce72dd4b827aa02b1162716725013c3e272,d7c8bf4a5d2439c6358ad14157997ce72dd4b827aa02b1162716725013c3e272,PASS
+T13 protected exists:T13_statistical_manifest.json,True,True,PASS
+T13 protected SHA256:T13_statistical_manifest.json,acd5fcaaa6612f23f10960e7b5290ec109589ee17ed79b720e65f4590c2f94e0,acd5fcaaa6612f23f10960e7b5290ec109589ee17ed79b720e65f4590c2f94e0,PASS
+T13 validation check count,50,50,PASS
+T13 validation all PASS,True,True,PASS
+software:python,3.12.13,3.12.13,PASS
+software:numpy,2.0.2,2.0.2,PASS
+software:pandas,2.2.2,2.2.2,PASS
+software:scipy,1.16.3,1.16.3,PASS
+software:scikit_learn,1.6.1,1.6.1,PASS
+software:xgboost,3.3.0,3.3.0,PASS
+software:joblib,1.5.3,1.5.3,PASS
+T10 selected model rows,3,3,PASS
+T10 selected row:random_forest,1,1,PASS
+fixed selected params:random_forest,"{'n_estimators': 200, 'max_depth': 40, 'max_features': 'sqrt', 'class_weight': 'balanced', 'bootstrap': True, 'random_state': 42, 'n_jobs': -1}","{'bootstrap': True, 'class_weight': 'balanced', 'max_depth': 40, 'max_features': 'sqrt', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}",PASS
+T10 selected row:xgboost,1,1,PASS
+fixed selected params:xgboost,"{'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'objective': 'binary:logistic', 'eval_metric': 'logloss', 'tree_method': 'hist', 'max_bin': 32, 'subsample': 1.0, 'colsample_bytree': 1.0, 'device': 'cpu', 'verbosity': 0, 'random_state': 42, 'n_jobs': 2}","{'colsample_bytree': 1.0, 'device': 'cpu', 'eval_metric': 'logloss', 'learning_rate': 0.1, 'max_bin': 32, 'max_depth': 6, 'n_estimators': 200, 'n_jobs': 2, 'objective': 'binary:logistic', 'random_state': 42, 'subsample': 1.0, 'tree_method': 'hist', 'verbosity': 0}",PASS
+T10 selected row:linear_svm,1,1,PASS
+fixed selected params:linear_svm,"{'C': 1.0, 'penalty': 'l2', 'loss': 'squared_hinge', 'dual': 'auto', 'class_weight': 'balanced', 'tol': 0.0001, 'max_iter': 5000, 'random_state': 42}","{'C': 1.0, 'class_weight': 'balanced', 'dual': 'auto', 'loss': 'squared_hinge', 'max_iter': 5000, 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001}",PASS
+paired required columns,True,True,PASS
+raw email text absent from paired post-evaluation evidence,True,True,PASS
+TRAIN required columns,True,True,PASS
+paired rows,16633,16633,PASS
+paired record IDs unique,True,True,PASS
+paired groups,14600,14600,PASS
+paired positives,8693,8693,PASS
+paired negatives,7940,7940,PASS
+paired six sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+paired correctness reconstructs:random_forest,True,True,PASS
+paired correctness reconstructs:xgboost,True,True,PASS
+paired correctness reconstructs:linear_svm,True,True,PASS
+TRAIN rows,65255,65255,PASS
+TRAIN record IDs unique,True,True,PASS
+TRAIN groups,58398,58398,PASS
+TRAIN label0,31314,31314,PASS
+TRAIN label1,33941,33941,PASS
+TRAIN six sources,"['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']","['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'SpamAssasin']",PASS
+TRAIN raw text non-empty,True,True,PASS
+source-model robustness rows,18,18,PASS
+source robustness six sources,6,6,PASS
+LOSO rows including full-data baseline,21,21,PASS
+source rank-stability rows,12,12,PASS
+group summary rows,14600,14600,PASS
+group summary record total,16633,16633,PASS
+cluster bootstrap pair-metric rows,9,9,PASS
+bootstrap replicate count recorded,2000,[2000],PASS
+cluster bootstrap finite confidence intervals,True,True,PASS
+primary representation preserves TRAIN rows,65255,65255,PASS
+primary representation has no empty TRAIN rows,True,True,PASS
+primary representation creates no new TRAIN text collisions,0,0,PASS
+primary preprocessing idempotent on deterministic sample,True,True,PASS
+aggressive transformed-text label-conflict clusters,0,0,PASS
+sensitivity group complete,True,True,PASS
+sensitivity grouping only merges original groups,True,True,PASS
+original split groups remain atomic,1,1,PASS
+aggressive collisions contained in sensitivity groups,1,1,PASS
+sensitivity groups are label-consistent,1,1,PASS
+all five sensitivity folds assigned,"{1, 2, 3, 4, 5}","{1, 2, 3, 4, 5}",PASS
+zero sensitivity-group fold overlap,True,True,PASS
+zero aggressive-fingerprint fold overlap,True,True,PASS
+primary representation preserves TRAIN rows,65255,65255,PASS
+primary representation has no empty TRAIN rows,True,True,PASS
+primary representation creates no new TRAIN text collisions,0,0,PASS
+primary preprocessing idempotent on deterministic sample,True,True,PASS
+aggressive transformed-text label-conflict clusters,0,0,PASS
+sensitivity group complete,True,True,PASS
+sensitivity grouping only merges original groups,True,True,PASS
+original split groups remain atomic,1,1,PASS
+aggressive collisions contained in sensitivity groups,1,1,PASS
+sensitivity groups are label-consistent,1,1,PASS
+all five sensitivity folds assigned,"{1, 2, 3, 4, 5}","{1, 2, 3, 4, 5}",PASS
+zero sensitivity-group fold overlap,True,True,PASS
+zero aggressive-fingerprint fold overlap,True,True,PASS
+preprocessing fold-model rows,30,30,PASS
+sensitivity feature-audit rows,10,10,PASS
+zero convergence warnings,0,0,PASS
+no sensitivity-based model selection,True,True,PASS
+preprocessing summary rows,6,6,PASS
+preprocessing delta rows,18,18,PASS
+preprocessing descriptive ranking rows,24,24,PASS
+figure created:Figure_T14_01_Source_Error_Robustness.png,True,True,PASS
+figure created:Figure_T14_02_Group_Cluster_Bootstrap_Accuracy_Differences.png,True,True,PASS
+figure created:Figure_T14_03_Preprocessing_Sensitivity_F1.png,True,True,PASS
+no raw email_text exported in T14 result tables,True,True,PASS
+exact two pre-specified preprocessing representations,"{'PRIMARY_CONSERVATIVE', 'AGGRESSIVE_SENSITIVITY'}","{'PRIMARY_CONSERVATIVE', 'AGGRESSIVE_SENSITIVITY'}",PASS
+all three fixed model families in sensitivity summary,"{'random_forest', 'linear_svm', 'xgboost'}","{'random_forest', 'linear_svm', 'xgboost'}",PASS
+sensitivity summary cannot select models,True,True,PASS
+source ranking is descriptive only,True,True,PASS
+all accumulated T14 validation checks PASS,True,True,PASS

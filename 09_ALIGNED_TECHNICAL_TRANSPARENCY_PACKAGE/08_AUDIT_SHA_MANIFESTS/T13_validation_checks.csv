@@ -1,0 +1,51 @@
+check,expected,actual,status
+T12 gate exists,True,True,PASS
+T12 prerequisite gate,T12 STATUS: PASS_FOR_T13,T12 STATUS: PASS_FOR_T13,PASS
+T12 paired matrix exists,True,True,PASS
+T12 error summary exists,True,True,PASS
+no pre-existing T13 results,0,0,PASS
+no pre-existing T13 audit outputs,0,0,PASS
+paired rows,16633,16633,PASS
+paired unique record IDs,16633,16633,PASS
+positive labels,8693,8693,PASS
+negative labels,7940,7940,PASS
+raw email text absent,True,True,PASS
+random_forest: correctness exactly reconstructs from saved prediction,True,True,PASS
+xgboost: correctness exactly reconstructs from saved prediction,True,True,PASS
+linear_svm: correctness exactly reconstructs from saved prediction,True,True,PASS
+"overall:('random_forest', 'xgboost'): a_correct_b_wrong exact",121,121,PASS
+"overall:('random_forest', 'xgboost'): a_wrong_b_correct exact",164,164,PASS
+"overall:('random_forest', 'linear_svm'): a_correct_b_wrong exact",190,190,PASS
+"overall:('random_forest', 'linear_svm'): a_wrong_b_correct exact",270,270,PASS
+"overall:('xgboost', 'linear_svm'): a_correct_b_wrong exact",207,207,PASS
+"overall:('xgboost', 'linear_svm'): a_wrong_b_correct exact",244,244,PASS
+"positive:('random_forest', 'xgboost'): a_correct_b_wrong exact",34,34,PASS
+"positive:('random_forest', 'xgboost'): a_wrong_b_correct exact",89,89,PASS
+"positive:('random_forest', 'linear_svm'): a_correct_b_wrong exact",64,64,PASS
+"positive:('random_forest', 'linear_svm'): a_wrong_b_correct exact",115,115,PASS
+"positive:('xgboost', 'linear_svm'): a_correct_b_wrong exact",71,71,PASS
+"positive:('xgboost', 'linear_svm'): a_wrong_b_correct exact",67,67,PASS
+"negative:('random_forest', 'xgboost'): a_correct_b_wrong exact",87,87,PASS
+"negative:('random_forest', 'xgboost'): a_wrong_b_correct exact",75,75,PASS
+"negative:('random_forest', 'linear_svm'): a_correct_b_wrong exact",126,126,PASS
+"negative:('random_forest', 'linear_svm'): a_wrong_b_correct exact",155,155,PASS
+"negative:('xgboost', 'linear_svm'): a_correct_b_wrong exact",136,136,PASS
+"negative:('xgboost', 'linear_svm'): a_wrong_b_correct exact",177,177,PASS
+random_forest: exactly one T12 error-summary row,1,1,PASS
+random_forest: overall errors match T12 FN+FP,440,440,PASS
+xgboost: exactly one T12 error-summary row,1,1,PASS
+xgboost: overall errors match T12 FN+FP,397,397,PASS
+linear_svm: exactly one T12 error-summary row,1,1,PASS
+linear_svm: overall errors match T12 FN+FP,360,360,PASS
+Cochran Q finite,True,"(16.08361204013378, 0.0003217273790099885)",PASS
+primary pairwise rows,3,3,PASS
+positive pairwise rows,3,3,PASS
+negative pairwise rows,3,3,PASS
+all hypotheses rows,9,9,PASS
+all exact p-values bounded,True,True,PASS
+all Holm within-family p-values bounded,True,True,PASS
+all Holm across-9 p-values bounded,True,True,PASS
+all pair differences finite,True,True,PASS
+all CI lower <= upper,True,True,PASS
+no overall winner selected,True,True,PASS
+all T13 validation checks PASS before commit,True,True,PASS

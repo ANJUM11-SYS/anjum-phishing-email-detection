@@ -1,0 +1,33 @@
+{
+  "analysis_scope": {
+    "consensus_hard_cases": true,
+    "paired_correctness_handoff_for_T13": true,
+    "pairwise_false_negative_overlap": true,
+    "per_source_descriptive_rates": true,
+    "primary_security_focus": "false negatives",
+    "score_distance_summary": true,
+    "secondary_error_focus": "false positives and disagreement",
+    "zero_vector_behaviour": true
+  },
+  "created_utc": "2026-07-27T14:15:52Z",
+  "interpretation_rule": "All T12 results are post-evaluation descriptive diagnostics. They must not be used to retrain, retune, alter thresholds, or replace T11 results.",
+  "privacy_and_leakage_controls": {
+    "model_fit_performed": false,
+    "model_predict_performed": false,
+    "model_selection_performed": false,
+    "models_loaded": false,
+    "raw_email_text_used": false,
+    "raw_locked_test_opened": false,
+    "threshold_tuning_performed": false,
+    "vectorizer_loaded": false
+  },
+  "source_data": [
+    "T11_test_predictions.csv.gz",
+    "T11_test_metadata.csv",
+    "T11_locked_test_metrics.csv",
+    "T11_confusion_matrices.csv"
+  ],
+  "stage": "T12",
+  "title": "False-Negative and Error Analysis",
+  "upstream_gate": "T11 STATUS: PASS_FOR_T12"
+}

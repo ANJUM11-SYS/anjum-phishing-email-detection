@@ -1,0 +1,4 @@
+artifact,question,family,type,fields,supported_claim,palette_policy
+T3_duplicate_definition_comparison.png,How sensitive are duplicate counts to fingerprint definition?,comparison,grouped bar,"['definition', 'rows_in_duplicate_groups', 'redundant_rows']",Normalization reveals substantially more redundant records than byte-exact matching.,hard two-root cap
+T3_record_disposition.png,What happens to every locked T2 record at the T3 gate?,comparison,horizontal bar,"['audit_action', 'records']",The audit retains the large majority of records and removes only redundant copies.,hard two-root cap plus neutral
+T3_cross_source_overlap_heatmap.png,Where do duplicate fingerprints occur within and across sources?,matrix,heatmap,"['source_left', 'source_right', 'duplicate_groups']",Confirmed duplicate groups are overwhelmingly contained within source corpora.,single-root preferred

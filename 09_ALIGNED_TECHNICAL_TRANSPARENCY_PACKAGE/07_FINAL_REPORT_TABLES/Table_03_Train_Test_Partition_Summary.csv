@@ -1,0 +1,4 @@
+partition,records,record_percentage,split_groups,label_0_count,label_1_count,label_1_percentage
+FULL,81888,100.0,72998,39254,42634,52.063794
+TRAIN,65255,79.688111,58398,31314,33941,52.012873
+TEST,16633,20.311889,14600,7940,8693,52.263572

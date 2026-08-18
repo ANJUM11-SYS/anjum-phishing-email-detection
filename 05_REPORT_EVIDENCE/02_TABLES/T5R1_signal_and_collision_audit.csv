@@ -1,0 +1,4 @@
+representation,rows,empty_rows,rows_with_url,rows_with_email_address,rows_with_digit,rows_with_punctuation,unique_text_fingerprints,duplicate_text_clusters,rows_in_duplicate_text_clusters
+RAW_AUTHORITATIVE,81888,0,32708,18144,66500,81653,81888,0,0
+PRIMARY_CONSERVATIVE,81888,0,32708,18144,66500,81653,81888,0,0
+AGGRESSIVE_SENSITIVITY,81888,3,0,0,0,0,74274,1389,9003

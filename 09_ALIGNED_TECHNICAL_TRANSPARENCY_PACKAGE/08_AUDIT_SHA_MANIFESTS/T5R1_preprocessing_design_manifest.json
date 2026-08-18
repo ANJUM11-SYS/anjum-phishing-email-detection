@@ -1,0 +1,58 @@
+{
+  "stage": "T5-R1",
+  "status": "PASS_FOR_T6",
+  "timestamp_utc": "2026-07-24T14:28:43.414485+00:00",
+  "authoritative_input": {
+    "assembled_gzip_sha256": "6639d162c37b79e3718b05b1ee4fc4dfdef4f07b6d066f457eb8acdfc37db53e",
+    "records": 81888,
+    "split_groups": 72998
+  },
+  "primary_preprocessing": {
+    "name": "PRIMARY_CONSERVATIVE",
+    "dataset_level_sha256": "e3a78a64d40c69095fe49fed41fa6629d6859708e4321f28799e0a55a8b49546",
+    "post_transform_duplicate_clusters": 0
+  },
+  "aggressive_sensitivity": {
+    "name": "AGGRESSIVE_SENSITIVITY",
+    "dataset_level_sha256": "ebbedf7baed8b36293c429462ece64c4550a446bb5c00c33d8256d1cf6b6259c",
+    "post_transform_duplicate_clusters": 1389,
+    "requires_partition_collision_audit_later": true
+  },
+  "label_scope": {
+    "label_0": "legitimate/ham",
+    "label_1": "heterogeneous non-ham positive class inherited from phishing/spam/fraud corpora",
+    "scope_limitation_must_be_reported": true
+  },
+  "gate_checks": {
+    "t3_authoritative_gate_passed": true,
+    "t4r1_independent_gate_passed": true,
+    "authoritative_manifest_verified": true,
+    "authoritative_assembled_hash_verified": true,
+    "input_records_81888": true,
+    "input_split_groups_72998": true,
+    "input_record_ids_unique": true,
+    "input_split_group_id_complete": true,
+    "input_casefold_fingerprints_unique": true,
+    "input_labels_binary": true,
+    "input_no_empty_text": true,
+    "input_six_sources_present": true,
+    "primary_rows_preserved": true,
+    "primary_no_empty_rows": true,
+    "primary_split_group_mapping_preserved": true,
+    "primary_idempotent": true,
+    "primary_no_new_primary_text_collisions": true,
+    "aggressive_rows_preserved": true,
+    "aggressive_split_group_mapping_preserved": true,
+    "aggressive_idempotent": true,
+    "aggressive_urls_removed_as_designed": true,
+    "aggressive_email_addresses_removed_as_designed": true,
+    "aggressive_digits_removed_as_designed": true,
+    "aggressive_punctuation_removed_as_designed": true,
+    "split_group_id_rule_locked": true,
+    "aggressive_collision_audit_rule_locked": true,
+    "mixed_positive_class_scope_documented": true,
+    "no_split_tfidf_model_or_resampling_performed": true,
+    "no_raw_email_text_exported": true
+  },
+  "scope_note": "No train/test split, TF-IDF fitting, model fitting, tuning, resampling or final holdout evaluation was performed in T5-R1."
+}
